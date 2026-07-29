@@ -92,6 +92,14 @@ def cmd_map(root: Path, langs: list[Language], progress: ProgressStore) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
+    # Ensure non-ASCII (e.g. Chinese) output works on default Windows consoles
+    # (cp1252 cannot encode CJK). No-op on POSIX; guarded for any stream type.
+    for _stream in (sys.stdout, sys.stderr):
+        try:
+            _stream.reconfigure(encoding="utf-8")
+        except (AttributeError, ValueError):
+            pass
+
     # Shared --lang flag attached to every subparser so it may appear before OR
     # after the subcommand. SUPPRESS keeps a subparser from clobbering a value
     # already parsed by the top-level parser (which keeps its own --lang).
