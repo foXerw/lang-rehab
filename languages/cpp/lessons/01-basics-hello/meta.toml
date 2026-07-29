@@ -1,0 +1,8 @@
+id = "cpp/basics/hello"
+title = "Hello, World 与 main"
+track = "basics"
+order = 1
+prerequisites = []
+introduced = "cpp98"
+tags = ["main", "iostream"]
+objective = "理解最小 C++ 程序的结构，能写出一个返回 0 的 main 并通过测试。"
