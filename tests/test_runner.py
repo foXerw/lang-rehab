@@ -1,6 +1,8 @@
 import subprocess
 from types import SimpleNamespace
 
+import pytest
+
 from track.model import discover_languages
 from track.runner import Runner, substitute
 
@@ -72,3 +74,19 @@ def test_validate_propagates_failure(fixtures_repo, tmp_path):
     r = Runner(run=run)
     result = r.validate(lang)
     assert not any(result.values())
+
+
+def test_run_test_fails_when_test_cmd_missing(fixtures_repo, tmp_path):
+    # A track.toml without test_cmd is a misconfiguration: run_test MUST NOT
+    # silently report PASS. It should raise (clear error) rather than run nothing.
+    lang = _lang(fixtures_repo)
+    lang.root = tmp_path
+    (tmp_path / "build").mkdir()
+    lang.config.pop("test_cmd", None)  # simulate missing test_cmd
+    run, calls = _fake_run(0)
+    r = Runner(run=run)
+    lesson = lang.lessons[0]
+    with pytest.raises(SystemExit, match="test_cmd is not configured"):
+        r.run_test(lang, lesson)
+    # Nothing was executed — the failure is reported without invoking the runner.
+    assert calls == []

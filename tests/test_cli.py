@@ -1,3 +1,5 @@
+import shutil
+
 from track.__main__ import main
 
 
@@ -26,7 +28,11 @@ def test_run_reports_result(fixtures_repo, monkeypatch, capsys):
 
 
 def test_map_writes_progress_md(fixtures_repo, monkeypatch, tmp_path, capsys):
-    monkeypatch.chdir(fixtures_repo)
+    # Run against an isolated copy so `map` writes progress.md into the temp
+    # tree, not into the committed fixture repo (which would pollute git status).
+    repo = tmp_path / "repo"
+    shutil.copytree(fixtures_repo, repo)
+    monkeypatch.chdir(repo)
     rc = main(["map"])
     assert rc == 0
-    assert (fixtures_repo / "progress.md").is_file()
+    assert (repo / "progress.md").is_file()

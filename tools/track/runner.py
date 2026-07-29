@@ -30,13 +30,23 @@ class Runner:
     def build(self, language: Language) -> bool:
         root = language.root
         build_dir = root / "build"
+        build_cmd = language.config.get("build_cmd", "")
+        if not build_cmd.strip():
+            # A missing build_cmd is a real misconfiguration, not a silent pass.
+            raise SystemExit(f"language {language.key}: build_cmd is not configured")
         if not build_dir.exists():
+            # configure_cmd MAY legitimately be empty (no separate configure step);
+            # _exec treats an empty command as a successful no-op.
             if not self._exec(language.config.get("configure_cmd", ""), root):
                 return False
-        return self._exec(language.config.get("build_cmd", ""), root)
+        return self._exec(build_cmd, root)
 
     def run_test(self, language: Language, lesson: Lesson) -> bool:
-        cmd = substitute(language.config.get("test_cmd", ""), lesson)
+        test_cmd = language.config.get("test_cmd", "")
+        if not test_cmd.strip():
+            # A missing test_cmd is a real misconfiguration, not a silent pass.
+            raise SystemExit(f"language {language.key}: test_cmd is not configured")
+        cmd = substitute(test_cmd, lesson)
         return self._exec(cmd, language.root)
 
     def validate(self, language: Language) -> dict[str, bool]:
