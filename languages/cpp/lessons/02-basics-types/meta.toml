@@ -1,0 +1,8 @@
+id = "cpp/basics/types"
+title = "基本类型与 auto"
+track = "basics"
+order = 2
+prerequisites = ["cpp/basics/hello"]
+introduced = "cpp11"
+tags = ["types", "auto"]
+objective = "掌握基本算术类型，会用 auto 让编译器推导类型。"
