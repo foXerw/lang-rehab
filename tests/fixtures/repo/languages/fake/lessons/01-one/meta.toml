@@ -1,0 +1,8 @@
+id = "fake/alpha/one"
+title = "Lesson One"
+track = "alpha"
+order = 1
+prerequisites = []
+introduced = "fake1"
+tags = ["a"]
+objective = "first lesson"

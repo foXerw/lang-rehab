@@ -1,0 +1,5 @@
+name = "Fake"
+configure_cmd = "python -c \"import sys; sys.exit(0)\""
+build_cmd = "python -c \"import sys; sys.exit(0)\""
+test_cmd = "python -c \"import sys; sys.exit(0)\""
+lesson_glob = "lessons/*/"
