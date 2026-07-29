@@ -32,14 +32,16 @@ cd languages/cpp
 cmake -S . -B build && cmake --build build --config Release  # 配置 + 构建 C++ 课程
 cd ../..
 
-track next   --lang cpp     # 推荐下一节
-track run    --lang cpp 01-basics-hello   # 跑某一节测试
-track list   --lang cpp     # 按推荐顺序列出课程
-track validate --lang cpp   # 跑全部测试，回写进度
-track map                  # 生成 progress.md 学习地图
+python -m track next     --lang cpp   # 推荐下一节
+python -m track run      --lang cpp 01-basics-hello   # 跑某一节测试（红=还没做）
+python -m track list     --lang cpp   # 按推荐顺序列出课程
+python -m track validate --lang cpp   # 跑全部测试，回写进度
+python -m track map                   # 生成 progress.md 学习地图
 ```
 
-每节的练习以 `// TODO` 形式 shipped（测试为红）。把 TODO 补完、`track run` 变绿即"掌握"。
+> 用 `python -m track` 最省心（不依赖 PATH）。如果 Python 的 `Scripts/` 目录已在 PATH 上，也可以直接敲简写 `track ...`。
+
+每节的练习以 `// TODO` 形式 shipped（测试为红）。把 TODO 补完、`python -m track run` 变绿即"掌握"。
 
 ## 如何新增一节课
 
