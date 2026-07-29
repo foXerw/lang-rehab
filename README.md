@@ -19,6 +19,46 @@
 
 🚧 规划中 —— 设计文档见 [`docs/superpowers/specs/2026-07-29-lang-rehab-design.md`](docs/superpowers/specs/2026-07-29-lang-rehab-design.md)。
 
+## 快速开始
+
+需要：Python 3.11+、CMake ≥ 3.20、一个 C++20 编译器（GCC/Clang/MSVC）。
+
+```bash
+git clone https://github.com/foXerw/lang-rehab.git
+cd lang-rehab
+python -m pip install -e ".[dev]"          # 安装 track CLI（开发模式）
+
+cd languages/cpp
+cmake -S . -B build && cmake --build build --config Release  # 配置 + 构建 C++ 课程
+cd ../..
+
+track next   --lang cpp     # 推荐下一节
+track run    --lang cpp 01-basics-hello   # 跑某一节测试
+track list   --lang cpp     # 按推荐顺序列出课程
+track validate --lang cpp   # 跑全部测试，回写进度
+track map                  # 生成 progress.md 学习地图
+```
+
+每节的练习以 `// TODO` 形式 shipped（测试为红）。把 TODO 补完、`track run` 变绿即"掌握"。
+
+## 如何新增一节课
+
+一节课 = `languages/<lang>/lessons/NN-<track>-<topic>/` 下 5 个文件：
+
+| 文件 | 作用 |
+|---|---|
+| `meta.toml` | 静态元数据：`id`(=语言/track/名)、`title`、`track`、`order`、`prerequisites`、`introduced` |
+| `README.md` | 学习目标 / 精读 / 常见坑 / 延伸 |
+| `example.cpp` | 完整可运行参考示例 |
+| `exercise.cpp` | 练习骨架（含 `// TODO`，shipped 为红） |
+| `test.cpp` | `#define DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN` + `#include "doctest.h"` + `#include "exercise.cpp"` + 断言 |
+
+约束：目录名只能含 `[0-9A-Za-z-]`（它会被原样用作 CTest `-R` 模式）；`id` 全局唯一且稳定。
+
+## 如何新增一门语言
+
+新增 `languages/<新语言>/track.toml`（声明 `configure_cmd`/`build_cmd`/`test_cmd`/`lesson_glob`）+ 一批 lesson 目录即可，工具代码无需改动。
+
 ## 多语言
 
 工具与内容解耦：加一门新语言只需新增一个 `languages/<lang>/` 目录和一份语言配置，工具代码一行不改。
