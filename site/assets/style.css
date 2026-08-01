@@ -1,0 +1,56 @@
+:root {
+  --bg: #faf8f4;
+  --fg: #1c1b19;
+  --muted: #6b665e;
+  --accent: #b8400f;          /* 赤陶，避开默认蓝 */
+  --rule: #e2ddd2;
+  --card: #ffffff;
+  --available: #2f7d3a;
+  --planned: #b08d57;
+  --maxw: 880px;
+  font-family: system-ui, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15171a;
+    --fg: #e9e6e0;
+    --muted: #9a948a;
+    --rule: #2a2e33;
+    --card: #1d2024;
+    --available: #6ec06f;
+    --planned: #c79a5a;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; }
+.wrap { max-width: var(--maxw); margin: 0 auto; padding: 2.5rem 1.25rem 5rem; }
+nav.top { border-bottom: 1px solid var(--rule); }
+nav.top .wrap { display: flex; justify-content: space-between; align-items: baseline; padding-top: 1rem; padding-bottom: 1rem; }
+nav.top a { color: var(--accent); text-decoration: none; }
+h1 { font-size: 2.1rem; margin: 0.4rem 0; }
+h2 { font-size: 1.3rem; margin: 2.5rem 0 0.75rem; border-bottom: 2px solid var(--accent); display: inline-block; padding-right: .5rem; }
+h3 { font-size: 1.05rem; margin: 1.6rem 0 0.5rem; color: var(--muted); display: flex; justify-content: space-between; font-weight: 600; }
+p.lead { color: var(--muted); font-size: 1.05rem; }
+.tags { display: flex; gap: .5rem; flex-wrap: wrap; margin: .5rem 0 0; }
+.tags span { font-size: .78rem; border: 1px solid var(--rule); border-radius: 999px; padding: .15rem .7rem; color: var(--muted); }
+.totals { font-size: .9rem; color: var(--muted); }
+
+ul.features { list-style: none; padding: 0; margin: 0; }
+ul.features > li {
+  display: grid; grid-template-columns: 1fr auto; align-items: center;
+  gap: .75rem; padding: .5rem 0; border-bottom: 1px dashed var(--rule);
+}
+ul.features .desc { color: var(--muted); font-size: .92rem; margin: .1rem 0 0; }
+.badge { font-size: .72rem; font-weight: 600; border-radius: 4px; padding: .1rem .45rem; margin-right: .5rem; color: #fff; }
+.std-cpp98 { background: #6b7280; }
+.std-cpp11 { background: #2563eb; }
+.std-cpp14 { background: #0891b2; }
+.std-cpp17 { background: #7c3aed; }
+.std-cpp20 { background: #b8400f; }
+.std-cpp23 { background: #be185d; }
+.std-na { background: #6b7280; }
+.status { font-size: .78rem; font-weight: 600; white-space: nowrap; }
+.status.available { color: var(--available); }
+.status.planned { color: var(--planned); }
+footer { margin-top: 3rem; color: var(--muted); font-size: .82rem; }
+a { color: var(--accent); }

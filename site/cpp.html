@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>C++ · lang-rehab 特性目录</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <strong>lang-rehab · C++</strong>
+  <a href="index.html">← 所有语言</a>
+</div></nav>
+
+<main class="wrap">
+  <h1>C++</h1>
+  <p class="lead">
+    C++ 是一门系统级、多范式、静态类型的编译型语言，兼顾极致运行时性能与零开销抽象。
+    自 C++11 起持续演进（14/17/20/23），现代 C++ 已与“带类的 C”判若两语——
+    复健的重点，是把这套现代心智模型重新接回来。
+  </p>
+  <div class="tags">
+    <span>系统级</span><span>多范式</span><span>静态类型</span><span>编译型</span><span>零开销抽象</span>
+  </div>
+
+  <h2>特性目录 <span class="totals">课程覆盖 2 / 58</span></h2>
+
+  <section>
+    <h3>Track 1 · 基础 <span>2/6</span></h3>
+    <ul class="features">
+      <li>
+        <div>
+          <span class="badge std-cpp98">cpp98</span>Hello, World 与 main
+          <p class="desc">程序入口、main 签名、标准流。</p>
+        </div>
+        <span class="status available" data-feature="cpp/basics/hello" data-status="available">✓ available</span>
+      </li>
+      <li>
+        <div>
+          <span class="badge std-cpp11">cpp11</span>基本类型与 auto
+          <p class="desc">内置类型、auto 类型推导。</p>
+        </div>
+        <span class="status available" data-feature="cpp/basics/types" data-status="available">✓ available</span>
+      </li>
+      <li>
+        <div>
+          <span class="badge std-cpp11">cpp11</span>控制流 if/for/while/range-for
+          <p class="desc">分支、循环、range-for。</p>
+        </div>
+        <span class="status planned" data-feature="cpp/basics/control-flow" data-status="planned">○ planned</span>
+      </li>
+      <li>
+        <div>
+          <span class="badge std-cpp98">cpp98</span>函数、参数传递、默认参数
+          <p class="desc">函数定义、值/引用传递、默认实参。</p>
+        </div>
+        <span class="status planned" data-feature="cpp/basics/functions" data-status="planned">○ planned</span>
+      </li>
+      <li>
+        <div>
+          <span class="badge std-cpp98">cpp98</span>作用域与生命周期
+          <p class="desc">块作用域、对象生命周期。</p>
+        </div>
+        <span class="status planned" data-feature="cpp/basics/scope-lifetime" data-status="planned">○ planned</span>
+      </li>
+      <li>
+        <div>
+          <span class="badge std-cpp98">cpp98</span>运算符与表达式
+          <p class="desc">算术/关系/逻辑运算符、表达式求值。</p>
+        </div>
+        <span class="status planned" data-feature="cpp/basics/arith-operators" data-status="planned">○ planned</span>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ↓ Track 2–11：按 Step 3 规则从 docs/roadmap.md 转写 -->
+
+  <section>
+    <h3>Track 2 · 指针/引用/内存 <span>0/5</span></h3>
+    <ul class="features">
+      <li>
+        <div>
+          <span class="badge std-cpp98">cpp98</span>指针与数组
+          <p class="desc">指针、数组_decay、指针算术。</p>
+        </div>
+        <span class="status planned" data-feature="cpp/memory/pointers" data-status="planned">○ planned</span>
+      </li>
+      <li>
+        <div>
+          <span class="badge std-cpp98">cpp98</span>引用 (lvalue ref)
+          <p class="desc">左值引用、引用与指针的区别。</p>
+        </div>
+        <span class="status planned" data-feature="cpp/memory/references" data-status="planned">○ planned</span>
+      </li>
+      <li>
+        <div>
+          <span class="badge std-cpp11">cpp11</span>const 与 constexpr
+          <p class="desc">const 语义、编译期常量。</p>
+        </div>
+        <span class="status planned" data-feature="cpp/memory/const" data-status="planned">○ planned</span>
+      </li>
+      <li>
+        <div>
+          <span class="badge std-cpp98">cpp98</span>动态内存 new/delete
+          <p class="desc">堆分配、手动管理生命周期。</p>
+        </div>
+        <span class="status planned" data-feature="cpp/memory/new-delete" data-status="planned">○ planned</span>
+      </li>
+      <li>
+        <div>
+          <span class="badge std-cpp17">cpp17</span>string 与 string_view
+          <p class="desc">字符串封装、只读视图。</p>
+        </div>
+        <span class="status planned" data-feature="cpp/memory/string-view" data-status="planned">○ planned</span>
+      </li>
+    </ul>
+  </section>
+
+  <section>
+    <h3>Track 3 · 复合类型 <span>0/4</span></h3>
+    <ul class="features">
+      <li>
+        <div>
+          <span class="badge std-cpp98">cpp98</span>struct 与聚合
+          <p class="desc">聚合类型、成员布局。</p>
+        </div>
+        <span class="status planned" data-feature="cpp/composite/struct" data-status="planned">○ planned</span>
+      </li>
+      <li>
+        <div>
+          <span class="badge std-cpp98">cpp98</span>class、访问控制、构造/析构
+          <p class="desc">类、访问说明符、构造/析构函数。</p>
+        </div>
+        <span class="status planned" data-feature="cpp/composite/class-basics" data-status="planned">○ planned</span>
+      </li>
+      <li>
+        <div>
+          <span class="badge std-cpp11">cpp11</span>enum / enum class
+          <p class="desc">枚举与作用域枚举。</p>
+        </div>
+        <span class="status planned" data-feature="cpp/composite/enum" data-status="planned">○ planned</span>
+      </li>
+      <li>
+        <div>
+          <span class="badge std-cpp17">cpp17</span>结构化绑定
+          <p class="desc">多返回值解构。</p>
+        </div>
+        <span class="status planned" data-feature="cpp/composite/structured-bindings" data-status="planned">○ planned</span>
+      </li>
+    </ul>
+  </section>
+
+  <section>
+    <h3>Track 4 · 函数进阶 <span>0/4</span></h3>
+    <ul class="features">
+      <li>
+        <div>
+          <span class="badge std-cpp98">cpp98</span>重载与 name lookup
+          <p class="desc">重载解析、名字查找。</p>
+        </div>
+        <span class="status planned" data-feature="cpp/funcs/overloading" data-status="planned">○ planned</span>
+      </li>
+      <li>
+        <div>
+          <span class="badge std-cpp98">cpp98</span>函数指针与 std::function
+          <p class="desc">回调、多态调用封装。</p>
+        </div>
+        <span class="status planned" data-feature="cpp/funcs/function-pointers" data-status="planned">○ planned</span>
+      </li>
+      <li>
+        <div>
+          <span class="badge std-cpp11">cpp11</span>lambda 表达式
+          <p class="desc">匿名函数、捕获。</p>
+        </div>
+        <span class="status planned" data-feature="cpp/funcs/lambda" data-status="planned">○ planned</span>
+      </li>
+      <li>
+        <div>
+          <span class="badge std-cpp14">cpp14</span>泛型 lambda
+          <p class="desc">auto 参数 lambda。</p>
+        </div>
+        <span class="status planned" data-feature="cpp/funcs/generic-lambda" data-status="planned">○ planned</span>
+      </li>
+    </ul>
+  </section>
+
+  <section>
+    <h3>Track 5 · 面向对象 <span>0/5</span></h3>
+    <ul class="features">
+      <li>
+        <div>
+          <span class="badge std-cpp98">cpp98</span>封装与不变式
+          <p class="desc">私有成员、类不变式。</p>
+        </div>
+        <span class="status planned" data-feature="cpp/oop/encapsulation" data-status="planned">○ planned</span>
+      </li>
+      <li>
+        <div>
+          <span class="badge std-cpp98">cpp98</span>继承
+          <p class="desc">基类/派生类、is-a。</p>
+        </div>
+        <span class="status planned" data-feature="cpp/oop/inheritance" data-status="planned">○ planned</span>
+      </li>
+      <li>
+        <div>
+          <span class="badge std-cpp98">cpp98</span>virtual 与多态
+          <p class="desc">虚函数、动态分发。</p>
+        </div>
+        <span class="status planned" data-feature="cpp/oop/polymorphism" data-status="planned">○ planned</span>
+      </li>
+      <li>
+        <div>
+          <span class="badge std-cpp98">cpp98</span>多继承与虚继承
+          <p class="desc">菱形继承、虚基类。</p>
+        </div>
+        <span class="status planned" data-feature="cpp/oop/multiple-inheritance" data-status="planned">○ planned</span>
+      </li>
+      <li>
+        <div>
+          <span class="badge std-cpp98">cpp98</span>RTTI: dynamic_cast / typeid
+          <p class="desc">运行时类型识别。</p>
+        </div>
+        <span class="status planned" data-feature="cpp/oop/rtti" data-status="planned">○ planned</span>
+      </li>
+    </ul>
+  </section>
+
+  <section>
+    <h3>Track 6 · 资源与移动语义 <span>0/6</span></h3>
+    <ul class="features">
+      <li>
+        <div>
+          <span class="badge std-cpp98">cpp98</span>RAII
+          <p class="desc">资源即对象、栈展开释放。</p>
+        </div>
+        <span class="status planned" data-feature="cpp/resource/raii" data-status="planned">○ planned</span>
+      </li>
+      <li>
+        <div>
+          <span class="badge std-cpp11">cpp11</span>右值引用与移动语义
+          <p class="desc">右值引用、move、避免拷贝。</p>
+        </div>
+        <span class="status planned" data-feature="cpp/resource/move" data-status="planned">○ planned</span>
+      </li>
+      <li>
+        <div>
+          <span class="badge std-cpp11">cpp11</span>完美转发 std::forward
+          <p class="desc">保持值类别的泛型转发。</p>
+        </div>
+        <span class="status planned" data-feature="cpp/resource/perfect-forwarding" data-status="planned">○ planned</span>
+      </li>
+      <li>
+        <div>
+          <span class="badge std-cpp11">cpp11</span>unique_ptr / shared_ptr / weak_ptr
+          <p class="desc">所有权智能指针。</p>
+        </div>
+        <span class="status planned" data-feature="cpp/resource/smart-pointers" data-status="planned">○ planned</span>
+      </li>
+      <li>
+        <div>
+          <span class="badge std-cpp98">cpp98</span>异常与异常安全等级
+          <p class="desc">抛出/捕获、异常安全保证。</p>
+        </div>
+        <span class="status planned" data-feature="cpp/resource/exceptions" data-status="planned">○ planned</span>
+      </li>
+      <li>
+        <div>
+          <span class="badge std-cpp11">cpp11</span>三/五/零法则
+          <p class="desc">资源管理类的特殊成员。</p>
+        </div>
+        <span class="status planned" data-feature="cpp/resource/rule-of-5" data-status="planned">○ planned</span>
+      </li>
+    </ul>
+  </section>
+
+  <section>
+    <h3>Track 7 · 模板 <span>0/6</span></h3>
+    <ul class="features">
+      <li>
+        <div>
+          <span class="badge std-cpp98">cpp98</span>函数模板
+          <p class="desc">泛型函数、实例化。</p>
+        </div>
+        <span class="status planned" data-feature="cpp/templates/function-templates" data-status="planned">○ planned</span>
+      </li>
+      <li>
+        <div>
+          <span class="badge std-cpp98">cpp98</span>类模板
+          <p class="desc">泛型类型、参数。</p>
+        </div>
+        <span class="status planned" data-feature="cpp/templates/class-templates" data-status="planned">○ planned</span>
+      </li>
+      <li>
+        <div>
+          <span class="badge std-cpp98">cpp98</span>特化与偏特化
+          <p class="desc">定制模板行为。</p>
+        </div>
+        <span class="status planned" data-feature="cpp/templates/specialization" data-status="planned">○ planned</span>
+      </li>
+      <li>
+        <div>
+          <span class="badge std-cpp11">cpp11</span>可变参数模板
+          <p class="desc">参数包、折叠。</p>
+        </div>
+        <span class="status planned" data-feature="cpp/templates/variadic" data-status="planned">○ planned</span>
+      </li>
+      <li>
+        <div>
+          <span class="badge std-cpp17">cpp17</span>类模板参数推导 CTAD
+          <p class="desc">构造推导模板参数。</p>
+        </div>
+        <span class="status planned" data-feature="cpp/templates/ctad" data-status="planned">○ planned</span>
+      </li>
+      <li>
+        <div>
+          <span class="badge std-cpp20">cpp20</span>concepts 与约束
+          <p class="desc">命名约束、requires。</p>
+        </div>
+        <span class="status planned" data-feature="cpp/templates/concepts" data-status="planned">○ planned</span>
+      </li>
+    </ul>
+  </section>
+
+  <section>
+    <h3>Track 8 · 标准库 <span>0/6</span></h3>
+    <ul class="features">
+      <li>
+        <div>
+          <span class="badge std-cpp98">cpp98</span>容器总览 (vector/map/unordered_map)
+          <p class="desc">顺序/关联/无序容器。</p>
+        </div>
+        <span class="status planned" data-feature="cpp/stdlib/containers" data-status="planned">○ planned</span>
+      </li>
+      <li>
+        <div>
+          <span class="badge std-cpp98">cpp98</span>迭代器
+          <p class="desc">迭代器分类与失效。</p>
+        </div>
+        <span class="status planned" data-feature="cpp/stdlib/iterators" data-status="planned">○ planned</span>
+      </li>
+      <li>
+        <div>
+          <span class="badge std-cpp98">cpp98</span>&lt;algorithm&gt;
+          <p class="desc">通用算法、迭代器接口。</p>
+        </div>
+        <span class="status planned" data-feature="cpp/stdlib/algorithms" data-status="planned">○ planned</span>
+      </li>
+      <li>
+        <div>
+          <span class="badge std-cpp20">cpp20</span>ranges
+          <p class="desc">惰性管道、组合算法。</p>
+        </div>
+        <span class="status planned" data-feature="cpp/stdlib/ranges" data-status="planned">○ planned</span>
+      </li>
+      <li>
+        <div>
+          <span class="badge std-cpp17">cpp17</span>optional/variant/any/tuple
+          <p class="desc">和类型与可选值。</p>
+        </div>
+        <span class="status planned" data-feature="cpp/stdlib/optional-variant" data-status="planned">○ planned</span>
+      </li>
+      <li>
+        <div>
+          <span class="badge std-cpp11">cpp11</span>string 与正则
+          <p class="desc">正则库 &lt;regex&gt;。</p>
+        </div>
+        <span class="status planned" data-feature="cpp/stdlib/string-regex" data-status="planned">○ planned</span>
+      </li>
+    </ul>
+  </section>
+
+  <section>
+    <h3>Track 9 · 并发 <span>0/5</span></h3>
+    <ul class="features">
+      <li>
+        <div>
+          <span class="badge std-cpp11">cpp11</span>thread 基础
+          <p class="desc">线程创建、join/detach。</p>
+        </div>
+        <span class="status planned" data-feature="cpp/concurrency/thread" data-status="planned">○ planned</span>
+      </li>
+      <li>
+        <div>
+          <span class="badge std-cpp11">cpp11</span>mutex / lock_guard / lock
+          <p class="desc">互斥、RAII 锁。</p>
+        </div>
+        <span class="status planned" data-feature="cpp/concurrency/mutex" data-status="planned">○ planned</span>
+      </li>
+      <li>
+        <div>
+          <span class="badge std-cpp11">cpp11</span>async / future / promise
+          <p class="desc">异步结果、单次同步。</p>
+        </div>
+        <span class="status planned" data-feature="cpp/concurrency/async-future" data-status="planned">○ planned</span>
+      </li>
+      <li>
+        <div>
+          <span class="badge std-cpp11">cpp11</span>原子操作与内存序
+          <p class="desc">无锁、内存模型。</p>
+        </div>
+        <span class="status planned" data-feature="cpp/concurrency/atomics" data-status="planned">○ planned</span>
+      </li>
+      <li>
+        <div>
+          <span class="badge std-cpp20">cpp20</span>协程 coroutines
+          <p class="desc">co_await/co_yield、挂起恢复。</p>
+        </div>
+        <span class="status planned" data-feature="cpp/concurrency/coroutines" data-status="planned">○ planned</span>
+      </li>
+    </ul>
+  </section>
+
+  <section>
+    <h3>Track 10 · 现代 C++ 精选 <span>0/5</span></h3>
+    <ul class="features">
+      <li>
+        <div>
+          <span class="badge std-cpp14">cpp14</span>constexpr/consteval/constinit
+          <p class="desc">编译期求值与初始化。</p>
+        </div>
+        <span class="status planned" data-feature="cpp/modern/constexpr" data-status="planned">○ planned</span>
+      </li>
+      <li>
+        <div>
+          <span class="badge std-cpp20">cpp20</span>三路比较 &lt;=&gt;
+          <p class="desc">一致比较运算符。</p>
+        </div>
+        <span class="status planned" data-feature="cpp/modern/spaceship" data-status="planned">○ planned</span>
+      </li>
+      <li>
+        <div>
+          <span class="badge std-cpp20">cpp20</span>modules
+          <p class="desc">模块、替代头文件。</p>
+        </div>
+        <span class="status planned" data-feature="cpp/modern/modules" data-status="planned">○ planned</span>
+      </li>
+      <li>
+        <div>
+          <span class="badge std-cpp20">cpp20</span>用 concept/ranges/模块综合重写一例
+          <p class="desc">现代特性综合实践。</p>
+        </div>
+        <span class="status planned" data-feature="cpp/modern/rewrite" data-status="planned">○ planned</span>
+      </li>
+      <li>
+        <div>
+          <span class="badge std-cpp23">cpp23</span>C++23 亮点 (expected/print/deducing this)
+          <p class="desc">expected、print、推导 this。</p>
+        </div>
+        <span class="status planned" data-feature="cpp/modern/cpp23" data-status="planned">○ planned</span>
+      </li>
+    </ul>
+  </section>
+
+  <section>
+    <h3>Track 11 · 进阶与工程 <span>0/6</span></h3>
+    <ul class="features">
+      <li>
+        <div>
+          <span class="badge std-cpp11">cpp11</span>类型推导深度 (decltype)
+          <p class="desc">decltype、模板推导规则。</p>
+        </div>
+        <span class="status planned" data-feature="cpp/advanced/type-deduction" data-status="planned">○ planned</span>
+      </li>
+      <li>
+        <div>
+          <span class="badge std-cpp17">cpp17</span>SFINAE 与 if constexpr
+          <p class="desc">编译期条件、SFINAE 技巧。</p>
+        </div>
+        <span class="status planned" data-feature="cpp/advanced/sfinae" data-status="planned">○ planned</span>
+      </li>
+      <li>
+        <div>
+          <span class="badge std-cpp11">cpp11</span>type traits
+          <p class="desc">类型查询与变换。</p>
+        </div>
+        <span class="status planned" data-feature="cpp/advanced/type-traits" data-status="planned">○ planned</span>
+      </li>
+      <li>
+        <div>
+          <span class="badge std-cpp98">cpp98</span>未定义行为 (UB) 与常见坑
+          <p class="desc">UB、常见陷阱。</p>
+        </div>
+        <span class="status planned" data-feature="cpp/advanced/ub" data-status="planned">○ planned</span>
+      </li>
+      <li>
+        <div>
+          <span class="badge std-na">n/a</span>工具链: CMake/clang-tidy/sanitizers/gdb
+          <p class="desc">构建、静态分析、调试。</p>
+        </div>
+        <span class="status planned" data-feature="cpp/advanced/toolchain" data-status="planned">○ planned</span>
+      </li>
+      <li>
+        <div>
+          <span class="badge std-cpp98">cpp98</span>编译模型 / ODR / 头文件
+          <p class="desc">翻译单元、ODR、包含。</p>
+        </div>
+        <span class="status planned" data-feature="cpp/advanced/compilation-model" data-status="planned">○ planned</span>
+      </li>
+    </ul>
+  </section>
+
+  <h2>建议学习路径</h2>
+  <p class="lead">按依赖渐进分阶段；每阶段尽量做完再进入下一阶段。</p>
+  <ol>
+    <li><strong>打基础</strong>：hello → types → control-flow → arith-operators → functions → scope-lifetime</li>
+    <li><strong>内存与复合类型</strong>：pointers → references → const → new-delete → string-view → struct → enum → class-basics</li>
+    <li><strong>函数进阶与 OOP</strong>：overloading → function-pointers → lambda → encapsulation → inheritance → polymorphism → rtti → multiple-inheritance</li>
+    <li><strong>资源与移动语义</strong>：raii → move → perfect-forwarding → smart-pointers → exceptions → rule-of-5</li>
+    <li><strong>模板</strong>：function-templates → class-templates → specialization → variadic → ctad → concepts</li>
+    <li><strong>标准库与并发</strong>：containers → iterators → algorithms → ranges → optional-variant → string-regex → thread → mutex → async-future → atomics → coroutines</li>
+    <li><strong>现代精选与进阶</strong>：constexpr → spaceship → modules → rewrite → cpp23 → type-deduction → sfinae → type-traits → ub → toolchain → compilation-model</li>
+  </ol>
+
+  <footer>覆盖标记手工维护；用 <code>python -m track catalog-check --lang cpp</code> 校验一致性。</footer>
+</main>
+</body>
+</html>
