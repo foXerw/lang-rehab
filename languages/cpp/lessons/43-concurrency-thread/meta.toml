@@ -1,0 +1,8 @@
+id = "cpp/concurrency/thread"
+title = "thread 基础"
+track = "concurrency"
+order = 43
+prerequisites = ["cpp/funcs/lambda"]
+introduced = "cpp11"
+tags = ["thread", "join", "concurrency", "cpp11"]
+objective = "用 std::thread 启动新线程并在主线程等待其完成。"
