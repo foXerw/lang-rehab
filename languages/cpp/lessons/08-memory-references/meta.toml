@@ -1,0 +1,8 @@
+id = "cpp/memory/references"
+title = "引用 (lvalue ref)"
+track = "memory"
+order = 8
+prerequisites = ["cpp/memory/pointers"]
+introduced = "cpp98"
+tags = ["reference", "lvalue", "alias"]
+objective = "理解引用是已绑定变量的别名，会用引用修改实参。"
