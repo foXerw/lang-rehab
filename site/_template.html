@@ -17,19 +17,20 @@
   <p class="lead"><!-- 2–4 句语言概述：定位、范式、为什么值得复健。 --></p>
   <div class="tags"><!-- <span>范式标签</span> --></div>
 
-  <h2>特性目录 <span class="totals">课程覆盖 N / M</span></h2>
+  <h2>特性目录</h2>
   <!--
-    每个 track 一个 <section>；每条特性用：
-      <span class="status planned" data-feature="LANG_KEY/track/topic" data-status="planned">○ planned</span>
+    每个 track 一个 <section>；每条特性把 data-feature / data-status 放在 <li> 上：
+      <li data-feature="LANG_KEY/track/topic" data-status="planned">
     有 lesson 目录的改 available。新增后跑：python -m track catalog-check --lang LANG_KEY
+    data-feature/data-status 是机器可读的隐藏目录元数据，页面不再展示课程覆盖进度。
     非 C++ 标准徽标：在 assets/style.css 补 .std-<key> 背景色类（.badge 默认 color:#fff 无背景）。
   -->
   <section>
-    <h3>Track 1 · … <span>0/n</span></h3>
+    <h3>Track 1 · …</h3>
     <ul class="features">
-      <li>
-        <div><span class="badge std-…">…</span>特性标题<p class="desc">一句话说明。</p></div>
-        <span class="status planned" data-feature="LANG_KEY/…/…" data-status="planned">○ planned</span>
+      <li data-feature="LANG_KEY/…/…" data-status="planned">
+        <div class="feat-head"><span class="badge std-…">…</span><h4>特性标题</h4></div>
+        <p class="intro">2–4 句特性介绍：它是什么、为什么重要、关键点或关键词。</p>
       </li>
     </ul>
   </section>
@@ -37,7 +38,7 @@
   <h2>建议学习路径</h2>
   <ol><li><!-- 阶段顺序 --></li></ol>
 
-  <footer>覆盖标记手工维护；用 <code>python -m track catalog-check --lang LANG_KEY</code> 校验。</footer>
+  <footer>开发笔记：每节落地课程后，运行 <code>python -m track catalog-check --lang LANG_KEY</code> 校验目录页与课程一致性。</footer>
 </main>
 </body>
 </html>

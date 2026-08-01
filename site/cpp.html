@@ -23,478 +23,302 @@
     <span>系统级</span><span>多范式</span><span>静态类型</span><span>编译型</span><span>零开销抽象</span>
   </div>
 
-  <h2>特性目录 <span class="totals">课程覆盖 2 / 58</span></h2>
+  <h2>特性目录</h2>
 
   <section>
-    <h3>Track 1 · 基础 <span>2/6</span></h3>
+    <h3>Track 1 · 基础</h3>
     <ul class="features">
-      <li>
-        <div>
-          <span class="badge std-cpp98">cpp98</span>Hello, World 与 main
-          <p class="desc">程序入口、main 签名、标准流。</p>
-        </div>
-        <span class="status available" data-feature="cpp/basics/hello" data-status="available">✓ available</span>
+      <li data-feature="cpp/basics/hello" data-status="available">
+        <div class="feat-head"><span class="badge std-cpp98">cpp98</span><h4>Hello, World 与 main</h4></div>
+        <p class="intro">每个 C++ 程序的入口都是 <code>main</code>；返回 0 表示正常退出。这一节建立“写源码 → 编译 → 运行”的最小心智模型，并认识标准流 <code>std::cout</code> 的基本用法，为后续所有章节提供可运行的落脚点。</p>
       </li>
-      <li>
-        <div>
-          <span class="badge std-cpp11">cpp11</span>基本类型与 auto
-          <p class="desc">内置类型、auto 类型推导。</p>
-        </div>
-        <span class="status available" data-feature="cpp/basics/types" data-status="available">✓ available</span>
+      <li data-feature="cpp/basics/types" data-status="available">
+        <div class="feat-head"><span class="badge std-cpp11">cpp11</span><h4>基本类型与 auto</h4></div>
+        <p class="intro">C++ 提供固定宽度的内置类型（<code>int</code>、<code>double</code>、<code>char</code> …），并在 C++11 起引入 <code>auto</code> 让编译器推导变量类型。理解取值范围、隐式转换规则，以及 <code>auto</code> 会丢弃引用与 <code>const</code> 的推导边界，是写出高效且不易踩坑代码的前提。</p>
       </li>
-      <li>
-        <div>
-          <span class="badge std-cpp11">cpp11</span>控制流 if/for/while/range-for
-          <p class="desc">分支、循环、range-for。</p>
-        </div>
-        <span class="status planned" data-feature="cpp/basics/control-flow" data-status="planned">○ planned</span>
+      <li data-feature="cpp/basics/control-flow" data-status="planned">
+        <div class="feat-head"><span class="badge std-cpp11">cpp11</span><h4>控制流 if/for/while/range-for</h4></div>
+        <p class="intro">分支（<code>if</code>/<code>switch</code>）与循环（<code>for</code>/<code>while</code>/<code>do-while</code>）构成程序骨架，C++11 的 range-for 让遍历容器更简洁安全。本节强调用最直接的结构表达意图，并避开悬空 <code>else</code>、漏写 <code>break</code> 等经典陷阱。</p>
       </li>
-      <li>
-        <div>
-          <span class="badge std-cpp98">cpp98</span>函数、参数传递、默认参数
-          <p class="desc">函数定义、值/引用传递、默认实参。</p>
-        </div>
-        <span class="status planned" data-feature="cpp/basics/functions" data-status="planned">○ planned</span>
+      <li data-feature="cpp/basics/functions" data-status="planned">
+        <div class="feat-head"><span class="badge std-cpp98">cpp98</span><h4>函数、参数传递、默认参数</h4></div>
+        <p class="intro">函数是把意图命名出来、控制作用域的基本单位。这里关注值传递与引用传递的差异、默认实参的声明位置，以及返回值如何被拷贝或被 RVO 省略，让你在性能与可读性之间做对选择。</p>
       </li>
-      <li>
-        <div>
-          <span class="badge std-cpp98">cpp98</span>作用域与生命周期
-          <p class="desc">块作用域、对象生命周期。</p>
-        </div>
-        <span class="status planned" data-feature="cpp/basics/scope-lifetime" data-status="planned">○ planned</span>
+      <li data-feature="cpp/basics/scope-lifetime" data-status="planned">
+        <div class="feat-head"><span class="badge std-cpp98">cpp98</span><h4>作用域与生命周期</h4></div>
+        <p class="intro">名字只在它的作用域内可见，对象则在生命周期结束时自动销毁——这是 C++ 资源管理的心脏。本节理清块作用域、静态/线程局部存储期，以及构造与析构的精确时机，为后续 RAII 打下基础。</p>
       </li>
-      <li>
-        <div>
-          <span class="badge std-cpp98">cpp98</span>运算符与表达式
-          <p class="desc">算术/关系/逻辑运算符、表达式求值。</p>
-        </div>
-        <span class="status planned" data-feature="cpp/basics/arith-operators" data-status="planned">○ planned</span>
-      </li>
-    </ul>
-  </section>
-
-  <!-- ↓ Track 2–11：按 Step 3 规则从 docs/roadmap.md 转写 -->
-
-  <section>
-    <h3>Track 2 · 指针/引用/内存 <span>0/5</span></h3>
-    <ul class="features">
-      <li>
-        <div>
-          <span class="badge std-cpp98">cpp98</span>指针与数组
-          <p class="desc">指针、数组_decay、指针算术。</p>
-        </div>
-        <span class="status planned" data-feature="cpp/memory/pointers" data-status="planned">○ planned</span>
-      </li>
-      <li>
-        <div>
-          <span class="badge std-cpp98">cpp98</span>引用 (lvalue ref)
-          <p class="desc">左值引用、引用与指针的区别。</p>
-        </div>
-        <span class="status planned" data-feature="cpp/memory/references" data-status="planned">○ planned</span>
-      </li>
-      <li>
-        <div>
-          <span class="badge std-cpp11">cpp11</span>const 与 constexpr
-          <p class="desc">const 语义、编译期常量。</p>
-        </div>
-        <span class="status planned" data-feature="cpp/memory/const" data-status="planned">○ planned</span>
-      </li>
-      <li>
-        <div>
-          <span class="badge std-cpp98">cpp98</span>动态内存 new/delete
-          <p class="desc">堆分配、手动管理生命周期。</p>
-        </div>
-        <span class="status planned" data-feature="cpp/memory/new-delete" data-status="planned">○ planned</span>
-      </li>
-      <li>
-        <div>
-          <span class="badge std-cpp17">cpp17</span>string 与 string_view
-          <p class="desc">字符串封装、只读视图。</p>
-        </div>
-        <span class="status planned" data-feature="cpp/memory/string-view" data-status="planned">○ planned</span>
+      <li data-feature="cpp/basics/arith-operators" data-status="planned">
+        <div class="feat-head"><span class="badge std-cpp98">cpp98</span><h4>运算符与表达式</h4></div>
+        <p class="intro">运算符的优先级、结合性与求值顺序共同决定表达式的真实含义。本节覆盖算术、关系、逻辑与位运算，重点澄清“未定义求值顺序”与“有符号溢出”这类隐蔽却致命的坑。</p>
       </li>
     </ul>
   </section>
 
   <section>
-    <h3>Track 3 · 复合类型 <span>0/4</span></h3>
+    <h3>Track 2 · 指针/引用/内存</h3>
     <ul class="features">
-      <li>
-        <div>
-          <span class="badge std-cpp98">cpp98</span>struct 与聚合
-          <p class="desc">聚合类型、成员布局。</p>
-        </div>
-        <span class="status planned" data-feature="cpp/composite/struct" data-status="planned">○ planned</span>
+      <li data-feature="cpp/memory/pointers" data-status="planned">
+        <div class="feat-head"><span class="badge std-cpp98">cpp98</span><h4>指针与数组</h4></div>
+        <p class="intro">指针是 C++ 最接近硬件的抽象，承载地址运算与“指向”关系；数组在传参时会退化为指针（decay）。本节建立地址、指针算术与多级指针的心智模型，并指出缓冲区越界等高风险写法。</p>
       </li>
-      <li>
-        <div>
-          <span class="badge std-cpp98">cpp98</span>class、访问控制、构造/析构
-          <p class="desc">类、访问说明符、构造/析构函数。</p>
-        </div>
-        <span class="status planned" data-feature="cpp/composite/class-basics" data-status="planned">○ planned</span>
+      <li data-feature="cpp/memory/references" data-status="planned">
+        <div class="feat-head"><span class="badge std-cpp98">cpp98</span><h4>引用 (lvalue ref)</h4></div>
+        <p class="intro">引用是已有对象的别名，必须在定义时绑定且不可重置，因此比指针更安全。本节对比左值引用与指针的使用场景，并说明 <code>const</code> 引用延长临时对象生命期等关键细节。</p>
       </li>
-      <li>
-        <div>
-          <span class="badge std-cpp11">cpp11</span>enum / enum class
-          <p class="desc">枚举与作用域枚举。</p>
-        </div>
-        <span class="status planned" data-feature="cpp/composite/enum" data-status="planned">○ planned</span>
+      <li data-feature="cpp/memory/const" data-status="planned">
+        <div class="feat-head"><span class="badge std-cpp11">cpp11</span><h4>const 与 constexpr</h4></div>
+        <p class="intro"><code>const</code> 承诺“不在本处修改”，而 <code>constexpr</code>（C++11）更进一步要求编译期可求值。两者共同支撑只读接口、常量折叠与模板中的类型推导，是写出可读且可优化代码的基石。</p>
       </li>
-      <li>
-        <div>
-          <span class="badge std-cpp17">cpp17</span>结构化绑定
-          <p class="desc">多返回值解构。</p>
-        </div>
-        <span class="status planned" data-feature="cpp/composite/structured-bindings" data-status="planned">○ planned</span>
+      <li data-feature="cpp/memory/new-delete" data-status="planned">
+        <div class="feat-head"><span class="badge std-cpp98">cpp98</span><h4>动态内存 new/delete</h4></div>
+        <p class="intro"><code>new</code>/<code>delete</code> 在堆上分配并构造/析构对象，手动管理生命周期极易泄漏或重复释放。本节建立“分配即责任”的意识，并理解为何现代 C++ 几乎不再直接使用它们——后面会被 RAII 与智能指针取代。</p>
+      </li>
+      <li data-feature="cpp/memory/string-view" data-status="planned">
+        <div class="feat-head"><span class="badge std-cpp17">cpp17</span><h4>string 与 string_view</h4></div>
+        <p class="intro"><code>std::string</code> 管理可变长字符串的生命期与扩容，C++17 的 <code>std::string_view</code> 则是一个轻量、非拥有的只读视图。本节对比两者的取舍，强调 <code>string_view</code> 不持有数据所带来的悬空风险。</p>
       </li>
     </ul>
   </section>
 
   <section>
-    <h3>Track 4 · 函数进阶 <span>0/4</span></h3>
+    <h3>Track 3 · 复合类型</h3>
     <ul class="features">
-      <li>
-        <div>
-          <span class="badge std-cpp98">cpp98</span>重载与 name lookup
-          <p class="desc">重载解析、名字查找。</p>
-        </div>
-        <span class="status planned" data-feature="cpp/funcs/overloading" data-status="planned">○ planned</span>
+      <li data-feature="cpp/composite/struct" data-status="planned">
+        <div class="feat-head"><span class="badge std-cpp98">cpp98</span><h4>struct 与聚合</h4></div>
+        <p class="intro"><code>struct</code> 把相关数据聚合到一个名字下，是组合用户自定义类型的最简形式。本节聚焦聚合的内存布局、成员初始化（含 C++11 大括号初始化），以及 POD 概念对与 C 交互的意义。</p>
       </li>
-      <li>
-        <div>
-          <span class="badge std-cpp98">cpp98</span>函数指针与 std::function
-          <p class="desc">回调、多态调用封装。</p>
-        </div>
-        <span class="status planned" data-feature="cpp/funcs/function-pointers" data-status="planned">○ planned</span>
+      <li data-feature="cpp/composite/class-basics" data-status="planned">
+        <div class="feat-head"><span class="badge std-cpp98">cpp98</span><h4>class、访问控制、构造/析构</h4></div>
+        <p class="intro"><code>class</code> 在数据之上加入访问控制（<code>public</code>/<code>private</code>）与不变式，由构造函数建立、析构函数收尾。本节练习“资源即对象”的雏形：成员初始化列表、单参构造的隐式转换风险，以及析构顺序。</p>
       </li>
-      <li>
-        <div>
-          <span class="badge std-cpp11">cpp11</span>lambda 表达式
-          <p class="desc">匿名函数、捕获。</p>
-        </div>
-        <span class="status planned" data-feature="cpp/funcs/lambda" data-status="planned">○ planned</span>
+      <li data-feature="cpp/composite/enum" data-status="planned">
+        <div class="feat-head"><span class="badge std-cpp11">cpp11</span><h4>enum / enum class</h4></div>
+        <p class="intro">传统 <code>enum</code> 会污染外层作用域并隐式转为整数，C++11 的 <code>enum class</code> 同时解决了这两个问题。本节对比二者，说明底层类型选择与到整数的显式转换。</p>
       </li>
-      <li>
-        <div>
-          <span class="badge std-cpp14">cpp14</span>泛型 lambda
-          <p class="desc">auto 参数 lambda。</p>
-        </div>
-        <span class="status planned" data-feature="cpp/funcs/generic-lambda" data-status="planned">○ planned</span>
+      <li data-feature="cpp/composite/structured-bindings" data-status="planned">
+        <div class="feat-head"><span class="badge std-cpp17">cpp17</span><h4>结构化绑定</h4></div>
+        <p class="intro">C++17 的结构化绑定可以把结构体、<code>tuple</code> 或数组成员“一次性解包”到具名变量，让多返回值变得可读。本节展示它的三种语义，并指出它在无运行时开销前提下提升表达力的场景。</p>
       </li>
     </ul>
   </section>
 
   <section>
-    <h3>Track 5 · 面向对象 <span>0/5</span></h3>
+    <h3>Track 4 · 函数进阶</h3>
     <ul class="features">
-      <li>
-        <div>
-          <span class="badge std-cpp98">cpp98</span>封装与不变式
-          <p class="desc">私有成员、类不变式。</p>
-        </div>
-        <span class="status planned" data-feature="cpp/oop/encapsulation" data-status="planned">○ planned</span>
+      <li data-feature="cpp/funcs/overloading" data-status="planned">
+        <div class="feat-head"><span class="badge std-cpp98">cpp98</span><h4>重载与 name lookup</h4></div>
+        <p class="intro">C++ 按形参类型区分重载，名字查找与重载解析共同决定最终调用。本节澄清重载、默认实参与名字隐藏之间的交互，以及 ADL（实参依赖查找）如何在泛型代码里发挥关键作用。</p>
       </li>
-      <li>
-        <div>
-          <span class="badge std-cpp98">cpp98</span>继承
-          <p class="desc">基类/派生类、is-a。</p>
-        </div>
-        <span class="status planned" data-feature="cpp/oop/inheritance" data-status="planned">○ planned</span>
+      <li data-feature="cpp/funcs/function-pointers" data-status="planned">
+        <div class="feat-head"><span class="badge std-cpp98">cpp98</span><h4>函数指针与 std::function</h4></div>
+        <p class="intro">函数指针是 C 时代回调的遗留，可拷贝但不持有状态；<code>std::function</code>（C++11）封装任意可调用对象，代价是少量运行时开销。本节对比两者的调用接口，为后续 lambda 与回调设计铺路。</p>
       </li>
-      <li>
-        <div>
-          <span class="badge std-cpp98">cpp98</span>virtual 与多态
-          <p class="desc">虚函数、动态分发。</p>
-        </div>
-        <span class="status planned" data-feature="cpp/oop/polymorphism" data-status="planned">○ planned</span>
+      <li data-feature="cpp/funcs/lambda" data-status="planned">
+        <div class="feat-head"><span class="badge std-cpp11">cpp11</span><h4>lambda 表达式</h4></div>
+        <p class="intro">Lambda 在调用点现场定义可调用对象，并按值或引用捕获上下文。本节聚焦捕获列表、<code>mutable</code> 与生命周期安全（避免捕获引用悬空），让你能用 lambda 替代大多数函数指针。</p>
       </li>
-      <li>
-        <div>
-          <span class="badge std-cpp98">cpp98</span>多继承与虚继承
-          <p class="desc">菱形继承、虚基类。</p>
-        </div>
-        <span class="status planned" data-feature="cpp/oop/multiple-inheritance" data-status="planned">○ planned</span>
-      </li>
-      <li>
-        <div>
-          <span class="badge std-cpp98">cpp98</span>RTTI: dynamic_cast / typeid
-          <p class="desc">运行时类型识别。</p>
-        </div>
-        <span class="status planned" data-feature="cpp/oop/rtti" data-status="planned">○ planned</span>
+      <li data-feature="cpp/funcs/generic-lambda" data-status="planned">
+        <div class="feat-head"><span class="badge std-cpp14">cpp14</span><h4>泛型 lambda</h4></div>
+        <p class="intro">C++14 让 lambda 接受 <code>auto</code> 参数，从而成为简化的模板可调用对象。本节展示泛型 lambda 在重载、<code>std::function</code> 与递归中的用法，并指出它对模板推导规则的依赖。</p>
       </li>
     </ul>
   </section>
 
   <section>
-    <h3>Track 6 · 资源与移动语义 <span>0/6</span></h3>
+    <h3>Track 5 · 面向对象</h3>
     <ul class="features">
-      <li>
-        <div>
-          <span class="badge std-cpp98">cpp98</span>RAII
-          <p class="desc">资源即对象、栈展开释放。</p>
-        </div>
-        <span class="status planned" data-feature="cpp/resource/raii" data-status="planned">○ planned</span>
+      <li data-feature="cpp/oop/encapsulation" data-status="planned">
+        <div class="feat-head"><span class="badge std-cpp98">cpp98</span><h4>封装与不变式</h4></div>
+        <p class="intro">封装不是把数据藏起来那么简单，而是用私有成员守住“对象永远处于合法状态”这一不变式。本节练习访问说明符、<code>this</code>，以及“按引用/<code>const</code> 返回成员”等接口设计，为继承层打基础。</p>
       </li>
-      <li>
-        <div>
-          <span class="badge std-cpp11">cpp11</span>右值引用与移动语义
-          <p class="desc">右值引用、move、避免拷贝。</p>
-        </div>
-        <span class="status planned" data-feature="cpp/resource/move" data-status="planned">○ planned</span>
+      <li data-feature="cpp/oop/inheritance" data-status="planned">
+        <div class="feat-head"><span class="badge std-cpp98">cpp98</span><h4>继承</h4></div>
+        <p class="intro">公有继承表达“is-a”关系，派生类复用并扩展基类的接口与实现。本节澄清基类成员的访问级别、对象切片问题，以及何时应改用组合而非继承。</p>
       </li>
-      <li>
-        <div>
-          <span class="badge std-cpp11">cpp11</span>完美转发 std::forward
-          <p class="desc">保持值类别的泛型转发。</p>
-        </div>
-        <span class="status planned" data-feature="cpp/resource/perfect-forwarding" data-status="planned">○ planned</span>
+      <li data-feature="cpp/oop/polymorphism" data-status="planned">
+        <div class="feat-head"><span class="badge std-cpp98">cpp98</span><h4>virtual 与多态</h4></div>
+        <p class="intro"><code>virtual</code> 启用动态分发：通过基类指针/引用调用实际派生类的实现，是 OOP 多态的核心。本节强调虚函数表开销、虚析构的必要性，以及纯虚函数/抽象类的角色。</p>
       </li>
-      <li>
-        <div>
-          <span class="badge std-cpp11">cpp11</span>unique_ptr / shared_ptr / weak_ptr
-          <p class="desc">所有权智能指针。</p>
-        </div>
-        <span class="status planned" data-feature="cpp/resource/smart-pointers" data-status="planned">○ planned</span>
+      <li data-feature="cpp/oop/multiple-inheritance" data-status="planned">
+        <div class="feat-head"><span class="badge std-cpp98">cpp98</span><h4>多继承与虚继承</h4></div>
+        <p class="intro">C++ 允许多继承，但菱形继承会带来二义性与重复的基类子对象。本节引入虚基类（<code>virtual</code> 继承）解决重复基类问题，并讨论“多继承接口 + 单实现”的常见设计。</p>
       </li>
-      <li>
-        <div>
-          <span class="badge std-cpp98">cpp98</span>异常与异常安全等级
-          <p class="desc">抛出/捕获、异常安全保证。</p>
-        </div>
-        <span class="status planned" data-feature="cpp/resource/exceptions" data-status="planned">○ planned</span>
-      </li>
-      <li>
-        <div>
-          <span class="badge std-cpp11">cpp11</span>三/五/零法则
-          <p class="desc">资源管理类的特殊成员。</p>
-        </div>
-        <span class="status planned" data-feature="cpp/resource/rule-of-5" data-status="planned">○ planned</span>
+      <li data-feature="cpp/oop/rtti" data-status="planned">
+        <div class="feat-head"><span class="badge std-cpp98">cpp98</span><h4>RTTI: dynamic_cast / typeid</h4></div>
+        <p class="intro">运行时类型信息（RTTI）通过 <code>dynamic_cast</code> 安全向下转型、用 <code>typeid</code> 比较 dynamic 类型。本节说明 RTTI 依赖虚函数表、为何非多态类型无法使用，以及在何时应优先用虚函数替代它。</p>
       </li>
     </ul>
   </section>
 
   <section>
-    <h3>Track 7 · 模板 <span>0/6</span></h3>
+    <h3>Track 6 · 资源与移动语义</h3>
     <ul class="features">
-      <li>
-        <div>
-          <span class="badge std-cpp98">cpp98</span>函数模板
-          <p class="desc">泛型函数、实例化。</p>
-        </div>
-        <span class="status planned" data-feature="cpp/templates/function-templates" data-status="planned">○ planned</span>
+      <li data-feature="cpp/resource/raii" data-status="planned">
+        <div class="feat-head"><span class="badge std-cpp98">cpp98</span><h4>RAII</h4></div>
+        <p class="intro">RAII（资源获取即初始化）把资源的获取与对象构造绑定、释放与析构绑定，让栈展开也能安全释放。这是 C++ 区别于带 GC 语言的基石——后续智能指针、锁、文件句柄都建立在它之上。</p>
       </li>
-      <li>
-        <div>
-          <span class="badge std-cpp98">cpp98</span>类模板
-          <p class="desc">泛型类型、参数。</p>
-        </div>
-        <span class="status planned" data-feature="cpp/templates/class-templates" data-status="planned">○ planned</span>
+      <li data-feature="cpp/resource/move" data-status="planned">
+        <div class="feat-head"><span class="badge std-cpp11">cpp11</span><h4>右值引用与移动语义</h4></div>
+        <p class="intro">C++11 引入右值引用与移动构造/赋值，让昂贵的深拷贝变成廉价的资源转移。本节理解值类别（lvalue/xvalue/prvalue）、<code>std::move</code> 仅是转换而非移动，以及移动后源对象处于“有效但未指定”状态。</p>
       </li>
-      <li>
-        <div>
-          <span class="badge std-cpp98">cpp98</span>特化与偏特化
-          <p class="desc">定制模板行为。</p>
-        </div>
-        <span class="status planned" data-feature="cpp/templates/specialization" data-status="planned">○ planned</span>
+      <li data-feature="cpp/resource/perfect-forwarding" data-status="planned">
+        <div class="feat-head"><span class="badge std-cpp11">cpp11</span><h4>完美转发 std::forward</h4></div>
+        <p class="intro"><code>std::forward</code> 在泛型代码里保留实参的左/右值属性，使转发函数（如工厂、<code>emplace</code>）能正确触发移动或拷贝。本节澄清 <code>T&amp;&amp;</code> 是“转发引用”而非右值引用，以及引用折叠规则。</p>
       </li>
-      <li>
-        <div>
-          <span class="badge std-cpp11">cpp11</span>可变参数模板
-          <p class="desc">参数包、折叠。</p>
-        </div>
-        <span class="status planned" data-feature="cpp/templates/variadic" data-status="planned">○ planned</span>
+      <li data-feature="cpp/resource/smart-pointers" data-status="planned">
+        <div class="feat-head"><span class="badge std-cpp11">cpp11</span><h4>unique_ptr / shared_ptr / weak_ptr</h4></div>
+        <p class="intro">智能指针把所有权表达在类型里：<code>unique_ptr</code> 独占、<code>shared_ptr</code> 共享（引用计数）、<code>weak_ptr</code> 打破循环引用。本节比较三者的开销与适用场景，强调“谁拥有谁”应优先用 <code>unique_ptr</code>。</p>
       </li>
-      <li>
-        <div>
-          <span class="badge std-cpp17">cpp17</span>类模板参数推导 CTAD
-          <p class="desc">构造推导模板参数。</p>
-        </div>
-        <span class="status planned" data-feature="cpp/templates/ctad" data-status="planned">○ planned</span>
+      <li data-feature="cpp/resource/exceptions" data-status="planned">
+        <div class="feat-head"><span class="badge std-cpp98">cpp98</span><h4>异常与异常安全等级</h4></div>
+        <p class="intro">异常把错误处理与正常路径分离，但要求代码满足基本/强/不抛异常保证。本节练习 throw/try/catch、RAII 在栈展开中的作用，以及为何现代 C++ 倾向“值而非错误码 + RAII”。</p>
       </li>
-      <li>
-        <div>
-          <span class="badge std-cpp20">cpp20</span>concepts 与约束
-          <p class="desc">命名约束、requires。</p>
-        </div>
-        <span class="status planned" data-feature="cpp/templates/concepts" data-status="planned">○ planned</span>
+      <li data-feature="cpp/resource/rule-of-5" data-status="planned">
+        <div class="feat-head"><span class="badge std-cpp11">cpp11</span><h4>三/五/零法则</h4></div>
+        <p class="intro">当你手写析构、拷贝构造、拷贝赋值之一时，多半也要写另外两个（三法则）；加入移动后变为五法则。C++11 后的最佳实践是“零法则”——让所有资源由 RAII 类型托管，让编译器自动生成正确的特殊成员。</p>
       </li>
     </ul>
   </section>
 
   <section>
-    <h3>Track 8 · 标准库 <span>0/6</span></h3>
+    <h3>Track 7 · 模板</h3>
     <ul class="features">
-      <li>
-        <div>
-          <span class="badge std-cpp98">cpp98</span>容器总览 (vector/map/unordered_map)
-          <p class="desc">顺序/关联/无序容器。</p>
-        </div>
-        <span class="status planned" data-feature="cpp/stdlib/containers" data-status="planned">○ planned</span>
+      <li data-feature="cpp/templates/function-templates" data-status="planned">
+        <div class="feat-head"><span class="badge std-cpp98">cpp98</span><h4>函数模板</h4></div>
+        <p class="intro">函数模板是用类型参数参数化的“蓝图”，编译器根据实参实例化出具体函数。本节聚焦显式/推导实例化、SFINAE 的萌芽，以及模板代码与声明分文件导致的链接错误。</p>
       </li>
-      <li>
-        <div>
-          <span class="badge std-cpp98">cpp98</span>迭代器
-          <p class="desc">迭代器分类与失效。</p>
-        </div>
-        <span class="status planned" data-feature="cpp/stdlib/iterators" data-status="planned">○ planned</span>
+      <li data-feature="cpp/templates/class-templates" data-status="planned">
+        <div class="feat-head"><span class="badge std-cpp98">cpp98</span><h4>类模板</h4></div>
+        <p class="intro">类模板生成参数化类型（如 <code>vector&lt;T&gt;</code>），是泛型数据结构的根基。本节练习类型参数与非类型参数、成员函数的实例化时机，以及显式特化如何为特定类型定制行为。</p>
       </li>
-      <li>
-        <div>
-          <span class="badge std-cpp98">cpp98</span>&lt;algorithm&gt;
-          <p class="desc">通用算法、迭代器接口。</p>
-        </div>
-        <span class="status planned" data-feature="cpp/stdlib/algorithms" data-status="planned">○ planned</span>
+      <li data-feature="cpp/templates/specialization" data-status="planned">
+        <div class="feat-head"><span class="badge std-cpp98">cpp98</span><h4>特化与偏特化</h4></div>
+        <p class="intro">全特化为某一具体类型提供独立实现；偏特化则对类型参数子集做匹配。本节说明二者的语法差异（函数模板只能全特化/重载），以及它们如何成为“编译期多态”的常用工具。</p>
       </li>
-      <li>
-        <div>
-          <span class="badge std-cpp20">cpp20</span>ranges
-          <p class="desc">惰性管道、组合算法。</p>
-        </div>
-        <span class="status planned" data-feature="cpp/stdlib/ranges" data-status="planned">○ planned</span>
+      <li data-feature="cpp/templates/variadic" data-status="planned">
+        <div class="feat-head"><span class="badge std-cpp11">cpp11</span><h4>可变参数模板</h4></div>
+        <p class="intro">可变参数模板接受任意个类型/值参数（参数包），是 <code>tuple</code>、安全 <code>printf</code> 替代等元编程的基础。本节练习递归展开、<code>sizeof...(pack)</code>，并预告 C++17 折叠表达式带来的简化。</p>
       </li>
-      <li>
-        <div>
-          <span class="badge std-cpp17">cpp17</span>optional/variant/any/tuple
-          <p class="desc">和类型与可选值。</p>
-        </div>
-        <span class="status planned" data-feature="cpp/stdlib/optional-variant" data-status="planned">○ planned</span>
+      <li data-feature="cpp/templates/ctad" data-status="planned">
+        <div class="feat-head"><span class="badge std-cpp17">cpp17</span><h4>类模板参数推导 CTAD</h4></div>
+        <p class="intro">C++17 的 CTAD 让编译器从构造函数实参推回类模板参数，于是 <code>pair p{1, "x"s}</code> 不必再写 <code>&lt;int, string&gt;</code>。本节说明推导指引的角色与若干常见陷阱。</p>
       </li>
-      <li>
-        <div>
-          <span class="badge std-cpp11">cpp11</span>string 与正则
-          <p class="desc">正则库 &lt;regex&gt;。</p>
-        </div>
-        <span class="status planned" data-feature="cpp/stdlib/string-regex" data-status="planned">○ planned</span>
+      <li data-feature="cpp/templates/concepts" data-status="planned">
+        <div class="feat-head"><span class="badge std-cpp20">cpp20</span><h4>concepts 与约束</h4></div>
+        <p class="intro">C++20 的 concepts 给模板参数起名并加约束（如 <code>std::integral</code>），让错误信息从深奥的模板树变为人话。本节练习 <code>requires</code> 子句、concept 合取/析取，以及它对重载解析的影响。</p>
       </li>
     </ul>
   </section>
 
   <section>
-    <h3>Track 9 · 并发 <span>0/5</span></h3>
+    <h3>Track 8 · 标准库</h3>
     <ul class="features">
-      <li>
-        <div>
-          <span class="badge std-cpp11">cpp11</span>thread 基础
-          <p class="desc">线程创建、join/detach。</p>
-        </div>
-        <span class="status planned" data-feature="cpp/concurrency/thread" data-status="planned">○ planned</span>
+      <li data-feature="cpp/stdlib/containers" data-status="planned">
+        <div class="feat-head"><span class="badge std-cpp98">cpp98</span><h4>容器总览 (vector/map/unordered_map)</h4></div>
+        <p class="intro">标准库容器按组织方式分为顺序（<code>vector</code>/<code>deque</code>/<code>list</code>）、有序关联（<code>map</code>/<code>set</code>）与无序（<code>unordered_*</code>）。本节比较它们的复杂度保证、迭代器失效规则，让你能为问题选对容器。</p>
       </li>
-      <li>
-        <div>
-          <span class="badge std-cpp11">cpp11</span>mutex / lock_guard / lock
-          <p class="desc">互斥、RAII 锁。</p>
-        </div>
-        <span class="status planned" data-feature="cpp/concurrency/mutex" data-status="planned">○ planned</span>
+      <li data-feature="cpp/stdlib/iterators" data-status="planned">
+        <div class="feat-head"><span class="badge std-cpp98">cpp98</span><h4>迭代器</h4></div>
+        <p class="intro">迭代器是容器与算法之间统一的“指针”接口，按能力分输入/输出/前向/双向/随机访问（C++20 后另加连续）。本节强调 <code>begin/end</code> 区间的半开语义、迭代器失效，以及用 <code>auto</code> 写更安全的循环。</p>
       </li>
-      <li>
-        <div>
-          <span class="badge std-cpp11">cpp11</span>async / future / promise
-          <p class="desc">异步结果、单次同步。</p>
-        </div>
-        <span class="status planned" data-feature="cpp/concurrency/async-future" data-status="planned">○ planned</span>
+      <li data-feature="cpp/stdlib/algorithms" data-status="planned">
+        <div class="feat-head"><span class="badge std-cpp98">cpp98</span><h4>&lt;algorithm&gt;</h4></div>
+        <p class="intro"><code>&lt;algorithm&gt;</code> 提供 <code>sort</code>/<code>find</code>/<code>transform</code>/<code>copy</code> 等与容器解耦的通用算法，只要给定迭代器区间即可用。本节练习常见算法的复杂度保证、谓词形式与 C++17 的并行重载。</p>
       </li>
-      <li>
-        <div>
-          <span class="badge std-cpp11">cpp11</span>原子操作与内存序
-          <p class="desc">无锁、内存模型。</p>
-        </div>
-        <span class="status planned" data-feature="cpp/concurrency/atomics" data-status="planned">○ planned</span>
+      <li data-feature="cpp/stdlib/ranges" data-status="planned">
+        <div class="feat-head"><span class="badge std-cpp20">cpp20</span><h4>ranges</h4></div>
+        <p class="intro">C++20 的 ranges 让算法直接接受“范围”而非迭代器对，并支持 <code>views</code> 惰性管道组合（<code>v | filter | transform</code>）。本节展示它如何让代码更声明式、避免临时容器。</p>
       </li>
-      <li>
-        <div>
-          <span class="badge std-cpp20">cpp20</span>协程 coroutines
-          <p class="desc">co_await/co_yield、挂起恢复。</p>
-        </div>
-        <span class="status planned" data-feature="cpp/concurrency/coroutines" data-status="planned">○ planned</span>
+      <li data-feature="cpp/stdlib/optional-variant" data-status="planned">
+        <div class="feat-head"><span class="badge std-cpp17">cpp17</span><h4>optional/variant/any/tuple</h4></div>
+        <p class="intro"><code>optional</code> 表“可能有值”、<code>variant</code> 表“和类型”、<code>any</code> 表“任意单值”、<code>tuple</code> 聚合异类元素。这一节是现代 C++ 表达“可失败/多态值”的工具集，多数场景可替代裸指针联合或联合体。</p>
+      </li>
+      <li data-feature="cpp/stdlib/string-regex" data-status="planned">
+        <div class="feat-head"><span class="badge std-cpp11">cpp11</span><h4>string 与正则</h4></div>
+        <p class="intro"><code>std::regex</code>（C++11）提供 ECMAScript 语法的正则匹配/替换/迭代，但运行时开销可观。本节练习基本匹配接口，并指出在性能敏感场景应被手写解析或第三方库替代。</p>
       </li>
     </ul>
   </section>
 
   <section>
-    <h3>Track 10 · 现代 C++ 精选 <span>0/5</span></h3>
+    <h3>Track 9 · 并发</h3>
     <ul class="features">
-      <li>
-        <div>
-          <span class="badge std-cpp14">cpp14</span>constexpr/consteval/constinit
-          <p class="desc">编译期求值与初始化。</p>
-        </div>
-        <span class="status planned" data-feature="cpp/modern/constexpr" data-status="planned">○ planned</span>
+      <li data-feature="cpp/concurrency/thread" data-status="planned">
+        <div class="feat-head"><span class="badge std-cpp11">cpp11</span><h4>thread 基础</h4></div>
+        <p class="intro"><code>std::thread</code>（C++11）把可调用对象调度到新线程执行，必须 <code>join</code> 或 <code>detach</code>，否则析构会 <code>std::terminate</code>。本节建立线程创建、参数传递与 <code>main</code> 退出关系等基本心智模型。</p>
       </li>
-      <li>
-        <div>
-          <span class="badge std-cpp20">cpp20</span>三路比较 &lt;=&gt;
-          <p class="desc">一致比较运算符。</p>
-        </div>
-        <span class="status planned" data-feature="cpp/modern/spaceship" data-status="planned">○ planned</span>
+      <li data-feature="cpp/concurrency/mutex" data-status="planned">
+        <div class="feat-head"><span class="badge std-cpp11">cpp11</span><h4>mutex / lock_guard / lock</h4></div>
+        <p class="intro">互斥量保护共享数据，但手动 lock/unlock 易出错；<code>lock_guard</code>/<code>scoped_lock</code>/<code>unique_lock</code> 用 RAII 保证解锁。本节聚焦死锁成因与 <code>std::lock</code>/<code>scoped_lock</code> 的多锁安全获取。</p>
       </li>
-      <li>
-        <div>
-          <span class="badge std-cpp20">cpp20</span>modules
-          <p class="desc">模块、替代头文件。</p>
-        </div>
-        <span class="status planned" data-feature="cpp/modern/modules" data-status="planned">○ planned</span>
+      <li data-feature="cpp/concurrency/async-future" data-status="planned">
+        <div class="feat-head"><span class="badge std-cpp11">cpp11</span><h4>async / future / promise</h4></div>
+        <p class="intro"><code>std::async</code> 返回 <code>future</code> 让你拿到异步结果；<code>promise</code> 则手动设置值。本节比较它们与裸 <code>thread</code> 的差异，并说明 <code>launch</code> 策略与 future 析构的隐式 join 行为。</p>
       </li>
-      <li>
-        <div>
-          <span class="badge std-cpp20">cpp20</span>用 concept/ranges/模块综合重写一例
-          <p class="desc">现代特性综合实践。</p>
-        </div>
-        <span class="status planned" data-feature="cpp/modern/rewrite" data-status="planned">○ planned</span>
+      <li data-feature="cpp/concurrency/atomics" data-status="planned">
+        <div class="feat-head"><span class="badge std-cpp11">cpp11</span><h4>原子操作与内存序</h4></div>
+        <p class="intro"><code>std::atomic</code> 让读写本身不可分割，避免数据竞争与撕裂；内存序（relaxed/acquire-release/seq_cst）决定可见性强弱。本节理解无锁编程的边界，以及为何默认 <code>seq_cst</code> 是最安全的起点。</p>
       </li>
-      <li>
-        <div>
-          <span class="badge std-cpp23">cpp23</span>C++23 亮点 (expected/print/deducing this)
-          <p class="desc">expected、print、推导 this。</p>
-        </div>
-        <span class="status planned" data-feature="cpp/modern/cpp23" data-status="planned">○ planned</span>
+      <li data-feature="cpp/concurrency/coroutines" data-status="planned">
+        <div class="feat-head"><span class="badge std-cpp20">cpp20</span><h4>协程 coroutines</h4></div>
+        <p class="intro">C++20 协程用 <code>co_await</code>/<code>co_yield</code>/<code>co_return</code> 让函数可挂起/恢复，适合生成器与异步 IO。本节建立协程帧、<code>promise_type</code> 与 <code>awaiter</code> 的心智模型——标准库尚未提供任务类型，常需库支持。</p>
       </li>
     </ul>
   </section>
 
   <section>
-    <h3>Track 11 · 进阶与工程 <span>0/6</span></h3>
+    <h3>Track 10 · 现代 C++ 精选</h3>
     <ul class="features">
-      <li>
-        <div>
-          <span class="badge std-cpp11">cpp11</span>类型推导深度 (decltype)
-          <p class="desc">decltype、模板推导规则。</p>
-        </div>
-        <span class="status planned" data-feature="cpp/advanced/type-deduction" data-status="planned">○ planned</span>
+      <li data-feature="cpp/modern/constexpr" data-status="planned">
+        <div class="feat-head"><span class="badge std-cpp14">cpp14</span><h4>constexpr/consteval/constinit</h4></div>
+        <p class="intro"><code>constexpr</code>（C++14 起放宽）允许更多计算在编译期完成；<code>consteval</code>（C++20）强制编译期、<code>constinit</code> 防止动态初始化。本节展示查表、字面量类型，以及把它们用于模板元编程的常见模式。</p>
       </li>
-      <li>
-        <div>
-          <span class="badge std-cpp17">cpp17</span>SFINAE 与 if constexpr
-          <p class="desc">编译期条件、SFINAE 技巧。</p>
-        </div>
-        <span class="status planned" data-feature="cpp/advanced/sfinae" data-status="planned">○ planned</span>
+      <li data-feature="cpp/modern/spaceship" data-status="planned">
+        <div class="feat-head"><span class="badge std-cpp20">cpp20</span><h4>三路比较 &lt;=&gt;</h4></div>
+        <p class="intro">C++20 的 <code>operator&lt;=&gt;</code> 一次定义所有比较运算符，并通过返回类别（强/弱/偏序）表达语义。本节练习让编译器合成 <code>&lt;</code>/<code>==</code>，并理解默认比较的成员逐个比较行为。</p>
       </li>
-      <li>
-        <div>
-          <span class="badge std-cpp11">cpp11</span>type traits
-          <p class="desc">类型查询与变换。</p>
-        </div>
-        <span class="status planned" data-feature="cpp/advanced/type-traits" data-status="planned">○ planned</span>
+      <li data-feature="cpp/modern/modules" data-status="planned">
+        <div class="feat-head"><span class="badge std-cpp20">cpp20</span><h4>modules</h4></div>
+        <p class="intro">模块（<code>export module</code>）替代头文件的文本包含，避免宏污染与重复解析，能显著缩短大项目编译时间。本节练习模块接口/实现单元的拆分、与头文件的互操作，以及目前主流编译器的成熟度差异。</p>
       </li>
-      <li>
-        <div>
-          <span class="badge std-cpp98">cpp98</span>未定义行为 (UB) 与常见坑
-          <p class="desc">UB、常见陷阱。</p>
-        </div>
-        <span class="status planned" data-feature="cpp/advanced/ub" data-status="planned">○ planned</span>
+      <li data-feature="cpp/modern/rewrite" data-status="planned">
+        <div class="feat-head"><span class="badge std-cpp20">cpp20</span><h4>用 concept/ranges/模块综合重写一例</h4></div>
+        <p class="intro">把前述现代特性综合：用 concept 约束、ranges 表达流水线、模块组织接口，重写一段“老式 C++”代码。本节目的在于体会“现代写法”在可读性、类型安全与编译速度上的整体提升。</p>
       </li>
-      <li>
-        <div>
-          <span class="badge std-na">n/a</span>工具链: CMake/clang-tidy/sanitizers/gdb
-          <p class="desc">构建、静态分析、调试。</p>
-        </div>
-        <span class="status planned" data-feature="cpp/advanced/toolchain" data-status="planned">○ planned</span>
+      <li data-feature="cpp/modern/cpp23" data-status="planned">
+        <div class="feat-head"><span class="badge std-cpp23">cpp23</span><h4>C++23 亮点 (expected/print/deducing this)</h4></div>
+        <p class="intro">C++23 带来 <code>std::expected</code>（错误即值）、<code>std::print</code>（格式化输出）、<code>deducing this</code>（显式 this，简化递归/CRTP）等增量改进。本节快速浏览这些亮点，为未来迁移建立认知。</p>
       </li>
-      <li>
-        <div>
-          <span class="badge std-cpp98">cpp98</span>编译模型 / ODR / 头文件
-          <p class="desc">翻译单元、ODR、包含。</p>
-        </div>
-        <span class="status planned" data-feature="cpp/advanced/compilation-model" data-status="planned">○ planned</span>
+    </ul>
+  </section>
+
+  <section>
+    <h3>Track 11 · 进阶与工程</h3>
+    <ul class="features">
+      <li data-feature="cpp/advanced/type-deduction" data-status="planned">
+        <div class="feat-head"><span class="badge std-cpp11">cpp11</span><h4>类型推导深度 (decltype)</h4></div>
+        <p class="intro"><code>decltype</code> 给出表达式的精确类型，与 <code>auto</code> 那套“丢弃值类别”的推导规则不同。本节深入模板参数推导、<code>decltype(auto)</code> 的返回类型转发，以及 <code>auto&amp;&amp;</code> 在转发引用中的角色。</p>
+      </li>
+      <li data-feature="cpp/advanced/sfinae" data-status="planned">
+        <div class="feat-head"><span class="badge std-cpp17">cpp17</span><h4>SFINAE 与 if constexpr</h4></div>
+        <p class="intro">SFINAE 让非法的模板替换“静默失败”而非报错；C++17 的 <code>if constexpr</code> 则能在编译期按条件丢弃分支，大幅简化代码。本节对比两种“编译期分支”手段，并预告 C++20 concepts 的更优解。</p>
+      </li>
+      <li data-feature="cpp/advanced/type-traits" data-status="planned">
+        <div class="feat-head"><span class="badge std-cpp11">cpp11</span><h4>type traits</h4></div>
+        <p class="intro"><code>&lt;type_traits&gt;</code> 提供编译期类型查询（<code>is_integral</code>、<code>is_same</code>）与变换（<code>remove_const</code>），是元编程的基本工具。本节练习它与 <code>constexpr if</code>、concepts 配合，让一份代码针对不同类型走不同路径。</p>
+      </li>
+      <li data-feature="cpp/advanced/ub" data-status="planned">
+        <div class="feat-head"><span class="badge std-cpp98">cpp98</span><h4>未定义行为 (UB) 与常见坑</h4></div>
+        <p class="intro">未定义行为（越界、有符号溢出、数据竞争、违反 ODR）让编译器有权做不可预测的优化。本节梳理最常见的 UB 与未指定行为，理解“它在你的机器上能跑”不等于“它正确”。</p>
+      </li>
+      <li data-feature="cpp/advanced/toolchain" data-status="planned">
+        <div class="feat-head"><span class="badge std-na">n/a</span><h4>工具链: CMake/clang-tidy/sanitizers/gdb</h4></div>
+        <p class="intro">工程级 C++ 不只写代码：CMake 管理构建、clang-tidy 做静态检查、sanitizers（ASan/UBSan/TSan）在运行期查错、gdb 等调试器排查崩溃。本节建立“工具守护质量”的日常工作流。</p>
+      </li>
+      <li data-feature="cpp/advanced/compilation-model" data-status="planned">
+        <div class="feat-head"><span class="badge std-cpp98">cpp98</span><h4>编译模型 / ODR / 头文件</h4></div>
+        <p class="intro">C++ 把每个 <code>.cpp</code> 当作独立翻译单元预处理→编译→再链接，头文件的文本包含带来 ODR（一次定义规则）挑战。本节理解 include guard / pragma once、声明与定义的区别，以及链接错误的常见来源。</p>
       </li>
     </ul>
   </section>
@@ -511,7 +335,7 @@
     <li><strong>现代精选与进阶</strong>：constexpr → spaceship → modules → rewrite → cpp23 → type-deduction → sfinae → type-traits → ub → toolchain → compilation-model</li>
   </ol>
 
-  <footer>覆盖标记手工维护；用 <code>python -m track catalog-check --lang cpp</code> 校验一致性。</footer>
+  <footer>开发笔记：每节落地课程后，运行 <code>python -m track catalog-check --lang cpp</code> 校验目录页与课程一致性。</footer>
 </main>
 </body>
 </html>
