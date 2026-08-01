@@ -1,0 +1,8 @@
+id = "cpp/oop/rtti"
+title = "RTTI: dynamic_cast / typeid"
+track = "oop"
+order = 24
+prerequisites = ["cpp/oop/polymorphism"]
+introduced = "cpp98"
+tags = ["rtti", "dynamic-cast", "typeid", "oop"]
+objective = "用 dynamic_cast 做安全的向下转型，理解 RTTI。"
