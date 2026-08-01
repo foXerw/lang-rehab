@@ -1,0 +1,8 @@
+id = "cpp/templates/ctad"
+title = "类模板参数推导 CTAD"
+track = "templates"
+order = 35
+prerequisites = ["cpp/templates/class-templates"]
+introduced = "cpp17"
+tags = ["ctad", "deduction", "cpp17"]
+objective = "用 CTAD 省去手写类模板参数，从构造实参自动推导。"
