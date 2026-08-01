@@ -1,0 +1,8 @@
+id = "cpp/concurrency/mutex"
+title = "mutex / lock_guard / lock"
+track = "concurrency"
+order = 44
+prerequisites = ["cpp/concurrency/thread"]
+introduced = "cpp11"
+tags = ["mutex", "lock-guard", "synchronization", "cpp11"]
+objective = "用 mutex + lock_guard 保护共享数据，消除数据竞争。"
