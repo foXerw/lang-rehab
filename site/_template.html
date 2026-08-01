@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LANG_NAME · lang-rehab 特性目录</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <strong>lang-rehab · LANG_NAME</strong>
+  <a href="index.html">← 所有语言</a>
+</div></nav>
+
+<main class="wrap">
+  <h1>LANG_NAME</h1>
+  <p class="lead"><!-- 2–4 句语言概述：定位、范式、为什么值得复健。 --></p>
+  <div class="tags"><!-- <span>范式标签</span> --></div>
+
+  <h2>特性目录 <span class="totals">课程覆盖 N / M</span></h2>
+  <!--
+    每个 track 一个 <section>；每条特性用：
+      <span class="status planned" data-feature="LANG_KEY/track/topic" data-status="planned">○ planned</span>
+    有 lesson 目录的改 available。新增后跑：python -m track catalog-check --lang LANG_KEY
+  -->
+  <section>
+    <h3>Track 1 · … <span>0/n</span></h3>
+    <ul class="features">
+      <li>
+        <div><span class="badge std-…">…</span>特性标题<p class="desc">一句话说明。</p></div>
+        <span class="status planned" data-feature="LANG_KEY/…/…" data-status="planned">○ planned</span>
+      </li>
+    </ul>
+  </section>
+
+  <h2>建议学习路径</h2>
+  <ol><li><!-- 阶段顺序 --></li></ol>
+
+  <footer>覆盖标记手工维护；用 <code>python -m track catalog-check --lang LANG_KEY</code> 校验。</footer>
+</main>
+</body>
+</html>
