@@ -14,7 +14,40 @@
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-cpp98">cpp98</span></p>
   <h1>virtual 与多态</h1>
-  <p class="planned">🔒 此特性尚未编写课程（规划中）。</p><p><a href="../cpp.html">← 返回特性目录</a></p>
+  <h2>学习目标</h2>
+<ul>
+<li>用 <code>virtual</code> 实现运行时多态：基类接口、派生行为。</li>
+<li>理解动态分发与虚析构；会用 <code>override</code>。</li>
+</ul>
+<h2>精读</h2>
+<p><strong>虚函数</strong>：基类用 <code>virtual</code> 声明的函数，通过基类引用/指针调用时，按对象的<strong>实际类型</strong>分发到派生版本。</p>
+<pre><code class="language-cpp">class Animal {
+public:
+    virtual std::string speak() const { return &quot;...&quot;; }
+    virtual ~Animal() = default;          // 多态基类务必虚析构
+};
+class Dog : public Animal {
+public:
+    std::string speak() const override { return &quot;Woof&quot;; }   // override：显式标注改写
+};
+
+std::string call(const Animal&amp; a) { return a.speak(); }
+Dog d;
+call(d);    // &quot;Woof&quot; —— 虽按 Animal&amp; 传，却调到 Dog::speak
+</code></pre>
+<p><strong>一份接口、多种行为</strong>：把不同派生对象放进基类指针容器，统一调用——这正是多态的价值。</p>
+<p><strong>虚析构</strong>：若要通过基类指针 <code>delete</code> 派生对象，基类析构必须是 <code>virtual</code>，否则派生部分不析构（资源泄漏/UB）。</p>
+<h2>常见坑</h2>
+<ul>
+<li><strong>忘 <code>virtual</code> 无多态</strong>：非 virtual 函数按<strong>静态类型</strong>调用（<code>Animal&amp;</code> → <code>Animal::speak</code>），不"看"实际对象。</li>
+<li><strong>忘虚析构</strong>：<code>delete</code> 基类指针时派生析构不执行 → 泄漏。多态基类必加 <code>virtual ~Base()</code>。</li>
+<li><strong><code>override</code> 拼错不报错</strong>：没 <code>override</code> 时，签名拼错会悄悄"新建"一个函数而非改写；加 <code>override</code> 让编译器帮你抓。</li>
+</ul>
+<h2>动手</h2>
+<p>打开 <code>exercise.cpp</code>，按 <code>// TODO</code> 让 <code>Dog::speak</code> 返回 <code>"Woof"</code>、<code>Cat::speak</code> 返回 <code>"Meow"</code>（<code>call</code> 已给，体会它通过基类引用触发派生版本），然后：</p>
+<pre><code class="language-bash">track run --lang cpp 22-oop-polymorphism
+</code></pre>
+<p>测试变绿即掌握。</p>
 </article>
 </body>
 </html>

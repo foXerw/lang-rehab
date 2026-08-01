@@ -14,7 +14,33 @@
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-cpp98">cpp98</span></p>
   <h1>多继承与虚继承</h1>
-  <p class="planned">🔒 此特性尚未编写课程（规划中）。</p><p><a href="../cpp.html">← 返回特性目录</a></p>
+  <h2>学习目标</h2>
+<ul>
+<li>理解多继承（一个类继承多个基类）与菱形结构。</li>
+<li>用<strong>虚继承</strong>（<code>virtual public</code>）合并共享基类，消除二义。</li>
+</ul>
+<h2>精读</h2>
+<p><strong>菱形结构</strong>：<code>D</code> 同时继承 <code>B</code> 和 <code>C</code>，而 <code>B</code>、<code>C</code> 又都继承 <code>A</code>。若普通继承，<code>D</code> 里会有<strong>两个</strong> <code>A</code> 子对象——访问 <code>A</code> 的成员就二义了。</p>
+<pre><code class="language-cpp">class A { public: int value() const { return 42; } };
+class B : virtual public A {};     // 虚继承：承诺与别人共享同一个 A
+class C : virtual public A {};
+class D : public B, public C {};   // 菱形；因 B、C 虚继承 A，D 里只有一个 A
+
+D d;
+d.value();    // 42（无二义——只有一个 A）
+</code></pre>
+<p><strong>虚继承</strong>：<code>B</code> 和 <code>C</code> 都 <code>virtual public A</code> 时，最派生类（<code>D</code>）只创建<strong>一个</strong> <code>A</code> 子对象，<code>B</code> 和 <code>C</code> 共享它。</p>
+<h2>常见坑</h2>
+<ul>
+<li><strong>菱形二义</strong>：不用虚继承时 <code>d.value()</code> 编译器不知走 B 的 A 还是 C 的 A → 二义错误。</li>
+<li><strong>虚继承的开销与复杂</strong>：虚基有额外间接，构造也由最派生类负责——能用组合（has-a）解决就别上多继承。</li>
+<li><strong>优先组合</strong>：现代 C++ 倾向"组合优于继承"，多继承（尤其带菱形）尽量少用。</li>
+</ul>
+<h2>动手</h2>
+<p>打开 <code>exercise.cpp</code>，按 <code>// TODO</code> 让 <code>D::from_a()</code> 返回 <code>value()</code>（体会虚继承下无二义），然后：</p>
+<pre><code class="language-bash">track run --lang cpp 23-oop-multiple-inheritance
+</code></pre>
+<p>测试变绿即掌握。</p>
 </article>
 </body>
 </html>

@@ -14,7 +14,33 @@
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-cpp98">cpp98</span></p>
   <h1>RTTI: dynamic_cast / typeid</h1>
-  <p class="planned">🔒 此特性尚未编写课程（规划中）。</p><p><a href="../cpp.html">← 返回特性目录</a></p>
+  <h2>学习目标</h2>
+<ul>
+<li>用 <code>dynamic_cast</code> 做<strong>安全的向下转型</strong>（运行时检查类型）。</li>
+<li>认识 RTTI（运行时类型信息）与 <code>typeid</code>。</li>
+</ul>
+<h2>精读</h2>
+<p><strong>dynamic_cast</strong>：把基类指针/引用转成派生类型，运行时检查对象<strong>实际</strong>是否为该派生类型。</p>
+<pre><code class="language-cpp">class Base { public: virtual ~Base() = default; };
+class Derived : public Base { public: int derived_value() const { return 7; } };
+
+const Derived* d = dynamic_cast&lt;const Derived*&gt;(base_ptr);
+// base_ptr 实际指向 Derived → d 非空；否则 → d == nullptr（指针转型失败返回空）
+if (d) d-&gt;derived_value();
+</code></pre>
+<p>指针转型失败返回 <code>nullptr</code>；<strong>引用</strong>转型失败抛 <code>std::bad_cast</code>（引用不能为空）。</p>
+<p><strong>typeid</strong>：<code>typeid(obj).name()</code> 给出类型名（名字编译器相关）；可比较 <code>typeid(a) == typeid(b)</code>。</p>
+<h2>常见坑</h2>
+<ul>
+<li><strong>基类必须多态</strong>：<code>dynamic_cast</code> 要求基类至少有一个 <code>virtual</code> 函数（这里是虚析构），否则编译错误。</li>
+<li><strong>引用转型抛异常</strong>：<code>dynamic_cast&lt;Derived&amp;&gt;</code> 失败抛 <code>std::bad_cast</code>，与指针不同。</li>
+<li><strong>滥用 RTTI 多半是设计问题</strong>：频繁 <code>dynamic_cast</code> 往往说明该用虚函数（多态）而非"查类型再分支"。</li>
+</ul>
+<h2>动手</h2>
+<p>打开 <code>exercise.cpp</code>，按 <code>// TODO</code> 用 <code>dynamic_cast</code> 补完 <code>derived_value_or_zero</code>，然后：</p>
+<pre><code class="language-bash">track run --lang cpp 24-oop-rtti
+</code></pre>
+<p>测试变绿即掌握。</p>
 </article>
 </body>
 </html>

@@ -14,7 +14,38 @@
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-cpp98">cpp98</span></p>
   <h1>封装与不变式</h1>
-  <p class="planned">🔒 此特性尚未编写课程（规划中）。</p><p><a href="../cpp.html">← 返回特性目录</a></p>
+  <h2>学习目标</h2>
+<ul>
+<li>用 <code>private</code> 数据 + <code>public</code> 方法把状态藏起来（封装）。</li>
+<li>理解<strong>不变式</strong>：类承诺始终成立的条件（如余额 ≥ 0），用方法守住它。</li>
+</ul>
+<h2>精读</h2>
+<p><strong>封装</strong>：数据私有，外部只能通过公有方法访问/修改。这样类能控制"什么操作合法"，从而维持不变式。</p>
+<pre><code class="language-cpp">class BankAccount {
+public:
+    void deposit(int amount) { balance_ += amount; }
+    bool withdraw(int amount) {
+        if (amount &gt; balance_) return false;   // 拒绝破坏不变式的操作
+        balance_ -= amount;
+        return true;
+    }
+    int balance() const { return balance_; }
+private:
+    int balance_;   // 外部不能直接 balance_ = -1000
+};
+</code></pre>
+<p><strong>不变式</strong>：例如"余额始终 ≥ 0"。把数据私有 + 在每个会改状态的方法里校验，就能保证它永远成立——调用方无论怎么用都不会破坏。</p>
+<h2>常见坑</h2>
+<ul>
+<li><strong>public 数据破坏不变式</strong>：<code>public: int balance_;</code> 让外部能任意改，不变式形同虚设。数据默认私有。</li>
+<li><strong>setter 不校验</strong>：<code>void set_balance(int b) { balance_ = b; }</code> 没校验，照样能写负数——校验逻辑放在改状态的方法里。</li>
+<li><strong>const 正确性</strong>：不改对象的方法（如 <code>balance()</code>）应标 <code>const</code>，让 <code>const BankAccount</code> 也能查余额。</li>
+</ul>
+<h2>动手</h2>
+<p>打开 <code>exercise.cpp</code>，按 <code>// TODO</code> 补完 <code>deposit</code>/<code>withdraw</code>/<code>balance</code>（withdraw 要守住"不可透支"），然后：</p>
+<pre><code class="language-bash">track run --lang cpp 20-oop-encapsulation
+</code></pre>
+<p>测试变绿即掌握。</p>
 </article>
 </body>
 </html>

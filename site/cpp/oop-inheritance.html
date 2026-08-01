@@ -14,7 +14,41 @@
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-cpp98">cpp98</span></p>
   <h1>继承</h1>
-  <p class="planned">🔒 此特性尚未编写课程（规划中）。</p><p><a href="../cpp.html">← 返回特性目录</a></p>
+  <h2>学习目标</h2>
+<ul>
+<li>用 <code>class Dog : public Animal</code> 表达 <strong>IS-A</strong> 关系，复用基类接口与实现。</li>
+<li>理解 <code>protected</code>、构造链、派生类对基类方法的覆盖。</li>
+</ul>
+<h2>精读</h2>
+<p><strong>派生类</strong>继承基类的成员（数据与方法），可新增或覆盖。</p>
+<pre><code class="language-cpp">class Animal {
+public:
+    explicit Animal(std::string name) : name_(name) {}
+    std::string name() const { return name_; }
+    std::string speak() const { return &quot;...&quot;; }
+protected:
+    std::string name_;            // protected：派生类可访问，外部不行
+};
+
+class Dog : public Animal {       // Dog 是一种 Animal
+public:
+    explicit Dog(std::string name) : Animal(name) {}   // 构造基类部分
+    std::string speak() const { return &quot;Woof&quot;; }       // 覆盖基类 speak
+};
+</code></pre>
+<p><strong>构造链</strong>：构造派生类时先构造基类部分（<code>Animal(name)</code>），再构造派生部分；析构顺序相反。</p>
+<p><strong>访问控制</strong>：<code>public</code> 继承 → 基类的 public 在派生类仍 public；<code>protected</code> 成员对派生类可见、对外部不可见。</p>
+<h2>常见坑</h2>
+<ul>
+<li><strong>非 virtual 的"覆盖"不参与多态</strong>：本节 <code>Dog::speak</code> 隐藏了基类版本，但通过 <code>Animal&amp;</code> 调用 <code>speak()</code> 仍走基类——要动态分发需 <code>virtual</code>（下一节）。</li>
+<li><strong>构造忘记初始化基类</strong>：派生类 ctor 应用初始化列表调基类 ctor，否则基类部分默认构造（可能没有默认 ctor 而报错）。</li>
+<li><strong>protected 滥用</strong>：暴露太多 protected 会削弱封装；优先用基类的 public/protected 方法访问，而非直接碰数据。</li>
+</ul>
+<h2>动手</h2>
+<p>打开 <code>exercise.cpp</code>，按 <code>// TODO</code> 让 <code>Dog::speak()</code> 返回 <code>"Woof"</code>，然后：</p>
+<pre><code class="language-bash">track run --lang cpp 21-oop-inheritance
+</code></pre>
+<p>测试变绿即掌握。</p>
 </article>
 </body>
 </html>
