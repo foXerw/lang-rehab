@@ -1,0 +1,8 @@
+id = "cpp/stdlib/iterators"
+title = "迭代器"
+track = "stdlib"
+order = 38
+prerequisites = ["cpp/stdlib/containers"]
+introduced = "cpp98"
+tags = ["iterator", "begin", "end", "stl"]
+objective = "用迭代器区间 [first,last) 统一遍历容器。"
