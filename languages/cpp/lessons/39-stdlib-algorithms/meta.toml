@@ -1,0 +1,8 @@
+id = "cpp/stdlib/algorithms"
+title = "<algorithm>"
+track = "stdlib"
+order = 39
+prerequisites = ["cpp/stdlib/iterators"]
+introduced = "cpp98"
+tags = ["algorithm", "sort", "max-element", "stl"]
+objective = "用 <algorithm> 的通用算法操作迭代器区间。"
