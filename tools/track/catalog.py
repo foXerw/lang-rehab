@@ -28,6 +28,80 @@ def parse_catalog_page(path: Path) -> list[tuple[str, str]]:
     return parser.features
 
 
+def slugify(feature_id: str, lang_key: str) -> str:
+    """Detail-page slug: drop the <lang_key>/ prefix (if present), then '/'->'-'."""
+    prefix = f"{lang_key}/"
+    rest = feature_id[len(prefix):] if feature_id.startswith(prefix) else feature_id
+    return rest.replace("/", "-")
+
+
+@dataclass
+class CatalogEntry:
+    id: str
+    title: str
+    std: str
+
+
+class _IndexParser(HTMLParser):
+    """Collect CatalogEntry(id, title, std) from a catalog index page.
+
+    For each element carrying data-feature, records its id; the next <h4> text
+    becomes the title and the next `std-<X>` class becomes the std.
+    """
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.entries: list[CatalogEntry] = []
+        self._cur: CatalogEntry | None = None
+        self._in_h4 = False
+
+    def _commit(self) -> None:
+        if self._cur is not None:
+            self.entries.append(self._cur)
+            self._cur = None
+
+    def _capture_std(self, attrs_d: dict) -> None:
+        if self._cur is None or self._cur.std:
+            return
+        for cls in attrs_d.get("class", "").split():
+            if cls.startswith("std-"):
+                self._cur.std = cls[len("std-"):]
+                return
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        attrs_d = {key: (val or "") for key, val in attrs}
+        if "data-feature" in attrs_d:
+            self._commit()
+            self._cur = CatalogEntry(id=attrs_d["data-feature"], title="", std="")
+            self._in_h4 = False
+            self._capture_std(attrs_d)
+            return
+        if self._cur is not None:
+            if tag == "h4":
+                self._in_h4 = True
+            self._capture_std(attrs_d)
+
+    def handle_data(self, data: str) -> None:
+        if self._in_h4 and self._cur is not None:
+            self._cur.title += data
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "h4":
+            self._in_h4 = False
+
+    def close(self) -> None:
+        super().close()
+        self._commit()
+
+
+def parse_catalog_index(path: Path) -> list[CatalogEntry]:
+    """Parse a catalog index page; return CatalogEntry list in document order."""
+    parser = _IndexParser()
+    parser.feed(path.read_text(encoding="utf-8"))
+    parser.close()
+    return parser.entries
+
+
 _ALLOWED_STATUS = {"available", "planned"}
 
 
