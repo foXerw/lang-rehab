@@ -1,0 +1,8 @@
+id = "cpp/oop/encapsulation"
+title = "封装与不变式"
+track = "oop"
+order = 20
+prerequisites = ["cpp/composite/class-basics"]
+introduced = "cpp98"
+tags = ["encapsulation", "invariant", "private", "oop"]
+objective = "用 private 数据 + public 方法封装状态，维持类的不变式。"
