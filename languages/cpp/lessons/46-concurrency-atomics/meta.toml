@@ -1,0 +1,8 @@
+id = "cpp/concurrency/atomics"
+title = "原子操作与内存序"
+track = "concurrency"
+order = 46
+prerequisites = ["cpp/concurrency/thread"]
+introduced = "cpp11"
+tags = ["atomic", "fetch-add", "memory-order", "cpp11"]
+objective = "用 std::atomic 做无锁原子操作，理解 fetch_add/load/store。"
