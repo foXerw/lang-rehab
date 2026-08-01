@@ -14,7 +14,38 @@
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-cpp20">cpp20</span></p>
   <h1>协程 coroutines</h1>
-  <p class="planned">🔒 此特性尚未编写课程（规划中）。</p><p><a href="../cpp.html">← 返回特性目录</a></p>
+  <h2>学习目标</h2>
+<ul>
+<li>理解 C++20 <strong>协程</strong>：可暂停、可恢复的函数。</li>
+<li>会用 <code>co_return</code> 返回值；认识 <code>promise_type</code> 的角色。</li>
+</ul>
+<h2>精读</h2>
+<p><strong>协程</strong>：用 <code>co_return</code> / <code>co_await</code> / <code>co_yield</code> 的函数。编译器把它编译成一个<strong>状态机</strong>——可在某处暂停、稍后恢复。</p>
+<pre><code class="language-cpp">Task double_task(int v) {
+    co_return v * 2;    // 设置返回值并结束
+}
+
+auto t = double_task(21);
+t.get();    // 42
+</code></pre>
+<p><strong>promise_type</strong>：协程的"控制接口"——编译器调它的方法来管理协程的生命期：
+- <code>get_return_object()</code>：构造返回给调用者的对象（<code>Task</code>）。
+- <code>initial_suspend()</code>：启动时是否暂停（<code>suspend_never</code> = 立即执行）。
+- <code>final_suspend()</code>：结束时是否暂停（<code>suspend_always</code> = 保持帧，让 <code>Task</code> 析构销毁）。
+- <code>return_value(v)</code>：<code>co_return</code> 时调，存值。
+- <code>unhandled_exception()</code>：协程内抛异常时调。</p>
+<p>本课的 <code>Task</code> 是一个"急切"协程——立即执行、存值、保持帧供查询。</p>
+<h2>常见坑</h2>
+<ul>
+<li><strong>需要 promise_type</strong>：编译器要求返回类型有嵌套 <code>promise_type</code>，否则不算协程。</li>
+<li><strong>帧的生命期</strong>：<code>final_suspend</code> 返回 <code>suspend_always</code> 让帧保持，由 <code>Task</code> 析构销毁；返回 <code>suspend_never</code> 则帧自动销毁（<code>Task</code> 不能再 destroy）。</li>
+<li><strong>协程不是线程</strong>：协程在调用它的线程上执行（除非用 await 切换）；它是<strong>协作式</strong>的（自己 yield/await 才让出）。</li>
+</ul>
+<h2>动手</h2>
+<p>打开 <code>exercise.cpp</code>，按 <code>// TODO</code> 让 <code>double_task</code> 用 <code>co_return v * 2</code>，然后：</p>
+<pre><code class="language-bash">track run --lang cpp 47-concurrency-coroutines
+</code></pre>
+<p>测试变绿即掌握（<code>Task</code> 已给定，只写协程体）。</p>
 </article>
 </body>
 </html>

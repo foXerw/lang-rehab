@@ -14,7 +14,36 @@
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-cpp98">cpp98</span></p>
   <h1>容器总览 (vector/map/unordered_map)</h1>
-  <p class="planned">🔒 此特性尚未编写课程（规划中）。</p><p><a href="../cpp.html">← 返回特性目录</a></p>
+  <h2>学习目标</h2>
+<ul>
+<li>会用 <code>std::vector</code>（动态数组）、<code>std::map</code>（有序键值）等 STL 容器。</li>
+<li>会增删查、遍历、取大小。</li>
+</ul>
+<h2>精读</h2>
+<p><strong>vector</strong>：连续存储的动态数组，按下标随机访问 O(1)，尾部增删均摊 O(1)。</p>
+<pre><code class="language-cpp">std::vector&lt;int&gt; v = {1, 2, 3};
+v.push_back(4);     // 尾部添加
+v.size();           // 4
+v[0];               // 1
+for (int x : v) { /* ... */ }   // range-for 遍历
+</code></pre>
+<p><strong>map / unordered_map</strong>：键值对。<code>map</code> 有序（红黑树，O(log n)）；<code>unordered_map</code> 哈希（平均 O(1)）。</p>
+<pre><code class="language-cpp">std::map&lt;std::string, int&gt; m;
+m[&quot;a&quot;] = 1;         // 不存在则插入
+m.at(&quot;a&quot;);          // 访问（越界抛异常，比 [] 安全）
+for (const auto&amp; [k, v] : m) { /* ... */ }
+</code></pre>
+<h2>常见坑</h2>
+<ul>
+<li><strong><code>[]</code> 越界是 UB</strong>：<code>v[100]</code> 超范围未定义；要边界检查用 <code>v.at(100)</code>（抛异常）。</li>
+<li><strong><code>map[]</code> 会插入</strong>：<code>m[key]</code> 当 key 不存在时会插入默认值——只想查就用 <code>find</code>/<code>contains</code>（C++20）。</li>
+<li><strong>迭代器失效</strong>：vector 扩容后旧的迭代器/指针/引用失效；扩容后别再用旧迭代器。</li>
+</ul>
+<h2>动手</h2>
+<p>打开 <code>exercise.cpp</code>，按 <code>// TODO</code> 遍历 <code>std::vector</code> 求和，然后：</p>
+<pre><code class="language-bash">track run --lang cpp 37-stdlib-containers
+</code></pre>
+<p>测试变绿即掌握。</p>
 </article>
 </body>
 </html>

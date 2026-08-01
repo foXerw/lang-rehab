@@ -14,7 +14,41 @@
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-cpp20">cpp20</span></p>
   <h1>ranges</h1>
-  <p class="planned">🔒 此特性尚未编写课程（规划中）。</p><p><a href="../cpp.html">← 返回特性目录</a></p>
+  <h2>学习目标</h2>
+<ul>
+<li>用 C++20 <strong>ranges 视图</strong>（<code>views::filter</code>、<code>views::transform</code>）惰性地过滤/变换序列。</li>
+<li>用管道运算符 <code>|</code> 组合视图。</li>
+</ul>
+<h2>精读</h2>
+<p><strong>视图（view）</strong>：对容器的惰性、不拥有视图——不拷贝数据，遍历时即时计算。</p>
+<pre><code class="language-cpp">#include &lt;ranges&gt;
+
+std::vector&lt;int&gt; v = {1, 2, 3, 4, 5, 6};
+
+// 过滤偶数
+for (int x : v | std::views::filter([](int x) { return x % 2 == 0; })) {
+    // 2, 4, 6
+}
+
+// 管道组合：过滤偶数 → 乘 2
+for (int x : v | std::views::filter(is_even)
+                | std::views::transform([](int x) { return x * 2; })) {
+    // 4, 8, 12
+}
+</code></pre>
+<p><strong>管道 <code>|</code></strong>：像 Unix 管道，左操作数是范围/视图，右操作数是视图适配器，可链式组合。</p>
+<p><strong>ranges 算法</strong>：<code>std::ranges::sort(v)</code> 直接传容器（不用 <code>begin/end</code>）。</p>
+<h2>常见坑</h2>
+<ul>
+<li><strong>视图是惰性的</strong>：不存数据，遍历多少算多少；遍历结束后视图本身不持有结果。</li>
+<li><strong>管道顺序</strong>：先 filter 再 transform 与先 transform 再 filter 结果不同。</li>
+<li><strong>C++20</strong>：需要编译器/标准支持（本仓库 C++20）。</li>
+</ul>
+<h2>动手</h2>
+<p>打开 <code>exercise.cpp</code>，按 <code>// TODO</code> 用 <code>v | std::views::filter(...)</code> 遍历偶数并计数，然后：</p>
+<pre><code class="language-bash">track run --lang cpp 40-stdlib-ranges
+</code></pre>
+<p>测试变绿即掌握。</p>
 </article>
 </body>
 </html>

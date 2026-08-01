@@ -14,7 +14,41 @@
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-cpp11">cpp11</span></p>
   <h1>string 与正则</h1>
-  <p class="planned">🔒 此特性尚未编写课程（规划中）。</p><p><a href="../cpp.html">← 返回特性目录</a></p>
+  <h2>学习目标</h2>
+<ul>
+<li>用 <code>&lt;regex&gt;</code> 做模式匹配（<code>regex_match</code>）、搜索（<code>regex_search</code>）、替换。</li>
+<li>理解 ECMAScript 正则语法。</li>
+</ul>
+<h2>精读</h2>
+<p><strong>regex_match</strong>：判断<strong>整个串</strong>是否匹配正则。</p>
+<pre><code class="language-cpp">#include &lt;regex&gt;
+
+bool is_digits(const std::string&amp; s) {
+    return std::regex_match(s, std::regex(&quot;^[0-9]+$&quot;));   // 全串数字
+}
+is_digits(&quot;123&quot;);   // true
+is_digits(&quot;12a3&quot;);  // false
+</code></pre>
+<p><strong>regex_search</strong>：在串中<strong>搜索</strong>匹配的子串（不要求全串匹配）。</p>
+<pre><code class="language-cpp">std::smatch m;
+if (std::regex_search(text, m, std::regex(&quot;\\d{3}-\\d{4}&quot;))) {
+    m[0];    // 匹配到的子串
+}
+</code></pre>
+<p><strong>regex_replace</strong>：把匹配的部分替换。</p>
+<pre><code class="language-cpp">std::regex_replace(text, std::regex(&quot;\\d&quot;), &quot;#&quot;);   // 数字替换为 #
+</code></pre>
+<h2>常见坑</h2>
+<ul>
+<li><strong>regex 构造开销</strong>：<code>std::regex</code> 编译模式有开销，高频调用时应预编译（存为 static/成员）。本课为教学直接构造。</li>
+<li><strong>C++ 正则默认 ECMAScript 语法</strong>：<code>\d</code> 需在 C++ 字符串中写 <code>\\d</code>（转义反斜杠）。</li>
+<li><strong><code>regex_match</code> 要求全串匹配</strong>：与 <code>regex_search</code>（搜索子串）不同——只匹配前缀不算。</li>
+</ul>
+<h2>动手</h2>
+<p>打开 <code>exercise.cpp</code>，按 <code>// TODO</code> 用 <code>regex_match</code> 判断是否全数字，然后：</p>
+<pre><code class="language-bash">track run --lang cpp 42-stdlib-string-regex
+</code></pre>
+<p>测试变绿即掌握。</p>
 </article>
 </body>
 </html>

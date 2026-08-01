@@ -244,23 +244,23 @@
   <section>
     <h3>Track 9 · 并发</h3>
     <ul class="features">
-      <li data-feature="cpp/concurrency/thread" data-status="planned">
+      <li data-feature="cpp/concurrency/thread" data-status="available">
         <div class="feat-head"><span class="badge std-cpp11">cpp11</span><a class="feat-link" href="cpp/concurrency-thread.html"><h4>thread 基础</h4></a></div>
         <p class="intro"><code>std::thread</code>（C++11）把可调用对象调度到新线程执行，必须 <code>join</code> 或 <code>detach</code>，否则析构会 <code>std::terminate</code>。本节建立线程创建、参数传递与 <code>main</code> 退出关系等基本心智模型。</p>
       </li>
-      <li data-feature="cpp/concurrency/mutex" data-status="planned">
+      <li data-feature="cpp/concurrency/mutex" data-status="available">
         <div class="feat-head"><span class="badge std-cpp11">cpp11</span><a class="feat-link" href="cpp/concurrency-mutex.html"><h4>mutex / lock_guard / lock</h4></a></div>
         <p class="intro">互斥量保护共享数据，但手动 lock/unlock 易出错；<code>lock_guard</code>/<code>scoped_lock</code>/<code>unique_lock</code> 用 RAII 保证解锁。本节聚焦死锁成因与 <code>std::lock</code>/<code>scoped_lock</code> 的多锁安全获取。</p>
       </li>
-      <li data-feature="cpp/concurrency/async-future" data-status="planned">
+      <li data-feature="cpp/concurrency/async-future" data-status="available">
         <div class="feat-head"><span class="badge std-cpp11">cpp11</span><a class="feat-link" href="cpp/concurrency-async-future.html"><h4>async / future / promise</h4></a></div>
         <p class="intro"><code>std::async</code> 返回 <code>future</code> 让你拿到异步结果；<code>promise</code> 则手动设置值。本节比较它们与裸 <code>thread</code> 的差异，并说明 <code>launch</code> 策略与 future 析构的隐式 join 行为。</p>
       </li>
-      <li data-feature="cpp/concurrency/atomics" data-status="planned">
+      <li data-feature="cpp/concurrency/atomics" data-status="available">
         <div class="feat-head"><span class="badge std-cpp11">cpp11</span><a class="feat-link" href="cpp/concurrency-atomics.html"><h4>原子操作与内存序</h4></a></div>
         <p class="intro"><code>std::atomic</code> 让读写本身不可分割，避免数据竞争与撕裂；内存序（relaxed/acquire-release/seq_cst）决定可见性强弱。本节理解无锁编程的边界，以及为何默认 <code>seq_cst</code> 是最安全的起点。</p>
       </li>
-      <li data-feature="cpp/concurrency/coroutines" data-status="planned">
+      <li data-feature="cpp/concurrency/coroutines" data-status="available">
         <div class="feat-head"><span class="badge std-cpp20">cpp20</span><a class="feat-link" href="cpp/concurrency-coroutines.html"><h4>协程 coroutines</h4></a></div>
         <p class="intro">C++20 协程用 <code>co_await</code>/<code>co_yield</code>/<code>co_return</code> 让函数可挂起/恢复，适合生成器与异步 IO。本节建立协程帧、<code>promise_type</code> 与 <code>awaiter</code> 的心智模型——标准库尚未提供任务类型，常需库支持。</p>
       </li>

@@ -14,7 +14,31 @@
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-cpp98">cpp98</span></p>
   <h1>迭代器</h1>
-  <p class="planned">🔒 此特性尚未编写课程（规划中）。</p><p><a href="../cpp.html">← 返回特性目录</a></p>
+  <h2>学习目标</h2>
+<ul>
+<li>理解迭代器：统一遍历各类容器的"指针抽象"。</li>
+<li>会用 <code>begin()/end()</code> 与区间 <code>[first, last)</code>。</li>
+</ul>
+<h2>精读</h2>
+<p><strong>迭代器区间</strong>：<code>[first, last)</code> 是半开区间——<code>first</code> 到 <code>last</code> 之前（不含 <code>last</code>）。</p>
+<pre><code class="language-cpp">std::vector&lt;int&gt; v = {1, 2, 3};
+for (auto it = v.begin(); it != v.end(); ++it) {
+    *it;     // 解引用取值
+}
+</code></pre>
+<p><strong>range-for 的底层</strong>：<code>for (int x : v)</code> 等价于用 <code>v.begin()</code>/<code>v.end()</code> 遍历。</p>
+<p><strong>迭代器类别</strong>：输入/前向/双向/随机访问——不同容器提供不同类别（<code>list</code> 是双向、<code>vector</code> 是随机访问）。</p>
+<h2>常见坑</h2>
+<ul>
+<li><strong><code>end()</code> 不可解引用</strong>：它指向" past-the-end"，<code>*v.end()</code> 是 UB。</li>
+<li><strong>迭代器失效</strong>：容器结构改变（如 <code>vector</code> 扩容、<code>erase</code>）后旧迭代器可能失效。</li>
+<li><strong>类别不匹配</strong>：有些算法要求随机访问迭代器（如 <code>std::sort</code>），传 <code>list</code> 迭代器会编译错。</li>
+</ul>
+<h2>动手</h2>
+<p>打开 <code>exercise.cpp</code>，按 <code>// TODO</code> 遍历 <code>[first, last)</code> 统计等于 <code>value</code> 的个数，然后：</p>
+<pre><code class="language-bash">track run --lang cpp 38-stdlib-iterators
+</code></pre>
+<p>测试变绿即掌握。</p>
 </article>
 </body>
 </html>

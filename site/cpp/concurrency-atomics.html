@@ -14,7 +14,34 @@
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-cpp11">cpp11</span></p>
   <h1>原子操作与内存序</h1>
-  <p class="planned">🔒 此特性尚未编写课程（规划中）。</p><p><a href="../cpp.html">← 返回特性目录</a></p>
+  <h2>学习目标</h2>
+<ul>
+<li>用 <code>std::atomic&lt;T&gt;</code> 做无锁原子操作（<code>fetch_add</code>/<code>load</code>/<code>store</code>）。</li>
+<li>理解无锁并发为何比 mutex 更轻量。</li>
+</ul>
+<h2>精读</h2>
+<p><strong>原子操作</strong>：不可中断的读-改-写。多线程同时执行也不会竞争（硬件保证）。</p>
+<pre><code class="language-cpp">#include &lt;atomic&gt;
+
+std::atomic&lt;int&gt; a(10);
+a.fetch_add(5);    // 原子地加 5，返回旧值 10
+a.load();          // 15（原子读）
+a.store(0);        // 原子写
+</code></pre>
+<p><strong>fetch_add 返回旧值</strong>：先返回当前值，再加 delta。这是 RMW（Read-Modify-Write）操作。</p>
+<p><strong>为何不用 mutex？</strong> <code>atomic</code> 通常映射到单条 CPU 指令（如 <code>LOCK XADD</code>），比 mutex 加锁/解锁快得多，适合简单计数器/标志。</p>
+<p><strong>内存序</strong>：默认 <code>memory_order_seq_cst</code>（顺序一致，最强保证）。可放松到 <code>acquire/release</code> 提升性能（进阶）。</p>
+<h2>常见坑</h2>
+<ul>
+<li><strong>非原子读写是数据竞争</strong>：普通 <code>int</code> 多线程并发改是 UB；用 <code>std::atomic</code>。</li>
+<li><strong>fetch_add 返回旧值</strong>：不是新值——容易混淆。</li>
+<li><strong>atomic 不是万能锁</strong>：复杂的多变量一致性仍需 mutex。</li>
+</ul>
+<h2>动手</h2>
+<p>打开 <code>exercise.cpp</code>，按 <code>// TODO</code> 用 <code>fetch_add</code> 返回旧值，然后：</p>
+<pre><code class="language-bash">track run --lang cpp 46-concurrency-atomics
+</code></pre>
+<p>测试变绿即掌握。</p>
 </article>
 </body>
 </html>

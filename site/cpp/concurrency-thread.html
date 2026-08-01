@@ -14,7 +14,38 @@
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-cpp11">cpp11</span></p>
   <h1>thread 基础</h1>
-  <p class="planned">🔒 此特性尚未编写课程（规划中）。</p><p><a href="../cpp.html">← 返回特性目录</a></p>
+  <h2>学习目标</h2>
+<ul>
+<li>用 <code>std::thread</code> 启动新线程执行函数/lambda。</li>
+<li>用 <code>join()</code> 等待线程完成；理解线程生命周期。</li>
+</ul>
+<h2>精读</h2>
+<p><strong>创建与等待</strong>：</p>
+<pre><code class="language-cpp">#include &lt;thread&gt;
+
+int x = 0;
+std::thread t([&amp;x]() { x = 42; });   // 在新线程里执行 lambda
+t.join();                              // 阻塞，直到线程完成
+// 此处 x == 42，线程已安全结束
+</code></pre>
+<p><strong>join 的意义</strong>：<code>std::thread</code> 析构前<strong>必须</strong> <code>join()</code> 或 <code>detach()</code>，否则程序终止（<code>std::terminate</code>）。join 保证线程完成后主线程继续。</p>
+<p><strong>多线程并行</strong>：可同时启动多个线程。</p>
+<pre><code class="language-cpp">std::thread t1(work1);
+std::thread t2(work2);
+t1.join();
+t2.join();
+</code></pre>
+<h2>常见坑</h2>
+<ul>
+<li><strong>忘记 join/detach</strong>：<code>std::thread</code> 析构时如果仍 <code>joinable</code>，程序终止。</li>
+<li><strong>引用局部变量悬空</strong>：lambda 按引用捕获局部，但线程可能比局部活得久（如 <code>detach</code> 后）。join 场景下局部在 join 前不死，安全。</li>
+<li><strong>共享数据的竞争</strong>：多线程读写同一变量需同步（mutex/atomic），否则数据竞争是 UB。下一节学。</li>
+</ul>
+<h2>动手</h2>
+<p>打开 <code>exercise.cpp</code>，按 <code>// TODO</code> 在新线程中设值并 join，然后：</p>
+<pre><code class="language-bash">track run --lang cpp 43-concurrency-thread
+</code></pre>
+<p>测试变绿即掌握。</p>
 </article>
 </body>
 </html>

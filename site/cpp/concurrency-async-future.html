@@ -14,7 +14,35 @@
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-cpp11">cpp11</span></p>
   <h1>async / future / promise</h1>
-  <p class="planned">🔒 此特性尚未编写课程（规划中）。</p><p><a href="../cpp.html">← 返回特性目录</a></p>
+  <h2>学习目标</h2>
+<ul>
+<li>用 <code>std::async</code> 异步执行任务，用 <code>std::future</code> 获取结果。</li>
+<li>理解 promise/future 的生产者-消费者模型。</li>
+</ul>
+<h2>精读</h2>
+<p><strong>std::async</strong>：启动一个异步任务（可能在新线程），返回 <code>std::future&lt;T&gt;</code> 持有结果。</p>
+<pre><code class="language-cpp">#include &lt;future&gt;
+
+std::future&lt;int&gt; async_double(int v) {
+    return std::async(std::launch::async, [](int x) { return x * 2; }, v);
+}
+
+auto f = async_double(21);
+f.get();    // 42 —— 阻塞，直到异步任务完成并返回结果
+</code></pre>
+<p><strong>future::get()</strong>：阻塞等待结果；只能调一次（之后 future 变空）。</p>
+<p><strong>promise/future 对</strong>：<code>promise&lt;T&gt;</code> 是写入端（<code>set_value</code>），<code>future&lt;T&gt;</code> 是读取端（<code>get</code>）。<code>std::async</code> 内部就是用 promise/future 实现的。</p>
+<h2>常见坑</h2>
+<ul>
+<li><strong>get() 只能调一次</strong>：第二次 <code>get()</code> 是 UB。</li>
+<li><strong>launch 策略</strong>：<code>std::launch::async</code>（立即新线程）vs <code>std::launch::deferred</code>（延迟到 get 时同步执行）。默认可能任选；要确保异步用 <code>launch::async</code>。</li>
+<li><strong>future 析构会等待</strong>：<code>std::async</code> 返回的 future 在析构时会阻塞（等异步任务完成）——别忽略返回值。</li>
+</ul>
+<h2>动手</h2>
+<p>打开 <code>exercise.cpp</code>，按 <code>// TODO</code> 用 <code>std::async</code> 异步计算 v*2，然后：</p>
+<pre><code class="language-bash">track run --lang cpp 45-concurrency-async-future
+</code></pre>
+<p>测试变绿即掌握。</p>
 </article>
 </body>
 </html>

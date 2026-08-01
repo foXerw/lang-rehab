@@ -14,7 +14,44 @@
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-cpp17">cpp17</span></p>
   <h1>optional/variant/any/tuple</h1>
-  <p class="planned">🔒 此特性尚未编写课程（规划中）。</p><p><a href="../cpp.html">← 返回特性目录</a></p>
+  <h2>学习目标</h2>
+<ul>
+<li>用 <code>std::optional&lt;T&gt;</code> 表达"可能有值也可能没有"。</li>
+<li>认识 <code>std::variant</code>（类型安全的联合体）、<code>std::tuple</code>（异质值组）。</li>
+</ul>
+<h2>精读</h2>
+<p><strong>optional</strong>：要么持有一个 <code>T</code>，要么为空（<code>nullopt</code>）。比裸指针/特殊值更语义化。</p>
+<pre><code class="language-cpp">std::optional&lt;int&gt; double_if_positive(int n) {
+    if (n &gt; 0) return n * 2;
+    return std::nullopt;
+}
+auto r = double_if_positive(5);
+r.has_value();       // true
+r.value();           // 10（空时抛 bad_optional_access）
+r.value_or(0);       // 10（空时返回参数）
+*r;                  // 10（空时解引用是 UB）
+</code></pre>
+<p><strong>variant</strong>：持有一组类型中的<strong>恰好一种</strong>（类型安全的 union）。</p>
+<pre><code class="language-cpp">std::variant&lt;int, std::string&gt; v = 42;
+std::get&lt;int&gt;(v);        // 42
+v = &quot;hi&quot;;
+std::get&lt;std::string&gt;(v); // hi
+</code></pre>
+<p><strong>tuple</strong>：固定数量的异质值。</p>
+<pre><code class="language-cpp">auto t = std::make_tuple(1, 2.5, std::string(&quot;x&quot;));
+std::get&lt;0&gt;(t);          // 1
+</code></pre>
+<h2>常见坑</h2>
+<ul>
+<li><strong>解引用空 optional 是 UB</strong>：用 <code>has_value()</code>/<code>value()</code>/<code>value_or()</code> 安全访问。</li>
+<li><strong>variant 类型不匹配抛异常</strong>：<code>std::get&lt;T&gt;</code> 类型不对抛 <code>bad_variant_access</code>。</li>
+<li><strong>用 <code>*optional</code> 前忘了判空</strong>：和裸指针一样危险。</li>
+</ul>
+<h2>动手</h2>
+<p>打开 <code>exercise.cpp</code>，按 <code>// TODO</code> 让 <code>double_if_positive</code> 在 <code>n&gt;0</code> 时返回 <code>n*2</code>、否则返回 <code>nullopt</code>，然后：</p>
+<pre><code class="language-bash">track run --lang cpp 41-stdlib-optional-variant
+</code></pre>
+<p>测试变绿即掌握。</p>
 </article>
 </body>
 </html>
