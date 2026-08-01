@@ -1,0 +1,8 @@
+id = "cpp/memory/new-delete"
+title = "动态内存 new/delete"
+track = "memory"
+order = 10
+prerequisites = ["cpp/memory/pointers"]
+introduced = "cpp98"
+tags = ["new", "delete", "heap", "memory"]
+objective = "用 new/delete 管理堆内存，认识泄漏与配对错误。"
