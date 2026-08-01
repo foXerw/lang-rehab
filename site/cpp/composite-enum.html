@@ -14,7 +14,38 @@
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-cpp11">cpp11</span></p>
   <h1>enum / enum class</h1>
-  <p class="planned">🔒 此特性尚未编写课程（规划中）。</p><p><a href="../cpp.html">← 返回特性目录</a></p>
+  <h2>学习目标</h2>
+<ul>
+<li>用 <code>enum class</code>（C++11）表达一组有限的命名取值。</li>
+<li>理解 enum class 的<strong>作用域</strong>与<strong>类型安全</strong>（不隐式转 int）。</li>
+<li>会用 <code>static_cast</code> 在 enum 与整数间转换。</li>
+</ul>
+<h2>精读</h2>
+<p><strong>enum class（作用域枚举）</strong>：枚举值被枚举类型的作用域包裹，必须带类型名；不会隐式转 int。</p>
+<pre><code class="language-cpp">enum class Color { Red, Green, Blue };
+Color c = Color::Green;          // 必须 Color:: 前缀
+// int n = c;                    // 编译错误：不隐式转换
+int n = static_cast&lt;int&gt;(c);     // 1（需显式转换）
+</code></pre>
+<p><strong>配合 switch</strong>：枚举天然适合 <code>switch</code>，编译器还能警告漏掉的分支。</p>
+<pre><code class="language-cpp">switch (c) {
+    case Color::Red:   /* ... */; break;
+    case Color::Green: /* ... */; break;
+    case Color::Blue:  /* ... */; break;
+}
+</code></pre>
+<p><strong>旧式 enum（无 class）</strong>：枚举值泄露到外层作用域、且隐式转 int，容易冲突——现代代码优先 <code>enum class</code>。</p>
+<h2>常见坑</h2>
+<ul>
+<li><strong>旧 enum 隐式转 int</strong>：<code>enum { A, B }; int x = A;</code> 合法但易错；用 <code>enum class</code> 避免。</li>
+<li><strong>名字冲突</strong>：旧 enum 的值在外层作用域；两个旧 enum 都有 <code>Red</code> 会冲突。enum class 不存在这问题。</li>
+<li><strong>需要 static_cast</strong>：enum class 与 int 互转必须显式转换，别忘。</li>
+</ul>
+<h2>动手</h2>
+<p>打开 <code>exercise.cpp</code>，按 <code>// TODO</code> 用 <code>switch</code> 补完 <code>color_name</code>，然后：</p>
+<pre><code class="language-bash">track run --lang cpp 14-composite-enum
+</code></pre>
+<p>测试变绿即掌握。</p>
 </article>
 </body>
 </html>

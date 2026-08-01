@@ -14,7 +14,33 @@
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-cpp98">cpp98</span></p>
   <h1>struct 与聚合</h1>
-  <p class="planned">🔒 此特性尚未编写课程（规划中）。</p><p><a href="../cpp.html">← 返回特性目录</a></p>
+  <h2>学习目标</h2>
+<ul>
+<li>用 <code>struct</code> 把相关数据组合成一个自定义类型。</li>
+<li>会聚合初始化、成员访问（<code>.</code>）、struct 的值语义（拷贝）。</li>
+</ul>
+<h2>精读</h2>
+<p><strong>定义与使用</strong>：struct 把若干成员打包成一个类型。</p>
+<pre><code class="language-cpp">struct Point { int x; int y; };
+Point p{3, 4};      // 聚合初始化（按成员顺序）
+p.x                 // 3（成员访问）
+</code></pre>
+<p><strong>值语义</strong>：struct 默认按值拷贝——赋值 / 传参得到独立副本。</p>
+<pre><code class="language-cpp">Point q = p;     // 拷贝
+q.x = 99;        // 改 q 不影响 p
+</code></pre>
+<p><strong>传参</strong>：只读用 <code>const T&amp;</code>（避免拷贝、不能改）；要修改实参用 <code>T&amp;</code>。</p>
+<h2>常见坑</h2>
+<ul>
+<li><strong>未初始化成员</strong>：局部 struct 变量的成员默认未初始化（读未定义行为）——声明就用 <code>{}</code> 聚合初始化。</li>
+<li><strong>struct vs class</strong>：二者几乎一样，仅默认访问不同（struct 默认 public，class 默认 private）。纯粹放数据用 struct，要封装用 class。</li>
+<li><strong>按值拷贝的代价</strong>：成员多/大时，传参用 <code>const T&amp;</code> 避免拷贝。</li>
+</ul>
+<h2>动手</h2>
+<p>打开 <code>exercise.cpp</code>，按 <code>// TODO</code> 补完 <code>distance_sq</code>（两点距离平方），然后：</p>
+<pre><code class="language-bash">track run --lang cpp 12-composite-struct
+</code></pre>
+<p>测试变绿即掌握。</p>
 </article>
 </body>
 </html>

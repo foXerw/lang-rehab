@@ -14,7 +14,35 @@
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-cpp17">cpp17</span></p>
   <h1>结构化绑定</h1>
-  <p class="planned">🔒 此特性尚未编写课程（规划中）。</p><p><a href="../cpp.html">← 返回特性目录</a></p>
+  <h2>学习目标</h2>
+<ul>
+<li>用结构化绑定（C++17）<strong>一次解构</strong> struct / pair / tuple / 数组到多个变量。</li>
+</ul>
+<h2>精读</h2>
+<p><strong>解构 struct</strong>：按声明顺序把成员绑到各变量。</p>
+<pre><code class="language-cpp">struct Result { int code; std::string msg; };
+Result r = make_result(42);
+auto [code, msg] = r;     // code==42, msg==&quot;ok&quot;
+</code></pre>
+<p><strong>解构数组 / pair / tuple</strong>：同样按顺序绑定。</p>
+<pre><code class="language-cpp">int arr[2] = {7, 8};
+auto [a, b] = arr;        // a==7, b==8
+
+std::pair p = {1, 2.0};
+auto [i, d] = p;          // i==1, d==2.0
+</code></pre>
+<p><strong><code>auto&amp;</code> 引用绑定</strong>：默认是拷贝；想引用原对象用 <code>auto&amp;</code>（<code>auto&amp; [x, y] = point;</code>）。</p>
+<h2>常见坑</h2>
+<ul>
+<li><strong>绑定数量必须匹配</strong>：struct 有几个成员、数组有几个元素，就得给几个变量，否则编译错误。</li>
+<li><strong>默认拷贝</strong>：<code>auto [x, y] = p;</code> 绑定的是 p 的<strong>副本</strong>；改 x 不影响 p。要改原对象用 <code>auto&amp;</code>。</li>
+<li><strong>绑定到的类型是成员类型</strong>：<code>auto</code> 推导出每个成员的类型；想统一控制用 <code>auto&amp;</code> / <code>const auto&amp;</code>。</li>
+</ul>
+<h2>动手</h2>
+<p>打开 <code>exercise.cpp</code>，按 <code>// TODO</code> 补完 <code>make_result</code>（按 code 正负返回不同 Result），然后：</p>
+<pre><code class="language-bash">track run --lang cpp 15-composite-structured-bindings
+</code></pre>
+<p>测试变绿即掌握。（测试本身演示了结构化绑定：<code>auto [code, msg] = make_result(42);</code>。）</p>
 </article>
 </body>
 </html>

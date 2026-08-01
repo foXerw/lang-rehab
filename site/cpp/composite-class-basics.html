@@ -14,7 +14,37 @@
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-cpp98">cpp98</span></p>
   <h1>class、访问控制、构造/析构</h1>
-  <p class="planned">🔒 此特性尚未编写课程（规划中）。</p><p><a href="../cpp.html">← 返回特性目录</a></p>
+  <h2>学习目标</h2>
+<ul>
+<li>用 <code>class</code> 把数据与操作打包，并用 <code>private</code>/<code>public</code> 控制访问（封装）。</li>
+<li>理解构造函数（初始化）与析构函数（清理）的调用时机。</li>
+</ul>
+<h2>精读</h2>
+<p><strong>class 与访问控制</strong>：<code>public</code> 成员是外部接口；<code>private</code> 成员是内部实现，外部不可直接访问。</p>
+<pre><code class="language-cpp">class Counter {
+public:
+    void increment() { ++count_; }        // 外部可调用
+    int value() const { return count_; }
+private:
+    int count_;                           // 外部不可访问
+};
+</code></pre>
+<p><strong>构造函数</strong>：对象创建时调用，用来初始化成员。优先用<strong>成员初始化列表</strong>。</p>
+<pre><code class="language-cpp">Counter() : count_(0) {}
+</code></pre>
+<p><strong>析构函数</strong>：对象销毁时（离开作用域 / <code>delete</code>）调用，用来释放资源——这是 RAII 的基础。</p>
+<p><strong>const 成员函数</strong>：<code>int value() const</code> 承诺不修改对象，可被 <code>const</code> 对象调用。</p>
+<h2>常见坑</h2>
+<ul>
+<li><strong>成员未初始化</strong>：局部 class 对象的成员默认未初始化——务必在构造函数（初始化列表）里给值。</li>
+<li><strong>struct vs class 的默认访问</strong>：struct 默认 public、class 默认 private；混用时易踩。需要封装用 class。</li>
+<li><strong>忘记 const</strong>：不改对象的成员函数应标 <code>const</code>，否则 <code>const</code> 对象无法调用它（后续 OOP track 详谈 const 正确性）。</li>
+</ul>
+<h2>动手</h2>
+<p>打开 <code>exercise.cpp</code>，按 <code>// TODO</code> 补完 <code>increment</code>（自增）和 <code>value</code>（返回值），然后：</p>
+<pre><code class="language-bash">track run --lang cpp 13-composite-class-basics
+</code></pre>
+<p>测试变绿即掌握。</p>
 </article>
 </body>
 </html>
