@@ -1,0 +1,8 @@
+id = "cpp/templates/class-templates"
+title = "类模板"
+track = "templates"
+order = 32
+prerequisites = ["cpp/templates/function-templates"]
+introduced = "cpp98"
+tags = ["template", "class-template", "generic"]
+objective = "用类模板写参数化类型的容器/类型。"
