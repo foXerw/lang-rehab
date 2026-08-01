@@ -14,7 +14,36 @@
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-cpp98">cpp98</span></p>
   <h1>函数指针与 std::function</h1>
-  <p class="planned">🔒 此特性尚未编写课程（规划中）。</p><p><a href="../cpp.html">← 返回特性目录</a></p>
+  <h2>学习目标</h2>
+<ul>
+<li>用<strong>函数指针</strong>把"函数本身"当参数/变量传递。</li>
+<li>用 <code>std::function</code> 做更通用的可调用对象包装。</li>
+</ul>
+<h2>精读</h2>
+<p><strong>函数指针</strong>：指向某个函数的指针，可调用。</p>
+<pre><code class="language-cpp">int dbl(int x) { return x * 2; }
+int (*fp)(int) = dbl;     // fp 指向 dbl
+fp(21);                   // 42（通过指针调用）
+</code></pre>
+<p><strong>作参数（回调）</strong>：把"对每个元素做什么"作为函数指针传进去。</p>
+<pre><code class="language-cpp">int apply(int (*f)(int), int x) { return f(x); }
+apply(dbl, 21);           // 42（函数名 dbl 自动退化为指针）
+</code></pre>
+<p><strong>std::function</strong>：能装函数指针、lambda、仿函数等的通用包装，语法干净，但有一次类型擦除的运行时开销。</p>
+<pre><code class="language-cpp">std::function&lt;int(int)&gt; g = dbl;
+g(21);                    // 42
+</code></pre>
+<h2>常见坑</h2>
+<ul>
+<li><strong>语法啰嗦</strong>：<code>int (*f)(int)</code> 难读；用 <code>using BinOp = int(*)(int);</code> 起别名，或直接用 <code>std::function&lt;int(int)&gt;</code>。</li>
+<li><strong>调用空函数指针/std::function 是 UB/异常</strong>：调用前确认非空（std::function 空调用抛 <code>std::bad_function_call</code>）。</li>
+<li><strong>函数指针 vs 成员函数指针</strong>：成员函数指针语法不同（<code>&amp;Class::method</code>），别混淆。</li>
+</ul>
+<h2>动手</h2>
+<p>打开 <code>exercise.cpp</code>，按 <code>// TODO</code> 补完 <code>apply</code>（通过函数指针调用并返回结果），然后：</p>
+<pre><code class="language-bash">track run --lang cpp 17-funcs-function-pointers
+</code></pre>
+<p>测试变绿即掌握。</p>
 </article>
 </body>
 </html>

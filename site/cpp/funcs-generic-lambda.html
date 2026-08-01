@@ -14,7 +14,30 @@
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-cpp14">cpp14</span></p>
   <h1>泛型 lambda</h1>
-  <p class="planned">🔒 此特性尚未编写课程（规划中）。</p><p><a href="../cpp.html">← 返回特性目录</a></p>
+  <h2>学习目标</h2>
+<ul>
+<li>用<strong>泛型 lambda</strong>（<code>auto</code> 参数，C++14）写一份"对多种类型通用"的闭包。</li>
+</ul>
+<h2>精读</h2>
+<p><strong>普通 lambda</strong> 的参数类型固定；<strong>泛型 lambda</strong> 用 <code>auto</code> 参数，相当于编译器为每个调用生成一份对应的 <code>operator()</code>（模板）。</p>
+<pre><code class="language-cpp">auto add = [](auto a, auto b) { return a + b; };
+add(2, 3);                 // 5   —— int 实例化
+add(1.5, 2.5);             // 4   —— double 实例化
+add(std::string(&quot;x&quot;), std::string(&quot;y&quot;));   // &quot;xy&quot; —— string 实例化
+</code></pre>
+<p>一份代码、多种类型：只要该类型支持 <code>+</code>，就能用。</p>
+<p><strong>配合标准库</strong>：泛型 lambda 特别适合做 <code>&lt;algorithm&gt;</code> 的谓词，对不同元素类型通用。</p>
+<h2>常见坑</h2>
+<ul>
+<li><strong>不是真正的"任意类型"</strong>：类型必须支持 lambda 体里的操作（如 <code>+</code>），否则对该类型编译失败。</li>
+<li><strong><code>std::function</code> 会擦除类型</strong>：把泛型 lambda 装进 <code>std::function&lt;T&gt;</code> 时须固定签名，丢掉了"对任意类型通用"的多态——需要多态时直接用 <code>auto</code> 持有 lambda。</li>
+<li><strong>与函数模板的关系</strong>：泛型 lambda 本质是编译器生成的、带模板 <code>operator()</code> 的闭包类。</li>
+</ul>
+<h2>动手</h2>
+<p>打开 <code>exercise.cpp</code>，按 <code>// TODO</code> 让 <code>make_adder()</code> 返回 <code>[](auto a, auto b){ return a + b; }</code>，然后：</p>
+<pre><code class="language-bash">track run --lang cpp 19-funcs-generic-lambda
+</code></pre>
+<p>测试变绿即掌握（测试对同一闭包传 int / double / std::string 三种类型）。</p>
 </article>
 </body>
 </html>

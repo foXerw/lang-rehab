@@ -14,7 +14,36 @@
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-cpp11">cpp11</span></p>
   <h1>lambda 表达式</h1>
-  <p class="planned">🔒 此特性尚未编写课程（规划中）。</p><p><a href="../cpp.html">← 返回特性目录</a></p>
+  <h2>学习目标</h2>
+<ul>
+<li>用 lambda 写<strong>匿名函数</strong>（闭包）。</li>
+<li>理解捕获子句（<code>[]</code> / <code>[=]</code> / <code>[&amp;]</code> / <code>[name]</code> / <code>[&amp;name]</code>）——按值 vs 按引用。</li>
+</ul>
+<h2>精读</h2>
+<p><strong>基本形式</strong>：<code>[捕获](参数) -&gt; 返回类型 { 函数体 }</code>（返回类型常可省略）。</p>
+<pre><code class="language-cpp">auto add = [](int a, int b) { return a + b; };
+add(2, 3);    // 5
+</code></pre>
+<p><strong>捕获</strong>：lambda 体里要用外部变量时，须在 <code>[]</code> 里声明捕获方式。</p>
+<pre><code class="language-cpp">int n = 5;
+auto add_n = [n](int x) { return x + n; };   // 按值捕获 n（拷贝一份）
+auto add_ref = [&amp;n](int x) { n = x; };        // 按引用捕获 n（可改原变量）
+</code></pre>
+<p>捕获速记：<code>[=]</code> 全部按值；<code>[&amp;]</code> 全部按引用；可混用 <code>[=, &amp;n]</code>。</p>
+<p><strong>作为返回值</strong>：返回一个捕获了上下文的 lambda（闭包）：</p>
+<pre><code class="language-cpp">std::function&lt;int(int)&gt; adder(int n) { return [n](int x) { return x + n; }; }
+</code></pre>
+<h2>常见坑</h2>
+<ul>
+<li><strong>悬空引用捕获</strong>：按引用捕获局部变量，而 lambda 的生命期超过该变量（如存进容器/异步）→ 悬空。需要长生命期时按值捕获或用智能指针。</li>
+<li><strong><code>[=]</code>/<code>[&amp;]</code> 全捕获</strong>：省事但易意外捕获过多；显式列出更安全。</li>
+<li><strong>按值捕获的时机</strong>：捕获的是<strong>定义 lambda 时</strong>的值快照，之后原变量改变不影响已捕获的副本。</li>
+</ul>
+<h2>动手</h2>
+<p>打开 <code>exercise.cpp</code>，按 <code>// TODO</code> 让 <code>adder(n)</code> 返回"加 n"的 lambda（按值捕获 n），然后：</p>
+<pre><code class="language-bash">track run --lang cpp 18-funcs-lambda
+</code></pre>
+<p>测试变绿即掌握。</p>
 </article>
 </body>
 </html>

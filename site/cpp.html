@@ -106,19 +106,19 @@
   <section>
     <h3>Track 4 · 函数进阶</h3>
     <ul class="features">
-      <li data-feature="cpp/funcs/overloading" data-status="planned">
+      <li data-feature="cpp/funcs/overloading" data-status="available">
         <div class="feat-head"><span class="badge std-cpp98">cpp98</span><a class="feat-link" href="cpp/funcs-overloading.html"><h4>重载与 name lookup</h4></a></div>
         <p class="intro">C++ 按形参类型区分重载，名字查找与重载解析共同决定最终调用。本节澄清重载、默认实参与名字隐藏之间的交互，以及 ADL（实参依赖查找）如何在泛型代码里发挥关键作用。</p>
       </li>
-      <li data-feature="cpp/funcs/function-pointers" data-status="planned">
+      <li data-feature="cpp/funcs/function-pointers" data-status="available">
         <div class="feat-head"><span class="badge std-cpp98">cpp98</span><a class="feat-link" href="cpp/funcs-function-pointers.html"><h4>函数指针与 std::function</h4></a></div>
         <p class="intro">函数指针是 C 时代回调的遗留，可拷贝但不持有状态；<code>std::function</code>（C++11）封装任意可调用对象，代价是少量运行时开销。本节对比两者的调用接口，为后续 lambda 与回调设计铺路。</p>
       </li>
-      <li data-feature="cpp/funcs/lambda" data-status="planned">
+      <li data-feature="cpp/funcs/lambda" data-status="available">
         <div class="feat-head"><span class="badge std-cpp11">cpp11</span><a class="feat-link" href="cpp/funcs-lambda.html"><h4>lambda 表达式</h4></a></div>
         <p class="intro">Lambda 在调用点现场定义可调用对象，并按值或引用捕获上下文。本节聚焦捕获列表、<code>mutable</code> 与生命周期安全（避免捕获引用悬空），让你能用 lambda 替代大多数函数指针。</p>
       </li>
-      <li data-feature="cpp/funcs/generic-lambda" data-status="planned">
+      <li data-feature="cpp/funcs/generic-lambda" data-status="available">
         <div class="feat-head"><span class="badge std-cpp14">cpp14</span><a class="feat-link" href="cpp/funcs-generic-lambda.html"><h4>泛型 lambda</h4></a></div>
         <p class="intro">C++14 让 lambda 接受 <code>auto</code> 参数，从而成为简化的模板可调用对象。本节展示泛型 lambda 在重载、<code>std::function</code> 与递归中的用法，并指出它对模板推导规则的依赖。</p>
       </li>

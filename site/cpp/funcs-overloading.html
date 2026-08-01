@@ -14,7 +14,31 @@
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-cpp98">cpp98</span></p>
   <h1>重载与 name lookup</h1>
-  <p class="planned">🔒 此特性尚未编写课程（规划中）。</p><p><a href="../cpp.html">← 返回特性目录</a></p>
+  <h2>学习目标</h2>
+<ul>
+<li>用<strong>函数重载</strong>：同名函数、参数不同，编译器按实参选最合适的。</li>
+<li>理解 name lookup 与重载决议，识别二义性。</li>
+</ul>
+<h2>精读</h2>
+<p><strong>重载</strong>：同一作用域内，函数名相同但<strong>参数列表（数量/类型）不同</strong>，即为重载。</p>
+<pre><code class="language-cpp">int max_of(int a, int b);
+double max_of(double a, double b);     // 与上一个构成重载
+max_of(2, 3);        // 选 int 版本
+max_of(2.5, 1.5);    // 选 double 版本
+</code></pre>
+<p><strong>重载决议</strong>：编译器对每个候选按"实参→形参"的转换代价排序，选唯一最佳匹配。</p>
+<p><strong>返回类型不参与重载</strong>：仅返回类型不同、参数相同，不构成重载（编译错误）。</p>
+<h2>常见坑</h2>
+<ul>
+<li><strong>二义性</strong>：实参到多个候选的转换代价相同（如 <code>f(long)</code> 与 <code>f(double)</code>，传 <code>int</code> 两者都是"标准转换"，并列最优）→ 编译器报歧义。对策：显式转换实参，或新增精确重载。</li>
+<li><strong>返回类型不算重载</strong>：<code>int f(int)</code> 与 <code>double f(int)</code> 不能并存。</li>
+<li><strong>重载 vs 重写</strong>：重载是同作用域同名；派生类同名函数会<strong>隐藏</strong>基类重载（OOP track 详谈）。</li>
+</ul>
+<h2>动手</h2>
+<p>打开 <code>exercise.cpp</code>，按 <code>// TODO</code> 补完 <code>int</code> 与 <code>double</code> 两个 <code>max_of</code> 重载，然后：</p>
+<pre><code class="language-bash">track run --lang cpp 16-funcs-overloading
+</code></pre>
+<p>测试变绿即掌握。</p>
 </article>
 </body>
 </html>
