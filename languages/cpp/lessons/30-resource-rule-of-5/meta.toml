@@ -1,0 +1,8 @@
+id = "cpp/resource/rule-of-5"
+title = "三/五/零法则"
+track = "resource"
+order = 30
+prerequisites = ["cpp/resource/move"]
+introduced = "cpp11"
+tags = ["rule-of-5", "rule-of-0", "copy", "move"]
+objective = "理解三/五/零法则：管资源的类需要哪些特殊成员函数。"
