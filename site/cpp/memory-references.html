@@ -14,7 +14,39 @@
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-cpp98">cpp98</span></p>
   <h1>引用 (lvalue ref)</h1>
-  <p class="planned">🔒 此特性尚未编写课程（规划中）。</p><p><a href="../cpp.html">← 返回特性目录</a></p>
+  <h2>学习目标</h2>
+<ul>
+<li>理解引用：一个已绑定变量的<strong>别名</strong>。</li>
+<li>会用引用修改实参（避免指针的取址/解引用语法）。</li>
+<li>认识引用与指针的关键差异。</li>
+</ul>
+<h2>精读</h2>
+<p><strong>引用即别名</strong>：引用绑定到一个已有变量，对引用的操作就是对原变量的操作。</p>
+<pre><code class="language-cpp">int x = 5;
+int&amp; r = x;     // r 是 x 的别名
+r = 10;         // 现在 x == 10
+</code></pre>
+<p><strong>用引用修改实参</strong>：函数形参为引用时，函数内改它就改了调用方的实参。</p>
+<pre><code class="language-cpp">void increment(int&amp; x) { ++x; }   // 改的是传入的变量本身
+int v = 5;
+increment(v);    // v == 6
+</code></pre>
+<p><strong>返回引用</strong>：函数可返回某变量的引用，调用方能借此读写它：</p>
+<pre><code class="language-cpp">int&amp; larger(int&amp; a, int&amp; b) { return a &gt;= b ? a : b; }
+int a = 3, b = 9;
+larger(a, b) = 100;    // 给较大者 b 赋值 → b == 100
+</code></pre>
+<h2>常见坑</h2>
+<ul>
+<li><strong>必须初始化</strong>：引用声明时必须绑定到一个对象，不能"先声明后绑定"。</li>
+<li><strong>不能重绑定</strong>：引用一旦绑定就固定，再赋值是"改变被引用对象"而非"改绑别的对象"。</li>
+<li><strong>返回局部变量的引用会悬空</strong>：函数返回后局部已销毁，返回的引用指向无效内存——要返回值就直接返回值（RVO 会优化掉拷贝）。</li>
+</ul>
+<h2>动手</h2>
+<p>打开 <code>exercise.cpp</code>，按 <code>// TODO</code> 补完 <code>increment</code>（自增）和 <code>larger</code>（返回较大者引用），然后：</p>
+<pre><code class="language-bash">track run --lang cpp 08-memory-references
+</code></pre>
+<p>测试变绿即掌握。</p>
 </article>
 </body>
 </html>

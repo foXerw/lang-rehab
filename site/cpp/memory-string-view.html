@@ -14,7 +14,34 @@
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-cpp17">cpp17</span></p>
   <h1>string 与 string_view</h1>
-  <p class="planned">🔒 此特性尚未编写课程（规划中）。</p><p><a href="../cpp.html">← 返回特性目录</a></p>
+  <h2>学习目标</h2>
+<ul>
+<li>用 <code>std::string</code> 拥有并管理一段可变文本。</li>
+<li>用 <code>std::string_view</code>（C++17）做<strong>非拥有、只读</strong>的字符串引用，避免拷贝。</li>
+</ul>
+<h2>精读</h2>
+<p><strong>std::string</strong>：拥有字符数据、管理其生命期，可增删改。</p>
+<pre><code class="language-cpp">std::string s = &quot;hello&quot;;
+s += &quot;!&quot;;            // 可变
+std::cout &lt;&lt; s;      // hello!
+</code></pre>
+<p><strong>std::string_view</strong>：一个"指针 + 长度"的只读视图，<strong>不拥有</strong>数据、不管理生命期。从 <code>std::string</code>、字符串字面量都能隐式构造，传参时<strong>零拷贝</strong>。</p>
+<pre><code class="language-cpp">int count_char(std::string_view s, char c);   // 接受 string、字面量、string_view
+count_char(std::string(&quot;banana&quot;), 'a');       // OK
+count_char(&quot;banana&quot;, 'a');                    // OK（字面量）
+</code></pre>
+<p><strong>为什么用 string_view 做只读形参</strong>：比 <code>const std::string&amp;</code> 更通用（能直接接字面量且不强制构造 string），比按值 <code>std::string</code> 更省（不拷贝）。</p>
+<h2>常见坑</h2>
+<ul>
+<li><strong><code>string_view</code> 指向临时量会悬空</strong>：<code>std::string_view sv = std::string("tmp");</code> —— 临时 string 在语句末销毁，sv 悬空。<strong>别让 string_view 活过它指向的对象。</strong></li>
+<li><strong>隐式转换的代价被误读</strong>：从 <code>std::string</code> 构造 <code>string_view</code> 是 O(1)（只取指针+长度），但从 <code>const char*</code> 构造要 <code>strlen</code>（O(n)）。</li>
+<li><strong>不是所有接口都该用 string_view</strong>：需要 owning 或修改时仍用 <code>std::string</code>。</li>
+</ul>
+<h2>动手</h2>
+<p>打开 <code>exercise.cpp</code>，按 <code>// TODO</code> 补完 <code>count_char</code>（range-for 数字符），然后：</p>
+<pre><code class="language-bash">track run --lang cpp 11-memory-string-view
+</code></pre>
+<p>测试变绿即掌握。</p>
 </article>
 </body>
 </html>

@@ -14,7 +14,37 @@
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-cpp98">cpp98</span></p>
   <h1>指针与数组</h1>
-  <p class="planned">🔒 此特性尚未编写课程（规划中）。</p><p><a href="../cpp.html">← 返回特性目录</a></p>
+  <h2>学习目标</h2>
+<ul>
+<li>理解指针：一个保存"地址"的变量。</li>
+<li>会取址（<code>&amp;</code>）与解引用（<code>*</code>），认识 <code>nullptr</code>。</li>
+<li>用指针遍历数组，理解 <code>a[i]</code> 与 <code>*(a+i)</code> 的等价。</li>
+</ul>
+<h2>精读</h2>
+<p><strong>取址与解引用</strong>：<code>&amp;x</code> 取变量 <code>x</code> 的地址；<code>*p</code> 取指针 <code>p</code> 指向的值。</p>
+<pre><code class="language-cpp">int x = 42;
+int* p = &amp;x;     // p 保存 x 的地址
+*p               // 42（解引用）
+*p = 99;         // 通过指针改 x → x 现在是 99
+</code></pre>
+<p><strong><code>nullptr</code></strong>：表示"不指向任何对象"的空指针。可以判空，但<strong>不要解引用空指针</strong>（未定义行为）。</p>
+<p><strong>指针与数组</strong>：数组名退化为指向首元素的指针，可用下标或指针算术遍历，二者等价：</p>
+<pre><code class="language-cpp">int a[] = {1, 2, 3};
+int* p = a;       // 指向 a[0]
+p[1]              // 2
+*(p + 1)          // 2（与 p[1] 等价）
+</code></pre>
+<h2>常见坑</h2>
+<ul>
+<li><strong>未初始化的指针</strong>：读未初始化指针的值或解引用是未定义行为——声明就初始化（指向某变量或 <code>nullptr</code>）。</li>
+<li><strong>空指针解引用</strong>：<code>*nullptr</code> 是 UB；解引用前确认非空。</li>
+<li><strong>越界访问</strong>：<code>a[n]</code> 超出数组范围是 UB；遍历时用正确的长度。</li>
+</ul>
+<h2>动手</h2>
+<p>打开 <code>exercise.cpp</code>，按 <code>// TODO</code> 补完 <code>value_at</code>（解引用）和 <code>sum_array</code>（指针遍历累加），然后：</p>
+<pre><code class="language-bash">track run --lang cpp 07-memory-pointers
+</code></pre>
+<p>测试变绿即掌握。</p>
 </article>
 </body>
 </html>

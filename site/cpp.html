@@ -58,23 +58,23 @@
   <section>
     <h3>Track 2 · 指针/引用/内存</h3>
     <ul class="features">
-      <li data-feature="cpp/memory/pointers" data-status="planned">
+      <li data-feature="cpp/memory/pointers" data-status="available">
         <div class="feat-head"><span class="badge std-cpp98">cpp98</span><a class="feat-link" href="cpp/memory-pointers.html"><h4>指针与数组</h4></a></div>
         <p class="intro">指针是 C++ 最接近硬件的抽象，承载地址运算与“指向”关系；数组在传参时会退化为指针（decay）。本节建立地址、指针算术与多级指针的心智模型，并指出缓冲区越界等高风险写法。</p>
       </li>
-      <li data-feature="cpp/memory/references" data-status="planned">
+      <li data-feature="cpp/memory/references" data-status="available">
         <div class="feat-head"><span class="badge std-cpp98">cpp98</span><a class="feat-link" href="cpp/memory-references.html"><h4>引用 (lvalue ref)</h4></a></div>
         <p class="intro">引用是已有对象的别名，必须在定义时绑定且不可重置，因此比指针更安全。本节对比左值引用与指针的使用场景，并说明 <code>const</code> 引用延长临时对象生命期等关键细节。</p>
       </li>
-      <li data-feature="cpp/memory/const" data-status="planned">
+      <li data-feature="cpp/memory/const" data-status="available">
         <div class="feat-head"><span class="badge std-cpp11">cpp11</span><a class="feat-link" href="cpp/memory-const.html"><h4>const 与 constexpr</h4></a></div>
         <p class="intro"><code>const</code> 承诺“不在本处修改”，而 <code>constexpr</code>（C++11）更进一步要求编译期可求值。两者共同支撑只读接口、常量折叠与模板中的类型推导，是写出可读且可优化代码的基石。</p>
       </li>
-      <li data-feature="cpp/memory/new-delete" data-status="planned">
+      <li data-feature="cpp/memory/new-delete" data-status="available">
         <div class="feat-head"><span class="badge std-cpp98">cpp98</span><a class="feat-link" href="cpp/memory-new-delete.html"><h4>动态内存 new/delete</h4></a></div>
         <p class="intro"><code>new</code>/<code>delete</code> 在堆上分配并构造/析构对象，手动管理生命周期极易泄漏或重复释放。本节建立“分配即责任”的意识，并理解为何现代 C++ 几乎不再直接使用它们——后面会被 RAII 与智能指针取代。</p>
       </li>
-      <li data-feature="cpp/memory/string-view" data-status="planned">
+      <li data-feature="cpp/memory/string-view" data-status="available">
         <div class="feat-head"><span class="badge std-cpp17">cpp17</span><a class="feat-link" href="cpp/memory-string-view.html"><h4>string 与 string_view</h4></a></div>
         <p class="intro"><code>std::string</code> 管理可变长字符串的生命期与扩容，C++17 的 <code>std::string_view</code> 则是一个轻量、非拥有的只读视图。本节对比两者的取舍，强调 <code>string_view</code> 不持有数据所带来的悬空风险。</p>
       </li>

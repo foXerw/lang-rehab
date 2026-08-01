@@ -14,7 +14,38 @@
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-cpp11">cpp11</span></p>
   <h1>const 与 constexpr</h1>
-  <p class="planned">🔒 此特性尚未编写课程（规划中）。</p><p><a href="../cpp.html">← 返回特性目录</a></p>
+  <h2>学习目标</h2>
+<ul>
+<li>用 <code>const</code> 声明"不可改"的对象，建立 const 正确性。</li>
+<li>区分 <code>const T*</code>（指向常量）与 <code>T* const</code>（常量指针）。</li>
+<li>用 <code>constexpr</code> 表达编译期可求值的计算。</li>
+</ul>
+<h2>精读</h2>
+<p><strong>const 变量</strong>：初始化后不可修改。编译器据此优化并拦截误写。</p>
+<pre><code class="language-cpp">const int c = 10;
+// c = 20;   // 编译错误
+</code></pre>
+<p><strong>const T<em>  vs  T</em> const</strong>（口诀："const 在 * 左边修饰值，右边修饰指针"）：</p>
+<pre><code class="language-cpp">int x = 1, y = 2;
+const int* p1 = &amp;x;   // 指向 const int：不能 *p1=.. ，但可 p1=&amp;y
+int* const p2 = &amp;x;   // const 指针：可 *p2=.. ，但不能 p2=&amp;y
+</code></pre>
+<p><strong>constexpr</strong>：标注"可在编译期求值"的变量或函数。cpp11 的 constexpr 函数须为单条 <code>return</code>。</p>
+<pre><code class="language-cpp">constexpr int square(int x) { return x * x; }
+constexpr int s = square(5);   // 编译期算出 25
+</code></pre>
+<p><strong>const 正确性</strong>：不修改的形参用 <code>const</code>（<code>const T&amp;</code>、<code>const T*</code>），让接口承诺"只读"，调用方敢传常量。</p>
+<h2>常见坑</h2>
+<ul>
+<li><strong><code>const T*</code> 与 <code>T* const</code> 混淆</strong>：读声明时从右往左读，或记住"<code>*</code> 左边的 const 管值、右边的管指针"。</li>
+<li><strong>constexpr 的限制</strong>：cpp11 constexpr 函数只能单 <code>return</code>；需要循环/分支的编译期计算要 cpp14 起。</li>
+<li><strong>const 会传播</strong>：通过 <code>const</code> 对象只能调 <code>const</code> 成员函数（后续 OOP track 详谈）；const 正确性一旦在链路中断裂，常量就传不进去。</li>
+</ul>
+<h2>动手</h2>
+<p>打开 <code>exercise.cpp</code>，按 <code>// TODO</code> 补完 <code>square</code>（返回 <code>x*x</code>）和 <code>sum_range</code>（用 <code>const int*</code> 只读遍历），然后：</p>
+<pre><code class="language-bash">track run --lang cpp 09-memory-const
+</code></pre>
+<p>测试变绿即掌握。</p>
 </article>
 </body>
 </html>
