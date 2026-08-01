@@ -1,0 +1,8 @@
+id = "cpp/modern/cpp23"
+title = "C++23 亮点 (expected/print/deducing this)"
+track = "modern"
+order = 52
+prerequisites = ["cpp/modern/modules"]
+introduced = "cpp23"
+tags = ["cpp23", "expected", "print", "deducing-this"]
+objective = "了解 C++23 关键新特性：std::expected、std::print、deducing this。"
