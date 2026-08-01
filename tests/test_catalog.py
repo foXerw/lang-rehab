@@ -1,4 +1,5 @@
-from track.catalog import parse_catalog_page
+from track.catalog import Issue, check_language, parse_catalog_page
+from track.model import Language, Lesson
 
 
 def test_parse_collects_features_in_order(tmp_path):
@@ -22,10 +23,6 @@ def test_parse_no_features_returns_empty(tmp_path):
     page = tmp_path / "x.html"
     page.write_text("<html><body><h1>no features</h1></body></html>", encoding="utf-8")
     assert parse_catalog_page(page) == []
-
-
-from track.catalog import Issue, check_language
-from track.model import Language, Lesson
 
 
 def _lang(lesson_ids):
@@ -84,6 +81,19 @@ def test_check_duplicate(tmp_path):
         '<li data-feature="a/one" data-status="available">1</li>')
     issues = check_language(lang, page)
     assert any(i.kind == "duplicate" and i.feature == "a/one" for i in issues)
+
+
+def test_check_duplicate_conflicting_status_first_wins(tmp_path):
+    # same id twice with conflicting status: first occurrence wins for the
+    # availability comparison; a duplicate issue is still raised.
+    lang = _lang(["a/one"])
+    page = _page(tmp_path,
+        '<li data-feature="a/one" data-status="available">1</li>'
+        '<li data-feature="a/one" data-status="planned">1</li>')
+    issues = check_language(lang, page)
+    assert any(i.kind == "duplicate" and i.feature == "a/one" for i in issues)
+    # first status (available) wins → lesson exists → NOT flagged unexpected_lesson
+    assert not any(i.kind == "unexpected_lesson" for i in issues)
 
 
 def test_check_lesson_not_listed(tmp_path):

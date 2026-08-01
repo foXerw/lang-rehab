@@ -50,6 +50,7 @@ def test_catalog_check_all_langs_default(fixtures_repo, monkeypatch, capsys):
     monkeypatch.chdir(fixtures_repo)
     rc = main(["catalog-check"])
     assert rc == 0
+    assert "一致" in capsys.readouterr().out
 
 
 def test_catalog_check_detects_mismatch(fixtures_repo, monkeypatch, tmp_path, capsys):
