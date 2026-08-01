@@ -1,0 +1,8 @@
+id = "cpp/modern/spaceship"
+title = "三路比较 <=>"
+track = "modern"
+order = 49
+prerequisites = ["cpp/basics/arith-operators"]
+introduced = "cpp20"
+tags = ["spaceship", "compare", "cpp20"]
+objective = "用 operator<=> 一次性生成全部比较运算符。"
