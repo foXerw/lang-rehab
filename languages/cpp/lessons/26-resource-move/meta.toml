@@ -1,0 +1,8 @@
+id = "cpp/resource/move"
+title = "右值引用与移动语义"
+track = "resource"
+order = 26
+prerequisites = ["cpp/memory/references"]
+introduced = "cpp11"
+tags = ["move", "rvalue", "move-constructor", "cpp11"]
+objective = "用移动构造窃取资源而非深拷贝，理解 std::move 与右值。"
