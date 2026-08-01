@@ -1,0 +1,8 @@
+id = "cpp/resource/smart-pointers"
+title = "unique_ptr / shared_ptr / weak_ptr"
+track = "resource"
+order = 28
+prerequisites = ["cpp/resource/raii"]
+introduced = "cpp11"
+tags = ["smart-pointer", "unique-ptr", "shared-ptr", "cpp11"]
+objective = "用智能指针自动管理堆对象，告别裸 new/delete。"
