@@ -1,0 +1,8 @@
+id = "cpp/concurrency/async-future"
+title = "async / future / promise"
+track = "concurrency"
+order = 45
+prerequisites = ["cpp/concurrency/thread"]
+introduced = "cpp11"
+tags = ["async", "future", "promise", "cpp11"]
+objective = "用 std::async 异步执行任务，用 future 获取结果。"
