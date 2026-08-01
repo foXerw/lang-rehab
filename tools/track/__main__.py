@@ -9,6 +9,7 @@ from pathlib import Path
 from track.model import Language, discover_languages, find_repo_root
 from track.graph import next_lesson, recommended_order
 from track.report import ProgressStore, render_map
+from track.catalog import check_language
 from track.runner import Runner
 
 
@@ -91,6 +92,21 @@ def cmd_map(root: Path, langs: list[Language], progress: ProgressStore) -> int:
     return 0
 
 
+def cmd_catalog_check(root: Path, langs: list[Language]) -> int:
+    total = 0
+    for lang in langs:
+        page = root / "site" / f"{lang.key}.html"
+        issues = check_language(lang, page)
+        if issues:
+            total += len(issues)
+            print(f"{lang.name} ({page.name}):")
+            for iss in issues:
+                print(f"  ✗ {iss.message}")
+        else:
+            print(f"{lang.name}: ✓ 目录页与课程一致")
+    return 1 if total else 0
+
+
 def main(argv: list[str] | None = None) -> int:
     # Ensure non-ASCII (e.g. Chinese) output works on default Windows consoles
     # (cp1252 cannot encode CJK). No-op on POSIX; guarded for any stream type.
@@ -117,6 +133,8 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("validate", parents=[lang_parent], help="run all tests and update progress.json")
     sub.add_parser("progress", parents=[lang_parent], help="show progress summary")
     sub.add_parser("map", parents=[lang_parent], help="regenerate progress.md")
+    sub.add_parser("catalog-check", parents=[lang_parent],
+                   help="check site/<lang>.html coverage marks against lessons")
 
     args = parser.parse_args(argv)
     root = find_repo_root(Path.cwd())
@@ -126,6 +144,10 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "map":
         return cmd_map(root, langs, progress)
+
+    if args.command == "catalog-check":
+        selected = langs if args.lang is None else [_resolve(langs, args.lang)]
+        return cmd_catalog_check(root, selected)
 
     lang = _resolve(langs, args.lang)
     if args.command == "list":

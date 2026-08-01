@@ -36,3 +36,45 @@ def test_map_writes_progress_md(fixtures_repo, monkeypatch, tmp_path, capsys):
     rc = main(["map"])
     assert rc == 0
     assert (repo / "progress.md").is_file()
+
+
+def test_catalog_check_clean(fixtures_repo, monkeypatch, capsys):
+    monkeypatch.chdir(fixtures_repo)
+    rc = main(["catalog-check", "--lang", "fake"])
+    assert rc == 0
+    assert "一致" in capsys.readouterr().out
+
+
+def test_catalog_check_all_langs_default(fixtures_repo, monkeypatch, capsys):
+    # fixture repo only has the fake language → default (no --lang) checks it
+    monkeypatch.chdir(fixtures_repo)
+    rc = main(["catalog-check"])
+    assert rc == 0
+
+
+def test_catalog_check_detects_mismatch(fixtures_repo, monkeypatch, tmp_path, capsys):
+    repo = tmp_path / "repo"
+    shutil.copytree(fixtures_repo, repo)
+    (repo / "site" / "fake.html").write_text(
+        "<ul>"
+        '<li data-feature="fake/alpha/one" data-status="available">one</li>'
+        '<li data-feature="fake/alpha/two" data-status="available">two</li>'
+        '<li data-feature="fake/alpha/three" data-status="available">three</li>'
+        "</ul>",
+        encoding="utf-8",
+    )
+    monkeypatch.chdir(repo)
+    rc = main(["catalog-check", "--lang", "fake"])
+    out = capsys.readouterr().out
+    assert rc == 1
+    assert "fake/alpha/three" in out      # available 但无 lesson
+
+
+def test_catalog_check_missing_page(fixtures_repo, monkeypatch, tmp_path, capsys):
+    repo = tmp_path / "repo"
+    shutil.copytree(fixtures_repo, repo)
+    (repo / "site" / "fake.html").unlink()
+    monkeypatch.chdir(repo)
+    rc = main(["catalog-check", "--lang", "fake"])
+    assert rc == 1
+    assert "未找到" in capsys.readouterr().out
