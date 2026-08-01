@@ -14,7 +14,46 @@
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-cpp20">cpp20</span></p>
   <h1>modules</h1>
-  <p class="planned">🔒 此特性尚未编写课程（规划中）。</p><p><a href="../cpp.html">← 返回特性目录</a></p>
+  <h2>学习目标</h2>
+<ul>
+<li>理解 C++20 <strong>模块</strong>（modules）：替代头文件 <code>#include</code> 的现代代码组织方式。</li>
+<li>认识 <code>export module</code>、<code>import</code> 语法及其优势。</li>
+</ul>
+<h2>精读</h2>
+<p><strong>问题</strong>：<code>#include</code> 把整个头文件文本展开——重复解析、编译慢、宏污染、顺序依赖。</p>
+<p><strong>模块</strong>：把代码编译成二进制接口（BMI），<code>import</code> 时直接加载——更快、更干净。</p>
+<pre><code class="language-cpp">// === math.ixx（模块接口文件）===
+export module math;
+export int square(int x) { return x * x; }    // export：对外可见
+int helper() { return -1; }                     // 无 export：模块私有
+
+// === main.cpp ===
+import math;          // 导入模块（不是 #include！）
+int main() {
+    square(5);        // 25（export 的可见）
+    // helper();      // 编译错误：未 export，不可见
+}
+</code></pre>
+<p><strong>优势</strong>：
+- <strong>编译更快</strong>：模块接口只编译一次，<code>import</code> 直接加载 BMI。
+- <strong>无宏污染</strong>：模块不泄漏宏（<code>#include</code> 会）。
+- <strong>封装更好</strong>：只 <code>export</code> 的名字对外可见，其余是模块私有。
+- <strong>无顺序依赖</strong>：不像头文件有包含顺序问题。</p>
+<h2>当前限制</h2>
+<blockquote>
+<p>本课用普通 C++ 编译演示（函数本身）；实际模块构建需 CMake 的 <code>FILE_SET CXX_MODULES</code> 或手动 MSVC <code>.ixx</code> 编译。语法概念完全一致。</p>
+</blockquote>
+<h2>常见坑</h2>
+<ul>
+<li><strong>CMake 支持是实验性的</strong>（CMake 3.28+ 有原生支持）；各编译器实现仍在演进。</li>
+<li><strong>模块与头文件混用</strong>：迁移是渐进的；<code>import std;</code>（标准库模块）是新方向。</li>
+<li><strong>不能用 <code>#include</code> 模块</strong>：<code>import</code> 是新的预处理机制，与 <code>#include</code> 不同。</li>
+</ul>
+<h2>动手</h2>
+<p>打开 <code>exercise.cpp</code>，按 <code>// TODO</code> 实现 <code>square</code>（这个函数就是模块里会 <code>export</code> 的内容），然后：</p>
+<pre><code class="language-bash">track run --lang cpp 50-modern-modules
+</code></pre>
+<p>测试变绿即掌握（README 理解了模块语法与优势）。</p>
 </article>
 </body>
 </html>

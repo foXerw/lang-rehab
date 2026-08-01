@@ -14,7 +14,41 @@
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-cpp20">cpp20</span></p>
   <h1>三路比较 &lt;=&gt;</h1>
-  <p class="planned">🔒 此特性尚未编写课程（规划中）。</p><p><a href="../cpp.html">← 返回特性目录</a></p>
+  <h2>学习目标</h2>
+<ul>
+<li>用 <code>operator&lt;=&gt;</code>（spaceship 运算符）一次性为类型生成全部比较（<code>&lt;</code> <code>&lt;=</code> <code>&gt;</code> <code>&gt;=</code> <code>==</code> <code>!=</code>）。</li>
+<li>理解三路比较的返回类型（strong/weak/partial ordering）。</li>
+</ul>
+<h2>精读</h2>
+<p><strong><code>= default</code></strong>：编译器自动生成三路比较，并派生出全部六个比较运算符。</p>
+<pre><code class="language-cpp">#include &lt;compare&gt;
+
+struct Version {
+    int major;
+    int minor;
+    auto operator&lt;=&gt;(const Version&amp;) const = default;   // 一行搞定
+};
+
+Version v1{2, 0}, v2{1, 5};
+v1 &gt; v2;    // true（自动生成）
+v1 == v2;   // false（自动生成）
+</code></pre>
+<p><strong>返回类型</strong>：<code>&lt;=&gt;</code> 返回一个 ordering 对象：
+- <code>std::strong_ordering</code>（int 等精确类型）：<code>less</code>/<code>equal</code>/<code>greater</code>。
+- <code>std::weak_ordering</code>（大小写不敏感比较等）。
+- <code>std::partial_ordering</code>（浮点，含 <code>unordered</code>）。</p>
+<p><strong>优势</strong>：以前要手写 6 个运算符（或 2 个 + 复用），现在一行 <code>= default</code>。</p>
+<h2>常见坑</h2>
+<ul>
+<li><strong>C++20</strong>：需编译器/标准支持（本仓库 C++20）。</li>
+<li><strong>自定义比较</strong>：<code>= default</code> 按成员顺序比较（类似字典序）；要自定义逻辑须手写 <code>operator&lt;=&gt;</code> 体。</li>
+<li><strong><code>==</code> 独立</strong>：C++20 起，即使不写 <code>&lt;=&gt;</code>，也可以单独 <code>= default</code> <code>operator==</code>。</li>
+</ul>
+<h2>动手</h2>
+<p>打开 <code>exercise.cpp</code>，按 <code>// TODO</code> 让 <code>is_newer</code> 用 <code>a &gt; b</code>（由 <code>&lt;=&gt;</code> 自动生成），然后：</p>
+<pre><code class="language-bash">track run --lang cpp 49-modern-spaceship
+</code></pre>
+<p>测试变绿即掌握。</p>
 </article>
 </body>
 </html>

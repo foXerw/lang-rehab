@@ -14,7 +14,45 @@
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-cpp23">cpp23</span></p>
   <h1>C++23 亮点 (expected/print/deducing this)</h1>
-  <p class="planned">🔒 此特性尚未编写课程（规划中）。</p><p><a href="../cpp.html">← 返回特性目录</a></p>
+  <h2>学习目标</h2>
+<ul>
+<li>了解 C++23 三大亮点：<code>std::expected</code>、<code>std::print</code>、deducing this。</li>
+<li>用 <code>std::optional</code> 做等价练习（expected 的前身）。</li>
+</ul>
+<h2>精读</h2>
+<h3>std::expected&lt;T, E&gt;</h3>
+<p><code>optional&lt;T&gt;</code> 只表达"有/无"；<code>expected&lt;T,E&gt;</code> 成功带值 <code>T</code>、失败带错误 <code>E</code>——信息更丰富。</p>
+<pre><code class="language-cpp">// C++23（需 /std:c++latest）
+std::expected&lt;std::string, std::string&gt; parse(const std::string&amp; s) {
+    if (s.empty()) return std::unexpected(&quot;empty input&quot;);
+    return &quot;parsed: &quot; + s;
+}
+auto r = parse(&quot;hi&quot;);
+if (r) r.value();        // &quot;parsed: hi&quot;
+else r.error();          // 错误信息
+</code></pre>
+<p>本课用 <code>optional</code> 做等价练习（无法携带错误信息，但练习"有值/无值"的模式）。</p>
+<h3>std::print</h3>
+<p>C++23 的 <code>std::print</code>（<code>&lt;print&gt;</code> 头文件）——格式化输出，安全（类型检查）、高效（一步格式化+输出）。</p>
+<pre><code class="language-cpp">// C++23
+std::print(&quot;hello {} {}\n&quot;, 42, 3.14);
+</code></pre>
+<h3>deducing this</h3>
+<p>显式对象参数（<code>this</code> 推导）：让成员函数按值类别（<code>&amp;</code>/<code>const&amp;</code>/<code>&amp;&amp;</code>）自动推导 <code>this</code> 类型，减少 cv/引用重载。</p>
+<pre><code class="language-cpp">struct S {
+    void foo(this S&amp; self) { }            // 等价于 void foo() &amp;
+    void foo(this const S&amp; self) { }      // 等价于 void foo() const
+};
+</code></pre>
+<h2>当前限制</h2>
+<blockquote>
+<p>std::expected/print/deducing-this 需 <code>/std:c++latest</code>（C++23 模式）。本仓库用 C++20，故用 <code>std::optional</code> 做等价练习。语法概念完全一致。</p>
+</blockquote>
+<h2>动手</h2>
+<p>打开 <code>exercise.cpp</code>，按 <code>// TODO</code> 让 <code>greet(true)</code> 返回 <code>"hello"</code>、<code>greet(false)</code> 返回 <code>nullopt</code>，然后：</p>
+<pre><code class="language-bash">track run --lang cpp 52-modern-cpp23
+</code></pre>
+<p>测试变绿即掌握（README 理解了 C++23 三大新特性）。</p>
 </article>
 </body>
 </html>

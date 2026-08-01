@@ -14,7 +14,39 @@
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-cpp20">cpp20</span></p>
   <h1>用 concept/ranges/模块综合重写一例</h1>
-  <p class="planned">🔒 此特性尚未编写课程（规划中）。</p><p><a href="../cpp.html">← 返回特性目录</a></p>
+  <h2>学习目标</h2>
+<ul>
+<li>综合运用 concepts（约束）+ ranges（视图/管道）+ <code>ranges::sort</code> 写现代 C++。</li>
+<li>对比"旧写法"（手写循环、if 判断、begin/end）体会现代 C++ 的声明式优势。</li>
+</ul>
+<h2>精读</h2>
+<p><strong>旧写法 vs 现代写法</strong>：</p>
+<pre><code class="language-cpp">std::vector&lt;int&gt; v = {-1, 2, -3, 4, 5};
+
+// 旧：手写循环 + if
+int s = 0;
+for (int x : v) if (x &gt; 0) s += x;   // s == 11
+
+// 现代：ranges 管道
+int s2 = 0;
+for (int x : v | std::views::filter([](int x) { return x &gt; 0; })) s2 += x;
+
+// 现代：ranges 算法直接传容器
+std::ranges::sort(v);   // 不用 v.begin(), v.end()
+</code></pre>
+<p><strong>concept 约束</strong>：<code>template&lt;std::ranges::range R&gt;</code> 限定 <code>R</code> 必须是一个 range（有 begin/end），比 <code>template&lt;typename R&gt;</code> 更安全、错误信息更好。</p>
+<p><strong>管道组合</strong>：<code>v | filter | transform | take(3)</code> 声明式地表达"做什么"，而非"怎么做"。</p>
+<h2>常见坑</h2>
+<ul>
+<li><strong>views 是惰性的</strong>：不遍历不计算；需要结果时遍历或复制到容器。</li>
+<li><strong>概念太宽/太窄</strong>：<code>std::ranges::range</code> 接受任何有 begin/end 的；要更精确可用 <code>std::ranges::forward_range</code> 等。</li>
+<li><strong>现代 != 总是更好</strong>：简单场景手写循环可能更清晰；ranges/concepts 的价值在复杂管线和泛型代码。</li>
+</ul>
+<h2>动手</h2>
+<p>打开 <code>exercise.cpp</code>，按 <code>// TODO</code> 用 <code>r | views::filter(...)</code> 过滤正数并求和，然后：</p>
+<pre><code class="language-bash">track run --lang cpp 51-modern-rewrite
+</code></pre>
+<p>测试变绿即掌握。</p>
 </article>
 </body>
 </html>
