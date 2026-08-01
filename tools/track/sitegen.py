@@ -63,8 +63,8 @@ def generate_for_language(lang: Language, index_path: Path, site_root: Path) -> 
             body = _render_markdown(text)
         else:
             body = _stub_html(lang.key)
-        html = render_detail(template, entry, body, lang)
+        page = render_detail(template, entry, body, lang)
         out = out_dir / f"{slug}.html"
-        out.write_text(html, encoding="utf-8")
+        out.write_text(page, encoding="utf-8")
         written.append(out)
     return written

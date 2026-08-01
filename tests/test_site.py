@@ -1,6 +1,21 @@
+import shutil
+
 import pytest
 
-from track.catalog import CatalogEntry, parse_catalog_index, slugify
+from track.__main__ import main
+from track.catalog import (
+    CatalogEntry,
+    check_detail_pages,
+    parse_catalog_index,
+    slugify,
+)
+from track.model import Language, Lesson
+from track.sitegen import (
+    _render_markdown,
+    _stub_html,
+    generate_for_language,
+    render_detail,
+)
 
 
 def test_slugify_strips_lang_prefix_and_slashes():
@@ -39,11 +54,6 @@ def test_parse_catalog_index_ignores_non_feature_elements(tmp_path):
     p = tmp_path / "x.html"
     p.write_text("<h1>C++</h1><p>概述</p>", encoding="utf-8")
     assert parse_catalog_index(p) == []
-
-
-from track.catalog import CatalogEntry
-from track.model import Language, Lesson
-from track.sitegen import _render_markdown, _stub_html, generate_for_language, render_detail
 
 
 def _lang(lessons=()):
@@ -155,11 +165,6 @@ def test_generate_strips_leading_h1_from_readme_body(tmp_path):
     assert "readme body" in body_html       # rest of README still rendered
 
 
-import shutil
-
-from track.__main__ import main
-
-
 def test_cmd_site_generates_detail_pages(fixtures_repo, monkeypatch, tmp_path, capsys):
     repo = tmp_path / "repo"
     shutil.copytree(fixtures_repo, repo)
@@ -184,9 +189,6 @@ def test_cmd_site_generates_detail_pages(fixtures_repo, monkeypatch, tmp_path, c
     assert "readme body" in one and "One" in one
     two = (repo / "site" / "fake" / "alpha-two.html").read_text(encoding="utf-8")
     assert "规划中" in two
-
-
-from track.catalog import check_detail_pages
 
 
 def _dl(lesson_ids):
@@ -217,10 +219,10 @@ def test_check_detail_pages_no_page_returns_empty(tmp_path):
     assert check_detail_pages(lang, tmp_path / "missing.html") == []
 
 
-def test_catalog_check_now_validates_detail_pages(fixtures_repo, monkeypatch, tmp_path, capsys):
+def test_catalog_check_now_validates_detail_pages(fixtures_repo, monkeypatch):
     # fixture has site/fake/alpha-{one,two}.html (Step 1) -> rc 0
     monkeypatch.chdir(fixtures_repo)
-    rc = main(["catalog-check", "--lang", "fake"])  # main imported above
+    rc = main(["catalog-check", "--lang", "fake"])
     assert rc == 0
 
 
