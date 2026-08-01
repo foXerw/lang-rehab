@@ -1,0 +1,8 @@
+id = "cpp/templates/concepts"
+title = "concepts 与约束"
+track = "templates"
+order = 36
+prerequisites = ["cpp/templates/variadic"]
+introduced = "cpp20"
+tags = ["concepts", "requires", "constraints", "cpp20"]
+objective = "用 concepts 对模板参数施加命名约束，错误更友好。"
