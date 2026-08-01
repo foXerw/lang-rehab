@@ -1,0 +1,8 @@
+id = "cpp/modern/constexpr"
+title = "constexpr/consteval/constinit"
+track = "modern"
+order = 48
+prerequisites = ["cpp/memory/const"]
+introduced = "cpp14"
+tags = ["constexpr", "consteval", "compile-time", "cpp14"]
+objective = "用 constexpr 在编译期计算，理解 consteval 与 constinit。"
