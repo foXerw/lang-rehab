@@ -1,0 +1,8 @@
+id = "cpp/composite/class-basics"
+title = "class、访问控制、构造/析构"
+track = "composite"
+order = 13
+prerequisites = ["cpp/composite/struct"]
+introduced = "cpp98"
+tags = ["class", "encapsulation", "constructor", "access-control"]
+objective = "用 class 封装数据，理解构造/析构与访问控制。"
