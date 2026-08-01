@@ -1,0 +1,8 @@
+id = "cpp/memory/string-view"
+title = "string 与 string_view"
+track = "memory"
+order = 11
+prerequisites = ["cpp/memory/references"]
+introduced = "cpp17"
+tags = ["string", "string_view", "span"]
+objective = "用 std::string 管理文本，用 string_view 做非拥有只读引用。"
