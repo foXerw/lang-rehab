@@ -1,0 +1,8 @@
+id = "cpp/templates/specialization"
+title = "特化与偏特化"
+track = "templates"
+order = 33
+prerequisites = ["cpp/templates/class-templates"]
+introduced = "cpp98"
+tags = ["template", "specialization", "full", "partial"]
+objective = "为特定类型定制模板的行为（全特化/偏特化）。"
