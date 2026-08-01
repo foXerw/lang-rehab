@@ -14,7 +14,34 @@
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-cpp98">cpp98</span></p>
   <h1>函数模板</h1>
-  <p class="planned">🔒 此特性尚未编写课程（规划中）。</p><p><a href="../cpp.html">← 返回特性目录</a></p>
+  <h2>学习目标</h2>
+<ul>
+<li>用<strong>函数模板</strong>写一份"对任意合适类型通用"的代码。</li>
+<li>理解模板参数 <code>T</code>、实例化、隐式推导。</li>
+</ul>
+<h2>精读</h2>
+<p><strong>模板</strong>：用 <code>template &lt;typename T&gt;</code> 把类型参数化。调用时编译器按实参类型生成一份具体函数（实例化）。</p>
+<pre><code class="language-cpp">template &lt;typename T&gt;
+T max_of(const T&amp; a, const T&amp; b) {
+    return a &lt; b ? b : a;
+}
+max_of(2, 3);                 // 生成 max_of&lt;int&gt;，返回 3
+max_of(1.5, 2.5);            // 生成 max_of&lt;double&gt;，返回 2.5
+max_of(std::string(&quot;a&quot;), std::string(&quot;b&quot;));   // 生成 max_of&lt;std::string&gt;，返回 &quot;b&quot;
+</code></pre>
+<p>只要 <code>T</code> 支持 <code>&lt;</code>，就能用——一份代码、多种类型。</p>
+<p><strong>隐式推导</strong>：调用 <code>max_of(2,3)</code> 时 <code>T</code> 由实参（<code>int</code>）推导出，无需写 <code>max_of&lt;int&gt;(2,3)</code>。两个实参类型须一致（否则需显式指定或转换）。</p>
+<h2>常见坑</h2>
+<ul>
+<li><strong>模板须在使用处可见</strong>：模板定义一般放头文件（本课 <code>exercise.cpp</code> 被 <code>test.cpp</code> include，天然满足）。<code>.cpp</code> 里定义、别处用会链接不到。</li>
+<li><strong>类型不支持所需操作</strong>：<code>T</code> 不支持 <code>&lt;</code> 时，实例化该类型才报编译错。</li>
+<li><strong>推导不出/二义</strong>：<code>max_of(1, 2.0)</code> 中 <code>T</code> 推不出单一类型 → 显式 <code>max_of&lt;double&gt;(1, 2.0)</code> 或转换。</li>
+</ul>
+<h2>动手</h2>
+<p>打开 <code>exercise.cpp</code>，按 <code>// TODO</code> 补完 <code>max_of</code>（用 <code>&lt;</code> 比较返回较大者），然后：</p>
+<pre><code class="language-bash">track run --lang cpp 31-templates-function-templates
+</code></pre>
+<p>测试变绿即掌握（同一模板对 int/double/string 都成立）。</p>
 </article>
 </body>
 </html>

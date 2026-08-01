@@ -184,27 +184,27 @@
   <section>
     <h3>Track 7 · 模板</h3>
     <ul class="features">
-      <li data-feature="cpp/templates/function-templates" data-status="planned">
+      <li data-feature="cpp/templates/function-templates" data-status="available">
         <div class="feat-head"><span class="badge std-cpp98">cpp98</span><a class="feat-link" href="cpp/templates-function-templates.html"><h4>函数模板</h4></a></div>
         <p class="intro">函数模板是用类型参数参数化的“蓝图”，编译器根据实参实例化出具体函数。本节聚焦显式/推导实例化、SFINAE 的萌芽，以及模板代码与声明分文件导致的链接错误。</p>
       </li>
-      <li data-feature="cpp/templates/class-templates" data-status="planned">
+      <li data-feature="cpp/templates/class-templates" data-status="available">
         <div class="feat-head"><span class="badge std-cpp98">cpp98</span><a class="feat-link" href="cpp/templates-class-templates.html"><h4>类模板</h4></a></div>
         <p class="intro">类模板生成参数化类型（如 <code>vector&lt;T&gt;</code>），是泛型数据结构的根基。本节练习类型参数与非类型参数、成员函数的实例化时机，以及显式特化如何为特定类型定制行为。</p>
       </li>
-      <li data-feature="cpp/templates/specialization" data-status="planned">
+      <li data-feature="cpp/templates/specialization" data-status="available">
         <div class="feat-head"><span class="badge std-cpp98">cpp98</span><a class="feat-link" href="cpp/templates-specialization.html"><h4>特化与偏特化</h4></a></div>
         <p class="intro">全特化为某一具体类型提供独立实现；偏特化则对类型参数子集做匹配。本节说明二者的语法差异（函数模板只能全特化/重载），以及它们如何成为“编译期多态”的常用工具。</p>
       </li>
-      <li data-feature="cpp/templates/variadic" data-status="planned">
+      <li data-feature="cpp/templates/variadic" data-status="available">
         <div class="feat-head"><span class="badge std-cpp11">cpp11</span><a class="feat-link" href="cpp/templates-variadic.html"><h4>可变参数模板</h4></a></div>
         <p class="intro">可变参数模板接受任意个类型/值参数（参数包），是 <code>tuple</code>、安全 <code>printf</code> 替代等元编程的基础。本节练习递归展开、<code>sizeof...(pack)</code>，并预告 C++17 折叠表达式带来的简化。</p>
       </li>
-      <li data-feature="cpp/templates/ctad" data-status="planned">
+      <li data-feature="cpp/templates/ctad" data-status="available">
         <div class="feat-head"><span class="badge std-cpp17">cpp17</span><a class="feat-link" href="cpp/templates-ctad.html"><h4>类模板参数推导 CTAD</h4></a></div>
         <p class="intro">C++17 的 CTAD 让编译器从构造函数实参推回类模板参数，于是 <code>pair p{1, "x"s}</code> 不必再写 <code>&lt;int, string&gt;</code>。本节说明推导指引的角色与若干常见陷阱。</p>
       </li>
-      <li data-feature="cpp/templates/concepts" data-status="planned">
+      <li data-feature="cpp/templates/concepts" data-status="available">
         <div class="feat-head"><span class="badge std-cpp20">cpp20</span><a class="feat-link" href="cpp/templates-concepts.html"><h4>concepts 与约束</h4></a></div>
         <p class="intro">C++20 的 concepts 给模板参数起名并加约束（如 <code>std::integral</code>），让错误信息从深奥的模板树变为人话。本节练习 <code>requires</code> 子句、concept 合取/析取，以及它对重载解析的影响。</p>
       </li>

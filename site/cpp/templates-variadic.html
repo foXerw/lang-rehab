@@ -14,7 +14,35 @@
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-cpp11">cpp11</span></p>
   <h1>可变参数模板</h1>
-  <p class="planned">🔒 此特性尚未编写课程（规划中）。</p><p><a href="../cpp.html">← 返回特性目录</a></p>
+  <h2>学习目标</h2>
+<ul>
+<li>用<strong>参数包</strong> <code>typename... Args</code> / <code>Args... args</code> 接收任意数量实参。</li>
+<li>用递归 + 终止函数处理包；会用 <code>sizeof...(args)</code> 数个数。</li>
+</ul>
+<h2>精读</h2>
+<p><strong>参数包</strong>：<code>typename... Rest</code> 是类型包，<code>Rest... rest</code> 是值包。</p>
+<pre><code class="language-cpp">int sum_all() { return 0; }   // 终止：包为空时
+
+template &lt;typename T, typename... Rest&gt;
+int sum_all(T first, Rest... rest) {
+    return first + sum_all(rest...);   // 剥第一个，递归剩下的
+}
+
+sum_all(1, 2, 3);   // 1 + sum_all(2,3) → 1 + 2 + sum_all(3) → 1+2+3+sum_all() → 6
+</code></pre>
+<p><strong>sizeof...</strong>：<code>sizeof...(rest)</code> 给出包里元素个数。</p>
+<p><strong>fold expression（C++17）</strong>：可用 <code>(sum + ...)</code> 之类折叠，免去手写递归（本课先学经典递归法）。</p>
+<h2>常见坑</h2>
+<ul>
+<li><strong>必须给终止条件</strong>：包递归到空时要有一个无包版本（终止函数），否则编译错误（无法 <code>args...</code> 为空时还展开）。</li>
+<li><strong><code>args...</code> 展开位置</strong>：在表达式里 <code>f(args...)</code> 把整个包展开；<code>f(args)...</code> 是逐个调 f。</li>
+<li><strong>每个类型都要支持操作</strong>：本课要求 <code>first</code> 能转 int 并相加。</li>
+</ul>
+<h2>动手</h2>
+<p>打开 <code>exercise.cpp</code>，按 <code>// TODO</code> 在递归版里返回 <code>first + sum_all(rest...)</code>，然后：</p>
+<pre><code class="language-bash">track run --lang cpp 34-templates-variadic
+</code></pre>
+<p>测试变绿即掌握。</p>
 </article>
 </body>
 </html>

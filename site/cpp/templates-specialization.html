@@ -14,7 +14,37 @@
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-cpp98">cpp98</span></p>
   <h1>特化与偏特化</h1>
-  <p class="planned">🔒 此特性尚未编写课程（规划中）。</p><p><a href="../cpp.html">← 返回特性目录</a></p>
+  <h2>学习目标</h2>
+<ul>
+<li>用<strong>全特化</strong>为某个具体类型定制模板行为。</li>
+<li>区分全特化与偏特化；知道函数模板不能偏特化。</li>
+</ul>
+<h2>精读</h2>
+<p><strong>全特化</strong>：把模板的所有参数都固定到一个具体类型，提供专属实现。</p>
+<pre><code class="language-cpp">template &lt;typename T&gt;
+struct TypeName { static std::string name() { return &quot;generic&quot;; } };   // 主模板
+
+template &lt;&gt;
+struct TypeName&lt;int&gt; { static std::string name() { return &quot;int&quot;; } };  // int 全特化
+
+TypeName&lt;int&gt;::name();    // &quot;int&quot;（走特化）
+TypeName&lt;char&gt;::name();   // &quot;generic&quot;（无特化，走主模板）
+</code></pre>
+<p><strong>偏特化</strong>（类模板）：只固定部分参数或加约束。</p>
+<pre><code class="language-cpp">template &lt;typename T&gt;
+struct TypeName&lt;T*&gt; { static std::string name() { return &quot;pointer&quot;; } };  // 对所有指针偏特化
+</code></pre>
+<h2>常见坑</h2>
+<ul>
+<li><strong>函数模板不能偏特化</strong>：只能重载或全特化；要"部分定制"用类模板偏特化或 <code>if constexpr</code>/concepts。</li>
+<li><strong>特化签名须匹配主模板</strong>：全特化的参数列表要与主模板对应，否则不算特化。</li>
+<li><strong>特化不自动共享接口</strong>：特化是一个全新的类，可以有不同的成员（但通常应保持接口一致，避免意外）。</li>
+</ul>
+<h2>动手</h2>
+<p>打开 <code>exercise.cpp</code>，按 <code>// TODO</code> 让 <code>int</code>/<code>double</code> 的全特化 <code>name()</code> 返回对应字符串，然后：</p>
+<pre><code class="language-bash">track run --lang cpp 33-templates-specialization
+</code></pre>
+<p>测试变绿即掌握（特化类型走特化、未特化类型走主模板）。</p>
 </article>
 </body>
 </html>

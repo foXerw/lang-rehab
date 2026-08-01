@@ -14,7 +14,41 @@
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-cpp20">cpp20</span></p>
   <h1>concepts 与约束</h1>
-  <p class="planned">🔒 此特性尚未编写课程（规划中）。</p><p><a href="../cpp.html">← 返回特性目录</a></p>
+  <h2>学习目标</h2>
+<ul>
+<li>用 <strong>concept</strong>（C++20）给模板参数加<strong>命名约束</strong>，替代晦涩的 SFINAE。</li>
+<li>理解 <code>requires</code>、标准库 concept（如 <code>std::integral</code>）与更友好的错误信息。</li>
+</ul>
+<h2>精读</h2>
+<p><strong>用 concept 约束模板</strong>：</p>
+<pre><code class="language-cpp">#include &lt;concepts&gt;
+
+template &lt;std::integral T&gt;     // T 必须是整数类型（int/long/char…）
+T doubled(T x) { return x + x; }
+
+doubled(5);        // OK
+doubled(7L);       // OK
+// doubled(2.5);   // 编译错误：double 不满足 std::integral
+</code></pre>
+<p><strong>自定义 concept</strong>：用 <code>requires</code> 表达式定义约束。</p>
+<pre><code class="language-cpp">template &lt;typename T&gt;
+concept Addable = requires(T a, T b) { a + b; };   // 要求 a+b 合法
+
+template &lt;Addable T&gt;
+T add(T a, T b) { return a + b; }
+</code></pre>
+<p><strong>错误信息友好</strong>：违反 concept 时，编译器会告诉你"不满足某某约束"，比 SFINAE 的几百行模板堆栈清晰得多。</p>
+<h2>常见坑</h2>
+<ul>
+<li><strong>concept 是 C++20</strong>：需编译器/标准支持（本仓库 C++20）。</li>
+<li><strong><code>requires</code> 语法</strong>：<code>requires (T a, T b) { 表达式; }</code> —— 注意分号与括号。</li>
+<li><strong>concept 不是运行期检查</strong>：它在编译期决定模板能否实例化，不产生运行开销。</li>
+</ul>
+<h2>动手</h2>
+<p>打开 <code>exercise.cpp</code>，按 <code>// TODO</code> 让 <code>doubled</code> 返回 <code>x + x</code>（受 <code>std::integral</code> 约束），然后：</p>
+<pre><code class="language-bash">track run --lang cpp 36-templates-concepts
+</code></pre>
+<p>测试变绿即掌握（<code>int</code>/<code>long</code> 通过；非整数类型会被 concept 拒绝）。</p>
 </article>
 </body>
 </html>

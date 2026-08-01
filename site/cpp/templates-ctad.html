@@ -14,7 +14,34 @@
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-cpp17">cpp17</span></p>
   <h1>类模板参数推导 CTAD</h1>
-  <p class="planned">🔒 此特性尚未编写课程（规划中）。</p><p><a href="../cpp.html">← 返回特性目录</a></p>
+  <h2>学习目标</h2>
+<ul>
+<li>用 <strong>CTAD</strong>（Class Template Argument Deduction，C++17）省去手写 <code>&lt;T&gt;</code>——从构造实参自动推导模板参数。</li>
+</ul>
+<h2>精读</h2>
+<p><strong>CTAD</strong>：当你写 <code>Pair p(1, 2.5)</code>（不带 <code>&lt;int,double&gt;</code>）时，编译器根据构造函数的实参类型推导出模板参数，等价于 <code>Pair&lt;int,double&gt; p(1, 2.5)</code>。</p>
+<pre><code class="language-cpp">template &lt;typename A, typename B&gt;
+struct Pair {
+    A first;
+    B second;
+    Pair(A a, B b) : first(a), second(b) {}
+};
+
+Pair p(1, 2.5);                 // CTAD → Pair&lt;int,double&gt;
+Pair q(std::string(&quot;x&quot;), 3);    // CTAD → Pair&lt;std::string,int&gt;
+</code></pre>
+<p><strong>推导指南（deduction guide）</strong>：编译器从构造函数自动生成隐式指南；少数情况需手写指南指导推导。</p>
+<h2>常见坑</h2>
+<ul>
+<li><strong>并非总能推导</strong>：推导不了的构造模式（如多构造函数冲突）可能需要显式指南或写 <code>&lt;T&gt;</code>。</li>
+<li><strong>C++17 前</strong>：必须写全 <code>Pair&lt;int,double&gt;</code>；CTAD 是 C++17 才有。</li>
+<li><strong>推导出的类型未必是你想要的</strong>：<code>Pair(1, 2.5)</code> 推成 <code>Pair&lt;int,double&gt;</code>（不提升 int→double）；想要统一类型得显式指定或转换。</li>
+</ul>
+<h2>动手</h2>
+<p>打开 <code>exercise.cpp</code>，按 <code>// TODO</code> 用 CTAD 写 <code>Pair p(1, 2.5);</code> 并返回 <code>p.second</code>，然后：</p>
+<pre><code class="language-bash">track run --lang cpp 35-templates-ctad
+</code></pre>
+<p>测试变绿即掌握（<code>Pair p(1, 2.5)</code> 无需手写模板参数）。</p>
 </article>
 </body>
 </html>
