@@ -118,3 +118,34 @@ def test_generate_renders_readme_and_stub(tmp_path):
     assert "Hello" in hello and "readme body" in hello   # README rendered into body
     stub = (site / "cpp" / "basics-types.html").read_text(encoding="utf-8")
     assert "规划中" in stub
+
+
+import shutil
+
+from track.__main__ import main
+
+
+def test_cmd_site_generates_detail_pages(fixtures_repo, monkeypatch, tmp_path, capsys):
+    repo = tmp_path / "repo"
+    shutil.copytree(fixtures_repo, repo)
+    # a README for fake/01-one so it renders; fake/02-two stays a stub
+    (repo / "languages" / "fake" / "lessons" / "01-one" / "README.md").write_text(
+        "# One\n\nreadme body\n", encoding="utf-8")
+    (repo / "site" / "_detail_template.html").write_text("{title}:{body}", encoding="utf-8")
+    # overwrite the minimal fixture index with one carrying <h4> + std badges
+    (repo / "site" / "fake.html").write_text(
+        '<li data-feature="fake/alpha/one">'
+        '<span class="badge std-fake1">fake1</span><h4>One</h4></li>'
+        '<li data-feature="fake/alpha/two">'
+        '<span class="badge std-fake1">fake1</span><h4>Two</h4></li>',
+        encoding="utf-8")
+    monkeypatch.chdir(repo)
+    rc = main(["site", "--lang", "fake"])
+    out = capsys.readouterr().out
+    assert rc == 0
+    assert (repo / "site" / "fake" / "alpha-one.html").is_file()
+    assert (repo / "site" / "fake" / "alpha-two.html").is_file()
+    one = (repo / "site" / "fake" / "alpha-one.html").read_text(encoding="utf-8")
+    assert "readme body" in one and "One" in one
+    two = (repo / "site" / "fake" / "alpha-two.html").read_text(encoding="utf-8")
+    assert "规划中" in two

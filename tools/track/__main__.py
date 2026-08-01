@@ -10,6 +10,7 @@ from track.model import Language, discover_languages, find_repo_root
 from track.graph import next_lesson, recommended_order
 from track.report import ProgressStore, render_map
 from track.catalog import check_language
+from track.sitegen import generate_for_language
 from track.runner import Runner
 
 
@@ -107,6 +108,17 @@ def cmd_catalog_check(root: Path, langs: list[Language]) -> int:
     return 1 if total else 0
 
 
+def cmd_site(root: Path, langs: list[Language]) -> int:
+    for lang in langs:
+        index = root / "site" / f"{lang.key}.html"
+        if not index.is_file():
+            print(f"跳过 {lang.name}：无索引页 site/{lang.key}.html")
+            continue
+        written = generate_for_language(lang, index, root / "site")
+        print(f"{lang.name}: 生成 {len(written)} 个详情页 → site/{lang.key}/")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     # Ensure non-ASCII (e.g. Chinese) output works on default Windows consoles
     # (cp1252 cannot encode CJK). No-op on POSIX; guarded for any stream type.
@@ -135,6 +147,8 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("map", parents=[lang_parent], help="regenerate progress.md")
     sub.add_parser("catalog-check", parents=[lang_parent],
                    help="check site/<lang>.html coverage marks against lessons")
+    sub.add_parser("site", parents=[lang_parent],
+                   help="generate per-feature detail pages from lesson READMEs")
 
     args = parser.parse_args(argv)
     root = find_repo_root(Path.cwd())
@@ -148,6 +162,10 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "catalog-check":
         selected = langs if args.lang is None else [_resolve(langs, args.lang)]
         return cmd_catalog_check(root, selected)
+
+    if args.command == "site":
+        selected = langs if args.lang is None else [_resolve(langs, args.lang)]
+        return cmd_site(root, selected)
 
     lang = _resolve(langs, args.lang)
     if args.command == "list":
