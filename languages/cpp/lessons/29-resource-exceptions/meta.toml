@@ -1,0 +1,8 @@
+id = "cpp/resource/exceptions"
+title = "异常与异常安全等级"
+track = "resource"
+order = 29
+prerequisites = ["cpp/resource/raii"]
+introduced = "cpp98"
+tags = ["exceptions", "try-catch", "throw", "exception-safety"]
+objective = "用 try/catch/throw 处理错误，理解异常安全与 RAII 的关系。"
