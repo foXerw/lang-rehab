@@ -1,0 +1,8 @@
+id = "cpp/modern/modules"
+title = "modules"
+track = "modern"
+order = 50
+prerequisites = ["cpp/basics/arith-operators"]
+introduced = "cpp20"
+tags = ["modules", "export", "import", "cpp20"]
+objective = "理解 C++20 模块的 export module / import 语法与优势。"
