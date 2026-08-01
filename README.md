@@ -61,6 +61,22 @@ python -m track map                   # 生成 progress.md 学习地图
 
 新增 `languages/<新语言>/track.toml`（声明 `configure_cmd`/`build_cmd`/`test_cmd`/`lesson_glob`）+ 一批 lesson 目录即可，工具代码无需改动。
 
+## 站点
+
+每门语言一个**手写的静态特性目录页**（概述 + 特性目录 + 学习路径），位于 `site/`：
+
+- `site/index.html` — 语言入口。
+- `site/<key>.html` — 各语言目录页（当前 `cpp.html`）。
+- 直接浏览器打开，或托管到 GitHub Pages。
+
+每条特性标 `available`（已有课程）/ `planned`（计划中）。这些标记手工维护，用一条命令校验与实际课程一致：
+
+```bash
+python -m track catalog-check [--lang cpp]   # 不一致时退出码 1，可进 CI
+```
+
+新增一门语言的目录页：复制 `site/_template.html` → `site/<key>.html`，照其中注释填内容，再在 `site/index.html` 加一张卡片。
+
 ## 多语言
 
 工具与内容解耦：加一门新语言只需新增一个 `languages/<lang>/` 目录和一份语言配置，工具代码一行不改。
