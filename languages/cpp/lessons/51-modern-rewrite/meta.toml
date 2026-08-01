@@ -1,0 +1,8 @@
+id = "cpp/modern/rewrite"
+title = "用 concept/ranges/模块综合重写一例"
+track = "modern"
+order = 51
+prerequisites = ["cpp/modern/modules"]
+introduced = "cpp20"
+tags = ["rewrite", "ranges", "concepts", "synthesis", "cpp20"]
+objective = "综合用 concepts + ranges 写现代、类型安全、声明式代码。"
