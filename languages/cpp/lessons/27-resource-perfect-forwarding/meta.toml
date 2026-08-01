@@ -1,0 +1,8 @@
+id = "cpp/resource/perfect-forwarding"
+title = "完美转发 std::forward"
+track = "resource"
+order = 27
+prerequisites = ["cpp/resource/move"]
+introduced = "cpp11"
+tags = ["perfect-forwarding", "forward", "universal-reference", "cpp11"]
+objective = "用万能引用与 std::forward 保持实参的值类别转发。"
