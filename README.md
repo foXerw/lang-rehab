@@ -63,13 +63,13 @@ python -m track map                   # 生成 progress.md 学习地图
 
 ## 站点
 
-每门语言一个**手写的静态特性目录页**（概述 + 特性目录 + 学习路径），位于 `site/`：
+每门语言一个**手写的静态特性介绍页**（语言概述 + 逐特性介绍 + 学习路径），位于 `site/`：
 
 - `site/index.html` — 语言入口。
 - `site/<key>.html` — 各语言目录页（当前 `cpp.html`）。
 - 直接浏览器打开，或托管到 GitHub Pages。
 
-每条特性标 `available`（已有课程）/ `planned`（计划中）。这些标记手工维护，用一条命令校验与实际课程一致：
+页面以**特性介绍**为主；课程覆盖情况（`available` = 已有课程 / `planned` = 计划中）作为隐藏的 `data-status` 元数据保留，不在页面上直接展示。用一条命令校验其与实际课程一致：
 
 ```bash
 python -m track catalog-check [--lang cpp]   # 不一致时退出码 1，可进 CI
