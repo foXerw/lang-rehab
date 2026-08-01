@@ -68,3 +68,5 @@ a { color: var(--accent); }
   font-family: ui-monospace, "Cascadia Code", Consolas, monospace; }
 .badge-line { margin: 0 0 .25rem; }
 .planned { font-size: 1.05rem; color: var(--muted); }
+a.feat-link { color: inherit; text-decoration: none; }
+a.feat-link:hover h4, a.feat-link:focus h4 { color: var(--accent); }
