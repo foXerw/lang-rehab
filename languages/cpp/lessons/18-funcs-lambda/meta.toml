@@ -1,0 +1,8 @@
+id = "cpp/funcs/lambda"
+title = "lambda 表达式"
+track = "funcs"
+order = 18
+prerequisites = ["cpp/funcs/function-pointers"]
+introduced = "cpp11"
+tags = ["lambda", "capture", "closure", "cpp11"]
+objective = "用 lambda 写匿名函数，理解捕获与闭包。"
