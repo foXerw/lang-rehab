@@ -64,6 +64,20 @@ def test_render_detail_fills_placeholders():
     assert "<p>BODY</p>" in out
 
 
+def test_render_detail_escapes_html_in_title_and_std():
+    # Titles parsed from the catalog's <h4> are raw text; when injected into the
+    # <h1> markup they must be HTML-escaped so e.g. "<algorithm>" or "<=>" don't
+    # get parsed as tags (which would render an empty heading). {body} stays raw.
+    tmpl = "<h1>{title}</h1><span class='std-{std}'>{std}</span>{body}"
+    entry = CatalogEntry(id="cpp/stdlib/algorithms", title="<algorithm>", std="cpp98")
+    out = render_detail(tmpl, entry, "<p>BODY</p>", _lang())
+    assert "<h1>&lt;algorithm&gt;</h1>" in out   # escaped
+    assert "<algorithm>" not in out              # no raw tag in output
+    assert "class='std-cpp98'" in out            # std escaped into attribute ok
+    assert ">cpp98<" in out
+    assert "<p>BODY</p>" in out                  # body untouched
+
+
 def test_render_markdown_renders_headings_and_code():
     html = _render_markdown("# Title\n\n```cpp\nint x = 1;\n```\n")
     assert "<h1>" in html and "Title" in html

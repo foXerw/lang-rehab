@@ -1,6 +1,7 @@
 """Generate per-feature detail pages from lesson READMEs."""
 from __future__ import annotations
 
+import html
 from pathlib import Path
 
 from track.catalog import CatalogEntry, parse_catalog_index, slugify
@@ -26,12 +27,15 @@ def _stub_html(lang_key: str) -> str:
 
 def render_detail(template: str, entry: CatalogEntry, body: str, lang: Language) -> str:
     """Fill the detail-page template with entry metadata and a rendered body."""
+    # Escape the raw text values that land in markup so titles like
+    # "<algorithm>" or "<=>" don't get parsed as tags. {body} is already-
+    # rendered HTML and {lang_key} is a filesystem-safe slug — both stay raw.
     return (
         template
         .replace("{lang_key}", lang.key)
-        .replace("{lang_name}", lang.name)
-        .replace("{title}", entry.title)
-        .replace("{std}", entry.std)
+        .replace("{lang_name}", html.escape(lang.name))
+        .replace("{title}", html.escape(entry.title))
+        .replace("{std}", html.escape(entry.std))
         .replace("{body}", body)
     )
 
