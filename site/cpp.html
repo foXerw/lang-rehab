@@ -214,27 +214,27 @@
   <section>
     <h3>Track 8 · 标准库</h3>
     <ul class="features">
-      <li data-feature="cpp/stdlib/containers" data-status="planned">
+      <li data-feature="cpp/stdlib/containers" data-status="available">
         <div class="feat-head"><span class="badge std-cpp98">cpp98</span><a class="feat-link" href="cpp/stdlib-containers.html"><h4>容器总览 (vector/map/unordered_map)</h4></a></div>
         <p class="intro">标准库容器按组织方式分为顺序（<code>vector</code>/<code>deque</code>/<code>list</code>）、有序关联（<code>map</code>/<code>set</code>）与无序（<code>unordered_*</code>）。本节比较它们的复杂度保证、迭代器失效规则，让你能为问题选对容器。</p>
       </li>
-      <li data-feature="cpp/stdlib/iterators" data-status="planned">
+      <li data-feature="cpp/stdlib/iterators" data-status="available">
         <div class="feat-head"><span class="badge std-cpp98">cpp98</span><a class="feat-link" href="cpp/stdlib-iterators.html"><h4>迭代器</h4></a></div>
         <p class="intro">迭代器是容器与算法之间统一的“指针”接口，按能力分输入/输出/前向/双向/随机访问（C++20 后另加连续）。本节强调 <code>begin/end</code> 区间的半开语义、迭代器失效，以及用 <code>auto</code> 写更安全的循环。</p>
       </li>
-      <li data-feature="cpp/stdlib/algorithms" data-status="planned">
+      <li data-feature="cpp/stdlib/algorithms" data-status="available">
         <div class="feat-head"><span class="badge std-cpp98">cpp98</span><a class="feat-link" href="cpp/stdlib-algorithms.html"><h4>&lt;algorithm&gt;</h4></a></div>
         <p class="intro"><code>&lt;algorithm&gt;</code> 提供 <code>sort</code>/<code>find</code>/<code>transform</code>/<code>copy</code> 等与容器解耦的通用算法，只要给定迭代器区间即可用。本节练习常见算法的复杂度保证、谓词形式与 C++17 的并行重载。</p>
       </li>
-      <li data-feature="cpp/stdlib/ranges" data-status="planned">
+      <li data-feature="cpp/stdlib/ranges" data-status="available">
         <div class="feat-head"><span class="badge std-cpp20">cpp20</span><a class="feat-link" href="cpp/stdlib-ranges.html"><h4>ranges</h4></a></div>
         <p class="intro">C++20 的 ranges 让算法直接接受“范围”而非迭代器对，并支持 <code>views</code> 惰性管道组合（<code>v | filter | transform</code>）。本节展示它如何让代码更声明式、避免临时容器。</p>
       </li>
-      <li data-feature="cpp/stdlib/optional-variant" data-status="planned">
+      <li data-feature="cpp/stdlib/optional-variant" data-status="available">
         <div class="feat-head"><span class="badge std-cpp17">cpp17</span><a class="feat-link" href="cpp/stdlib-optional-variant.html"><h4>optional/variant/any/tuple</h4></a></div>
         <p class="intro"><code>optional</code> 表“可能有值”、<code>variant</code> 表“和类型”、<code>any</code> 表“任意单值”、<code>tuple</code> 聚合异类元素。这一节是现代 C++ 表达“可失败/多态值”的工具集，多数场景可替代裸指针联合或联合体。</p>
       </li>
-      <li data-feature="cpp/stdlib/string-regex" data-status="planned">
+      <li data-feature="cpp/stdlib/string-regex" data-status="available">
         <div class="feat-head"><span class="badge std-cpp11">cpp11</span><a class="feat-link" href="cpp/stdlib-string-regex.html"><h4>string 与正则</h4></a></div>
         <p class="intro"><code>std::regex</code>（C++11）提供 ECMAScript 语法的正则匹配/替换/迭代，但运行时开销可观。本节练习基本匹配接口，并指出在性能敏感场景应被手写解析或第三方库替代。</p>
       </li>
