@@ -107,7 +107,7 @@ _ALLOWED_STATUS = {"available", "planned"}
 
 @dataclass
 class Issue:
-    kind: str            # no_page|no_features|duplicate|bad_status|missing_lesson|unexpected_lesson|unlisted_lesson
+    kind: str            # no_page|no_features|duplicate|bad_status|missing_lesson|unexpected_lesson|unlisted_lesson|missing_detail
     feature: str | None
     message: str
 
@@ -145,4 +145,18 @@ def check_language(lang: Language, page_path: Path) -> list[Issue]:
         if lid not in page_status:
             issues.append(Issue("unlisted_lesson", lid, f"{lid}：lesson 存在但目录页未列出"))
 
+    return issues
+
+
+def check_detail_pages(lang: Language, page_path: Path) -> list[Issue]:
+    """Verify every catalog feature has a generated detail page."""
+    if not page_path.is_file():
+        return []  # no_page is already reported by check_language
+    detail_dir = page_path.parent / lang.key
+    issues: list[Issue] = []
+    for fid, _status in parse_catalog_page(page_path):
+        slug = slugify(fid, lang.key)
+        if not (detail_dir / f"{slug}.html").is_file():
+            issues.append(Issue("missing_detail", fid,
+                                f"{fid}：缺少详情页 site/{lang.key}/{slug}.html（跑 track site 生成）"))
     return issues

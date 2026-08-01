@@ -9,7 +9,7 @@ from pathlib import Path
 from track.model import Language, discover_languages, find_repo_root
 from track.graph import next_lesson, recommended_order
 from track.report import ProgressStore, render_map
-from track.catalog import check_language
+from track.catalog import check_detail_pages, check_language
 from track.sitegen import generate_for_language
 from track.runner import Runner
 
@@ -97,7 +97,7 @@ def cmd_catalog_check(root: Path, langs: list[Language]) -> int:
     total = 0
     for lang in langs:
         page = root / "site" / f"{lang.key}.html"
-        issues = check_language(lang, page)
+        issues = check_language(lang, page) + check_detail_pages(lang, page)
         if issues:
             total += len(issues)
             print(f"{lang.name} ({page.name}):")

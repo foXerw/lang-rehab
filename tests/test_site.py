@@ -184,3 +184,52 @@ def test_cmd_site_generates_detail_pages(fixtures_repo, monkeypatch, tmp_path, c
     assert "readme body" in one and "One" in one
     two = (repo / "site" / "fake" / "alpha-two.html").read_text(encoding="utf-8")
     assert "规划中" in two
+
+
+from track.catalog import check_detail_pages
+
+
+def _dl(lesson_ids):
+    return Language(key="fake", name="Fake", config={}, root=None, lessons=[
+        Lesson(id=i, title=i, track="t", order=0, prerequisites=[], introduced="",
+               objective="", tags=[], dir=i, lang="fake", path=None) for i in lesson_ids])
+
+
+def test_check_detail_pages_reports_missing(tmp_path):
+    lang = _dl(["a/one"])
+    page = tmp_path / "fake.html"
+    page.write_text('<li data-feature="a/one" data-status="available">1</li>', encoding="utf-8")
+    issues = check_detail_pages(lang, page)
+    assert any(i.kind == "missing_detail" and i.feature == "a/one" for i in issues)
+
+
+def test_check_detail_pages_clean_when_present(tmp_path):
+    lang = _dl(["a/one"])
+    page = tmp_path / "fake.html"
+    page.write_text('<li data-feature="a/one" data-status="available">1</li>', encoding="utf-8")
+    (tmp_path / "fake").mkdir()
+    (tmp_path / "fake" / "a-one.html").write_text("x", encoding="utf-8")
+    assert check_detail_pages(lang, page) == []
+
+
+def test_check_detail_pages_no_page_returns_empty(tmp_path):
+    lang = _dl(["a/one"])
+    assert check_detail_pages(lang, tmp_path / "missing.html") == []
+
+
+def test_catalog_check_now_validates_detail_pages(fixtures_repo, monkeypatch, tmp_path, capsys):
+    # fixture has site/fake/alpha-{one,two}.html (Step 1) -> rc 0
+    monkeypatch.chdir(fixtures_repo)
+    rc = main(["catalog-check", "--lang", "fake"])  # main imported above
+    assert rc == 0
+
+
+def test_catalog_check_flags_missing_detail(fixtures_repo, monkeypatch, tmp_path, capsys):
+    repo = tmp_path / "repo"
+    shutil.copytree(fixtures_repo, repo)
+    (repo / "site" / "fake" / "alpha-one.html").unlink()   # remove one detail page
+    monkeypatch.chdir(repo)
+    rc = main(["catalog-check", "--lang", "fake"])
+    out = capsys.readouterr().out
+    assert rc == 1
+    assert "alpha-one" in out
