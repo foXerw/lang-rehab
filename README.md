@@ -75,6 +75,15 @@ python -m track map                   # 生成 progress.md 学习地图
 python -m track catalog-check [--lang cpp]   # 不一致时退出码 1，可进 CI
 ```
 
+每个特性另有**单独的详情页**（`site/<key>/<slug>.html`），由该课 `README.md` 渲染而成（无课程的特性显示"规划中"）。一次生成所有详情页：
+
+```bash
+python -m pip install -e ".[site]"     # 装可选依赖 markdown（仅站点生成需要）
+python -m track site [--lang cpp]      # 渲染 README → site/cpp/*.html
+```
+
+课程 README 更新后重跑 `track site` 再提交生成的页面。`track catalog-check` 会校验每条特性都有详情页（缺失报 `missing_detail`）。
+
 新增一门语言的目录页：复制 `site/_template.html` → `site/<key>.html`，照其中注释填内容，再在 `site/index.html` 加一张卡片。
 
 ## 多语言
