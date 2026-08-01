@@ -1,0 +1,8 @@
+id = "cpp/basics/control-flow"
+title = "控制流 if/for/while/range-for"
+track = "basics"
+order = 3
+prerequisites = ["cpp/basics/types"]
+introduced = "cpp11"
+tags = ["if", "for", "while", "switch", "range-for"]
+objective = "用分支与循环表达程序逻辑，避开悬空 else、漏 break 等坑。"
