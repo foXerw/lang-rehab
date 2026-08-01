@@ -49,7 +49,14 @@ def generate_for_language(lang: Language, index_path: Path, site_root: Path) -> 
         lesson = lessons_by_id.get(entry.id)
         readme = lesson.path / "README.md" if lesson else None
         if readme and readme.is_file():
-            body = _render_markdown(readme.read_text(encoding="utf-8"))
+            text = readme.read_text(encoding="utf-8")
+            # The template injects the authoritative <h1> from the catalog
+            # title, so drop a leading level-1 ATX heading ("# ...") from the
+            # README to avoid a duplicate <h1> in the rendered body.
+            lines = text.splitlines()
+            if lines and lines[0].lstrip().startswith("# "):
+                text = "\n".join(lines[1:])
+            body = _render_markdown(text)
         else:
             body = _stub_html(lang.key)
         html = render_detail(template, entry, body, lang)

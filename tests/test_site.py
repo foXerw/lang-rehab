@@ -120,6 +120,27 @@ def test_generate_renders_readme_and_stub(tmp_path):
     assert "规划中" in stub
 
 
+def test_generate_strips_leading_h1_from_readme_body(tmp_path):
+    # The detail template injects the authoritative <h1> from the catalog
+    # title, so a README's own leading "# Title" must not become a second
+    # <h1> in the rendered body. Use a body-only template to inspect exactly
+    # what comes from the README.
+    site = tmp_path / "site"
+    site.mkdir()
+    (site / "_detail_template.html").write_text("{body}", encoding="utf-8")
+    lesson = _lesson_with_readme(tmp_path, "cpp/basics/hello", "01-hello")
+    lang = _lang([lesson])
+    (site / "cpp.html").write_text(
+        '<li data-feature="cpp/basics/hello">'
+        '<span class="badge std-cpp98">cpp98</span><h4>Hello</h4></li>',
+        encoding="utf-8",
+    )
+    generate_for_language(lang, site / "cpp.html", site)
+    body_html = (site / "cpp" / "basics-hello.html").read_text(encoding="utf-8")
+    assert "<h1>" not in body_html          # leading "# " heading stripped
+    assert "readme body" in body_html       # rest of README still rendered
+
+
 import shutil
 
 from track.__main__ import main
