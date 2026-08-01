@@ -1,0 +1,8 @@
+id = "cpp/composite/enum"
+title = "enum / enum class"
+track = "composite"
+order = 14
+prerequisites = ["cpp/basics/control-flow"]
+introduced = "cpp11"
+tags = ["enum", "enum-class", "scoped"]
+objective = "用 enum class 表达有限取值，理解作用域与类型安全。"
