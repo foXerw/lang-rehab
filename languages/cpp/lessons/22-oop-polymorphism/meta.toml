@@ -1,0 +1,8 @@
+id = "cpp/oop/polymorphism"
+title = "virtual 与多态"
+track = "oop"
+order = 22
+prerequisites = ["cpp/oop/inheritance"]
+introduced = "cpp98"
+tags = ["virtual", "polymorphism", "override", "oop"]
+objective = "用 virtual 实现运行时多态，理解动态分发与虚析构。"
