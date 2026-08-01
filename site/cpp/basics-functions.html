@@ -14,7 +14,56 @@
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-cpp98">cpp98</span></p>
   <h1>函数、参数传递、默认参数</h1>
-  <p class="planned">🔒 此特性尚未编写课程（规划中）。</p><p><a href="../cpp.html">← 返回特性目录</a></p>
+  <h2>学习目标</h2>
+<ul>
+<li>会定义函数、写返回类型，理解<strong>声明</strong>（原型）与<strong>定义</strong>的区别。</li>
+<li>区分<strong>值传递</strong>（拷贝，不改原对象）与<strong>引用传递</strong>（可改原对象）。</li>
+<li>会用<strong>默认实参</strong>，知道它只写在声明处一次。</li>
+<li>理解<strong>重载</strong>：同名函数靠参数列表区分。</li>
+</ul>
+<h2>精读</h2>
+<p>函数把一段逻辑命名、参数化、可复用。声明给编译器看签名，定义给链接器看实现：</p>
+<pre><code class="language-cpp">int add(int a, int b);          // 声明（原型）
+int add(int a, int b) {         // 定义
+    return a + b;
+}
+</code></pre>
+<p><strong>值传递</strong>形参是实参的副本，函数内怎么改都不影响调用方：</p>
+<pre><code class="language-cpp">void inc_copy(int x) { ++x; }   // 改的是副本
+int n = 1;
+inc_copy(n);                    // n 仍是 1
+</code></pre>
+<p><strong>引用传递</strong>用 <code>T&amp;</code> 形参直接绑定调用方的变量，可修改原对象：</p>
+<pre><code class="language-cpp">void triple(int&amp; x) { x *= 3; }
+int v = 4;
+triple(v);                      // v 变成 12
+</code></pre>
+<p>只想避免拷贝、不改值时，用 <code>const T&amp;</code>（尤其对 <code>std::string</code>、容器等大对象）。</p>
+<p><strong>默认实参</strong>让调用方可省略尾部参数；它<strong>只在声明处写一次</strong>（有定义就写在定义的声明位置）：</p>
+<pre><code class="language-cpp">std::string greet(const std::string&amp; name, const std::string&amp; greeting = &quot;Hello&quot;) {
+    return greeting + &quot;, &quot; + name;
+}
+greet(&quot;Ada&quot;);            // &quot;Hello, Ada&quot;
+greet(&quot;Ada&quot;, &quot;Hi&quot;);      // &quot;Hi, Ada&quot;
+</code></pre>
+<p><strong>重载</strong>让同名函数靠参数列表区分，编译器按实参类型选最佳匹配：</p>
+<pre><code class="language-cpp">void show(int x);
+void show(const std::string&amp; s);
+show(42);     // 调 int 版
+show(&quot;hi&quot;);   // 调 string 版
+</code></pre>
+<h2>常见坑</h2>
+<ul>
+<li><strong>按值传递不修改原对象</strong>：写了 <code>void inc(int x)</code> 还指望改调用方，是经典错觉——要改原对象用 <code>int&amp;</code>。</li>
+<li><strong>临时量不能绑非 const 引用</strong>：<code>triple(5)</code> 编译失败，字面量 <code>5</code> 是右值；非 const 引用只能绑定到变量。</li>
+<li><strong>默认参数只在声明处写一次</strong>：声明和定义同时给默认值会重定义报错；通常只写在声明（头文件）里。</li>
+<li><strong>重载二义性</strong>：<code>void f(long)</code> 与 <code>void f(double)</code>，调用 <code>f(1)</code>（int）时两者都要转换，编译器无法择优，报歧义错误。</li>
+</ul>
+<h2>动手</h2>
+<p>打开 <code>exercise.cpp</code>，按 <code>// TODO</code> 补完 <code>add</code> / <code>triple</code> / <code>greet</code> 三个函数（不要改签名，含默认参数），然后：</p>
+<pre><code class="language-bash">track run --lang cpp 04-basics-functions
+</code></pre>
+<p>测试变绿即掌握。</p>
 </article>
 </body>
 </html>

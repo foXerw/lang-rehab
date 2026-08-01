@@ -14,7 +14,56 @@
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-cpp11">cpp11</span></p>
   <h1>控制流 if/for/while/range-for</h1>
-  <p class="planned">🔒 此特性尚未编写课程（规划中）。</p><p><a href="../cpp.html">← 返回特性目录</a></p>
+  <h2>学习目标</h2>
+<ul>
+<li>会用 <code>if/else</code>、<code>switch</code> 做分支。</li>
+<li>会用 <code>for</code>、<code>while</code>、<code>do-while</code> 写循环。</li>
+<li>会用 C++11 的 range-for，配合 <code>const auto&amp;</code> 遍历容器。</li>
+<li>懂 <code>break</code>/<code>continue</code> 与三元运算符 <code>?:</code>。</li>
+</ul>
+<h2>精读</h2>
+<p>分支：<code>if/else if/else</code> 按条件选路径：</p>
+<pre><code class="language-cpp">std::string sign_label(int n) {
+    if (n &gt; 0) return &quot;positive&quot;;
+    else if (n &lt; 0) return &quot;negative&quot;;
+    else return &quot;zero&quot;;
+}
+</code></pre>
+<p><code>switch</code> 适合对一个整型值分情况，<strong>每个 <code>case</code> 末尾要写 <code>break</code></strong>：</p>
+<pre><code class="language-cpp">switch (code) {
+    case 1: std::cout &lt;&lt; &quot;one\n&quot;; break;
+    case 2: std::cout &lt;&lt; &quot;two\n&quot;; break;
+    default: std::cout &lt;&lt; &quot;other\n&quot;; break;
+}
+</code></pre>
+<p>循环：<code>for</code> 最适合"已知次数"的累加：</p>
+<pre><code class="language-cpp">int sum_to(int n) {
+    int s = 0;
+    for (int i = 1; i &lt;= n; ++i) s += i;
+    return s;
+}
+</code></pre>
+<p><code>while (cond) { ... }</code> 先判后跑；<code>do { ... } while (cond);</code> 先跑后判，至少执行一次。
+<code>break</code> 立即跳出循环，<code>continue</code> 跳过本次余下语句进入下一轮。</p>
+<p>range-for（C++11）遍历容器，用 <code>const auto&amp;</code> 避免拷贝：</p>
+<pre><code class="language-cpp">for (const auto&amp; x : std::vector&lt;int&gt;{1, 2, 3}) {
+    std::cout &lt;&lt; x &lt;&lt; &quot; &quot;;
+}
+</code></pre>
+<p>三元运算符 <code>cond ? a : b</code> 是"行内 if"，适合二选一赋值：</p>
+<pre><code class="language-cpp">int abs_n = (n &gt;= 0) ? n : -n;
+</code></pre>
+<h2>常见坑</h2>
+<ul>
+<li><strong>悬空 else</strong>：<code>else</code> 总是绑定最近的、未配对的 <code>if</code>。多层嵌套时一律加花括号，避免误判。</li>
+<li><strong>switch 漏 break</strong>：忘写 <code>break</code> 会"贯穿"（fall-through）到下一个 <code>case</code>，几乎都是 bug。</li>
+<li><strong>range-for 按值拷贝</strong>：写 <code>for (auto x : v)</code> 会逐个拷贝元素；用 <code>const auto&amp;</code> 只读引用更省。</li>
+</ul>
+<h2>动手</h2>
+<p>打开 <code>exercise.cpp</code>，按 <code>// TODO</code> 补完 <code>sign_label</code> 与 <code>sum_to</code> 两个函数，然后：</p>
+<pre><code class="language-bash">track run --lang cpp 03-basics-control-flow
+</code></pre>
+<p>测试变绿即掌握。</p>
 </article>
 </body>
 </html>

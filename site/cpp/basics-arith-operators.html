@@ -14,7 +14,35 @@
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-cpp98">cpp98</span></p>
   <h1>运算符与表达式</h1>
-  <p class="planned">🔒 此特性尚未编写课程（规划中）。</p><p><a href="../cpp.html">← 返回特性目录</a></p>
+  <h2>学习目标</h2>
+<ul>
+<li>掌握算术、关系、逻辑、位运算符与复合赋值。</li>
+<li>区分前置 <code>++i</code> 与后置 <code>i++</code>。</li>
+<li>理解运算符优先级与求值顺序，避开整数除法、有符号溢出等坑。</li>
+</ul>
+<h2>精读</h2>
+<p><strong>算术</strong>：<code>+ - * / %</code>。两个整数相除仍为整数（截断），想要小数先转浮点。</p>
+<pre><code class="language-cpp">7 / 2    // 3（整数除法，截断）
+7.0 / 2  // 3.5
+7 % 2    // 1（取模，仅整数）
+</code></pre>
+<p><strong>关系与逻辑</strong>：<code>&lt; &lt;= &gt; &gt;= == !=</code> 与 <code>&amp;&amp; || !</code>。比较结果是 <code>bool</code>。</p>
+<p><strong>位运算</strong>：<code>&amp; | ^ ~ &lt;&lt; &gt;&gt;</code>。优先级坑：<code>==</code>/<code>!=</code> 高于 <code>&amp;</code>，所以 <code>a &amp; b == c</code> 实际是 <code>a &amp; (b == c)</code>——务必加括号：<code>(a &amp; b) == c</code>。</p>
+<p><strong>自增</strong>：<code>++i</code>（前置）先自增、返回新值；<code>i++</code>（后置）返回旧值、再自增。无需旧值时优先 <code>++i</code>（对迭代器等非平凡类型更省）。</p>
+<p><strong>复合赋值</strong>：<code>+= -= *= /= %=</code> 等，<code>x = x + 1</code> 可写 <code>x += 1</code>。</p>
+<p><strong>优先级与求值顺序</strong>：优先级决定"怎么结合"，但不决定"先算哪边"——大多数运算符的两侧求值顺序未指定。不要在一行里既读写同一变量又依赖顺序（如 <code>a[i] = ++i;</code>）。</p>
+<h2>常见坑</h2>
+<ul>
+<li><strong>整数除法截断</strong>：<code>7 / 2</code> 是 <code>3</code> 不是 <code>3.5</code>；要浮点结果先转 <code>double</code>。</li>
+<li><strong>有符号溢出是 UB</strong>：<code>INT_MAX + 1</code> 在有符号整数上是未定义行为；用无符号或更大类型，或提前判断。</li>
+<li><strong><code>a &amp; b == c</code> 优先级</strong>：<code>==</code> 高于 <code>&amp;</code>，写位运算比较时永远加括号。</li>
+<li><strong><code>i++</code> vs <code>++i</code></strong>：语义不同；不需要旧值时用 <code>++i</code>。</li>
+</ul>
+<h2>动手</h2>
+<p>打开 <code>exercise.cpp</code>，按 <code>// TODO</code> 补完 <code>is_even</code>（用 <code>%</code>）和 <code>clamp</code>（用关系比较），然后：</p>
+<pre><code class="language-bash">track run --lang cpp 06-basics-arith-operators
+</code></pre>
+<p>测试变绿即掌握。</p>
 </article>
 </body>
 </html>
