@@ -1,0 +1,8 @@
+id = "cpp/templates/variadic"
+title = "可变参数模板"
+track = "templates"
+order = 34
+prerequisites = ["cpp/templates/class-templates"]
+introduced = "cpp11"
+tags = ["variadic", "parameter-pack", "recursion", "cpp11"]
+objective = "用可变参数模板接收任意数量、任意类型的实参。"
