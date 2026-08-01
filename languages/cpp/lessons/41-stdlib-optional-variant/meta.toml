@@ -1,0 +1,8 @@
+id = "cpp/stdlib/optional-variant"
+title = "optional/variant/any/tuple"
+track = "stdlib"
+order = 41
+prerequisites = ["cpp/composite/class-basics"]
+introduced = "cpp17"
+tags = ["optional", "variant", "tuple", "cpp17"]
+objective = "用 optional 表达"可能有值"，用 variant/tuple 表达多类型。"
