@@ -1,0 +1,8 @@
+id = "cpp/concurrency/coroutines"
+title = "协程 coroutines"
+track = "concurrency"
+order = 47
+prerequisites = ["cpp/concurrency/async-future"]
+introduced = "cpp20"
+tags = ["coroutine", "co-return", "co-await", "cpp20"]
+objective = "用 C++20 协程（co_return / co_await）写可暂停恢复的函数。"
