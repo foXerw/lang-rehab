@@ -154,27 +154,27 @@
   <section>
     <h3>Track 6 · 资源与移动语义</h3>
     <ul class="features">
-      <li data-feature="cpp/resource/raii" data-status="planned">
+      <li data-feature="cpp/resource/raii" data-status="available">
         <div class="feat-head"><span class="badge std-cpp98">cpp98</span><a class="feat-link" href="cpp/resource-raii.html"><h4>RAII</h4></a></div>
         <p class="intro">RAII（资源获取即初始化）把资源的获取与对象构造绑定、释放与析构绑定，让栈展开也能安全释放。这是 C++ 区别于带 GC 语言的基石——后续智能指针、锁、文件句柄都建立在它之上。</p>
       </li>
-      <li data-feature="cpp/resource/move" data-status="planned">
+      <li data-feature="cpp/resource/move" data-status="available">
         <div class="feat-head"><span class="badge std-cpp11">cpp11</span><a class="feat-link" href="cpp/resource-move.html"><h4>右值引用与移动语义</h4></a></div>
         <p class="intro">C++11 引入右值引用与移动构造/赋值，让昂贵的深拷贝变成廉价的资源转移。本节理解值类别（lvalue/xvalue/prvalue）、<code>std::move</code> 仅是转换而非移动，以及移动后源对象处于“有效但未指定”状态。</p>
       </li>
-      <li data-feature="cpp/resource/perfect-forwarding" data-status="planned">
+      <li data-feature="cpp/resource/perfect-forwarding" data-status="available">
         <div class="feat-head"><span class="badge std-cpp11">cpp11</span><a class="feat-link" href="cpp/resource-perfect-forwarding.html"><h4>完美转发 std::forward</h4></a></div>
         <p class="intro"><code>std::forward</code> 在泛型代码里保留实参的左/右值属性，使转发函数（如工厂、<code>emplace</code>）能正确触发移动或拷贝。本节澄清 <code>T&amp;&amp;</code> 是“转发引用”而非右值引用，以及引用折叠规则。</p>
       </li>
-      <li data-feature="cpp/resource/smart-pointers" data-status="planned">
+      <li data-feature="cpp/resource/smart-pointers" data-status="available">
         <div class="feat-head"><span class="badge std-cpp11">cpp11</span><a class="feat-link" href="cpp/resource-smart-pointers.html"><h4>unique_ptr / shared_ptr / weak_ptr</h4></a></div>
         <p class="intro">智能指针把所有权表达在类型里：<code>unique_ptr</code> 独占、<code>shared_ptr</code> 共享（引用计数）、<code>weak_ptr</code> 打破循环引用。本节比较三者的开销与适用场景，强调“谁拥有谁”应优先用 <code>unique_ptr</code>。</p>
       </li>
-      <li data-feature="cpp/resource/exceptions" data-status="planned">
+      <li data-feature="cpp/resource/exceptions" data-status="available">
         <div class="feat-head"><span class="badge std-cpp98">cpp98</span><a class="feat-link" href="cpp/resource-exceptions.html"><h4>异常与异常安全等级</h4></a></div>
         <p class="intro">异常把错误处理与正常路径分离，但要求代码满足基本/强/不抛异常保证。本节练习 throw/try/catch、RAII 在栈展开中的作用，以及为何现代 C++ 倾向“值而非错误码 + RAII”。</p>
       </li>
-      <li data-feature="cpp/resource/rule-of-5" data-status="planned">
+      <li data-feature="cpp/resource/rule-of-5" data-status="available">
         <div class="feat-head"><span class="badge std-cpp11">cpp11</span><a class="feat-link" href="cpp/resource-rule-of-5.html"><h4>三/五/零法则</h4></a></div>
         <p class="intro">当你手写析构、拷贝构造、拷贝赋值之一时，多半也要写另外两个（三法则）；加入移动后变为五法则。C++11 后的最佳实践是“零法则”——让所有资源由 RAII 类型托管，让编译器自动生成正确的特殊成员。</p>
       </li>

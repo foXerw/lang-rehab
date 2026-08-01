@@ -14,7 +14,43 @@
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-cpp11">cpp11</span></p>
   <h1>三/五/零法则</h1>
-  <p class="planned">🔒 此特性尚未编写课程（规划中）。</p><p><a href="../cpp.html">← 返回特性目录</a></p>
+  <h2>学习目标</h2>
+<ul>
+<li>理解 <strong>rule of 5</strong>：管资源的类通常需要自定义析构、拷贝构造、拷贝赋值、移动构造、移动赋值。</li>
+<li>理解 <strong>rule of 0</strong>：优先用 RAII 成员，让编译器生成的特殊函数就够用。</li>
+</ul>
+<h2>精读</h2>
+<p><strong>rule of 5</strong>：若你为某类自定义了析构（说明它管资源），编译器默认生成的拷贝/移动往往不对（浅拷贝 → 双删）。这时通常要自己写（或 <code>=delete</code>）这五个：</p>
+<ol>
+<li>析构 <code>~T()</code></li>
+<li>拷贝构造 <code>T(const T&amp;)</code></li>
+<li>拷贝赋值 <code>T&amp; operator=(const T&amp;)</code></li>
+<li>移动构造 <code>T(T&amp;&amp;)</code></li>
+<li>移动赋值 <code>T&amp; operator=(T&amp;&amp;)</code></li>
+</ol>
+<pre><code class="language-cpp">class Owner {
+    int* p_;
+public:
+    explicit Owner(int v) : p_(new int(v)) {}
+    ~Owner() { delete p_; }                 // 1
+    Owner(const Owner&amp;) = delete;           // 2（本例禁拷贝）
+    Owner&amp; operator=(const Owner&amp;) = delete;// 3
+    Owner(Owner&amp;&amp; o) noexcept : p_(o.p_) { o.p_ = nullptr; }  // 4
+    // 5 同理...
+};
+</code></pre>
+<p><strong>rule of 0</strong>：把资源交给 RAII 成员（<code>std::vector</code>、<code>std::unique_ptr</code>、<code>std::string</code>…），类自己就<strong>不需要</strong>写任何这五个——编译器生成的会正确地逐成员转发。这是现代首选。</p>
+<h2>常见坑</h2>
+<ul>
+<li><strong>有自定义析构却用默认拷贝</strong>：浅拷贝指针 → 两个对象指向同一块 → 析构双删（UB）。</li>
+<li><strong>写了析构忘了移动</strong>：没有移动 ctor 时，传值会退化成拷贝（若拷贝被禁则编译失败）。</li>
+<li><strong>能用 rule of 0 就别 rule of 5</strong>：手写五个易错；优先用标准 RAII 类型当成员。</li>
+</ul>
+<h2>动手</h2>
+<p>打开 <code>exercise.cpp</code>，按 <code>// TODO</code> 在移动构造里窃取 <code>o.p_</code> 并置空 <code>o</code>（让 rule of 5 完整、析构不双删），然后：</p>
+<pre><code class="language-bash">track run --lang cpp 30-resource-rule-of-5
+</code></pre>
+<p>测试变绿即掌握。</p>
 </article>
 </body>
 </html>

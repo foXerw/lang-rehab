@@ -14,7 +14,41 @@
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-cpp98">cpp98</span></p>
   <h1>异常与异常安全等级</h1>
-  <p class="planned">🔒 此特性尚未编写课程（规划中）。</p><p><a href="../cpp.html">← 返回特性目录</a></p>
+  <h2>学习目标</h2>
+<ul>
+<li>用 <code>throw</code> 抛出、<code>try</code>/<code>catch</code> 捕获异常。</li>
+<li>理解异常安全等级，以及为何 RAII 是异常安全的基石。</li>
+</ul>
+<h2>精读</h2>
+<p><strong>抛出与捕获</strong>：</p>
+<pre><code class="language-cpp">int double_or_throw(int n) {
+    if (n &lt; 0) throw std::invalid_argument(&quot;n must be non-negative&quot;);
+    return n * 2;
+}
+
+try {
+    double_or_throw(-1);
+} catch (const std::invalid_argument&amp; e) {
+    e.what();    // 错误描述
+}
+</code></pre>
+<p><strong>按引用/const 捕获</strong>：<code>catch (const std::exception&amp; e)</code> 按基类引用捕获，能接到所有派生异常，且不切片。catch 顺序从具体到一般。</p>
+<p><strong>异常安全等级</strong>（从弱到强）：
+- 基本：不泄漏资源、不变式不被破坏。
+- 强（commit-or-rollback）：要么成功、要么状态如初。
+- 不抛（<code>noexcept</code>）：绝不抛。</p>
+<p><strong>RAII 让异常安全变自然</strong>：栈展开时局部对象的析构<strong>保证</strong>调用，所以用 RAII 类型持有资源（智能指针、锁守卫）就能在异常下不泄漏。</p>
+<h2>常见坑</h2>
+<ul>
+<li><strong>析构/移动不应抛异常</strong>：栈展开期间抛异常会终止程序。dtor 默认 <code>noexcept</code>；移动操作也应 <code>noexcept</code>。</li>
+<li><strong>catch 顺序</strong>：先具体后一般，否则编译器报错（基类在前会遮蔽派生）。</li>
+<li><strong>别用异常做正常控制流</strong>：异常用于"异常"情况，正常路径走返回值/optional。</li>
+</ul>
+<h2>动手</h2>
+<p>打开 <code>exercise.cpp</code>，按 <code>// TODO</code> 让 <code>double_or_throw</code> 在 <code>n&lt;0</code> 时抛 <code>std::invalid_argument</code>，然后：</p>
+<pre><code class="language-bash">track run --lang cpp 29-resource-exceptions
+</code></pre>
+<p>测试变绿即掌握（doctest 用 <code>CHECK_THROWS_AS</code> 验证抛出）。</p>
 </article>
 </body>
 </html>

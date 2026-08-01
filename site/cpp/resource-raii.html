@@ -14,7 +14,39 @@
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-cpp98">cpp98</span></p>
   <h1>RAII</h1>
-  <p class="planned">🔒 此特性尚未编写课程（规划中）。</p><p><a href="../cpp.html">← 返回特性目录</a></p>
+  <h2>学习目标</h2>
+<ul>
+<li>理解 <strong>RAII</strong>（Resource Acquisition Is Initialization）：把资源绑在对象生命期上——构造即获取、析构即释放。</li>
+<li>靠<strong>作用域</strong>自动管理资源，无需手动释放。</li>
+</ul>
+<h2>精读</h2>
+<p><strong>核心</strong>：在构造函数里获取资源（内存、文件、锁…），在析构函数里释放。对象出作用域时，编译器<strong>保证</strong>调用析构——即使中途 return / 抛异常。</p>
+<pre><code class="language-cpp">class Tracker {
+public:
+    Tracker()  { ++live_; }     // 获取：计数 +1
+    ~Tracker() { --live_; }     // 释放：计数 -1
+    static int live() { return live_; }
+private:
+    static int live_;
+};
+
+{
+    Tracker a, b;
+    Tracker::live();            // 2
+}                              // a、b 出作用域 → 析构自动调用 → 0
+</code></pre>
+<p><strong>为什么重要</strong>：把"配对操作"（open/close、lock/unlock、new/delete）交给对象生命期，就不会忘释放、不会因异常而泄漏。智能指针、锁守卫都是 RAII。</p>
+<h2>常见坑</h2>
+<ul>
+<li><strong>析构不要抛异常</strong>：析构期间抛异常会让"释放"未完成（且可能进程终止）。dtor 必须 <code>noexcept</code>（默认即是）。</li>
+<li><strong>多资源部分失败</strong>：ctor 里获取第二个资源若抛异常，第一个需被回滚——优先用 RAII 成员（每个成员自己管理），避免裸操作。</li>
+<li><strong>裸指针不 RAII</strong>：<code>int* p = new int;</code> 没有析构，忘了 <code>delete</code> 就泄漏——用智能指针。</li>
+</ul>
+<h2>动手</h2>
+<p>打开 <code>exercise.cpp</code>，按 <code>// TODO</code> 在 ctor/dtor 里增/减计数，然后：</p>
+<pre><code class="language-bash">track run --lang cpp 25-resource-raii
+</code></pre>
+<p>测试变绿即掌握（体会出作用域时计数自动归零）。</p>
 </article>
 </body>
 </html>
