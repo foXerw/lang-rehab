@@ -39,3 +39,82 @@ def test_parse_catalog_index_ignores_non_feature_elements(tmp_path):
     p = tmp_path / "x.html"
     p.write_text("<h1>C++</h1><p>概述</p>", encoding="utf-8")
     assert parse_catalog_index(p) == []
+
+
+from track.catalog import CatalogEntry
+from track.model import Language, Lesson
+from track.sitegen import _render_markdown, _stub_html, generate_for_language, render_detail
+
+
+def _lang(lessons=()):
+    return Language(key="cpp", name="C++", config={}, root=None, lessons=list(lessons))
+
+
+def test_render_detail_fills_placeholders():
+    tmpl = (
+        "<title>{title} · {lang_name}</title>"
+        '<span class="std-{std}">{std}</span>'
+        "<h1>{title}</h1>{body}"
+    )
+    entry = CatalogEntry(id="cpp/basics/hello", title="Hello", std="cpp98")
+    out = render_detail(tmpl, entry, "<p>BODY</p>", _lang())
+    assert "<title>Hello · C++</title>" in out
+    assert "<h1>Hello</h1>" in out
+    assert 'class="std-cpp98"' in out and ">cpp98<" in out
+    assert "<p>BODY</p>" in out
+
+
+def test_render_markdown_renders_headings_and_code():
+    html = _render_markdown("# Title\n\n```cpp\nint x = 1;\n```\n")
+    assert "<h1>" in html and "Title" in html
+    assert "<code" in html and "int x" in html
+
+
+def test_stub_html_has_back_link_and_marker():
+    s = _stub_html("cpp")
+    assert "规划中" in s
+    assert 'href="../cpp.html"' in s
+
+
+def test_render_markdown_missing_dep(monkeypatch):
+    import builtins
+    real_import = builtins.__import__
+
+    def fake_import(name, *args, **kwargs):
+        if name == "markdown":
+            raise ImportError("no markdown")
+        return real_import(name, *args, **kwargs)
+
+    monkeypatch.setattr(builtins, "__import__", fake_import)
+    with pytest.raises(SystemExit) as exc:
+        _render_markdown("# x\n")
+    assert "pip install" in str(exc.value)
+
+
+def _lesson_with_readme(tmp_path, lid, dirn):
+    ldir = tmp_path / "lessons" / dirn
+    ldir.mkdir(parents=True)
+    (ldir / "README.md").write_text(f"# {lid}\n\nreadme body\n", encoding="utf-8")
+    return Lesson(id=lid, title=lid, track="t", order=1, prerequisites=[],
+                  introduced="cpp98", objective="", tags=[], dir=dirn, lang="cpp", path=ldir)
+
+
+def test_generate_renders_readme_and_stub(tmp_path):
+    site = tmp_path / "site"
+    site.mkdir()
+    (site / "_detail_template.html").write_text("{title}:{body}", encoding="utf-8")
+    lesson = _lesson_with_readme(tmp_path, "cpp/basics/hello", "01-hello")
+    lang = _lang([lesson])
+    (site / "cpp.html").write_text(
+        '<li data-feature="cpp/basics/hello">'
+        '<span class="badge std-cpp98">cpp98</span><h4>Hello</h4></li>'
+        '<li data-feature="cpp/basics/types">'
+        '<span class="badge std-cpp11">cpp11</span><h4>Types</h4></li>',
+        encoding="utf-8",
+    )
+    written = generate_for_language(lang, site / "cpp.html", site)
+    assert sorted(p.name for p in written) == ["basics-hello.html", "basics-types.html"]
+    hello = (site / "cpp" / "basics-hello.html").read_text(encoding="utf-8")
+    assert "Hello" in hello and "readme body" in hello   # README rendered into body
+    stub = (site / "cpp" / "basics-types.html").read_text(encoding="utf-8")
+    assert "规划中" in stub

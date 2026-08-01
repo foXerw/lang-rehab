@@ -1,0 +1,59 @@
+"""Generate per-feature detail pages from lesson READMEs."""
+from __future__ import annotations
+
+from pathlib import Path
+
+from track.catalog import CatalogEntry, parse_catalog_index, slugify
+from track.model import Language
+
+_DETAIL_TEMPLATE = "_detail_template.html"
+
+
+def _render_markdown(text: str) -> str:
+    try:
+        import markdown  # lazy: site-only optional dependency
+    except ImportError as exc:
+        raise SystemExit('详情页生成需要 markdown：pip install -e ".[site]"') from exc
+    return markdown.markdown(text, extensions=["fenced_code", "tables"])
+
+
+def _stub_html(lang_key: str) -> str:
+    return (
+        '<p class="planned">🔒 此特性尚未编写课程（规划中）。</p>'
+        f'<p><a href="../{lang_key}.html">← 返回特性目录</a></p>'
+    )
+
+
+def render_detail(template: str, entry: CatalogEntry, body: str, lang: Language) -> str:
+    """Fill the detail-page template with entry metadata and a rendered body."""
+    return (
+        template
+        .replace("{lang_key}", lang.key)
+        .replace("{lang_name}", lang.name)
+        .replace("{title}", entry.title)
+        .replace("{std}", entry.std)
+        .replace("{body}", body)
+    )
+
+
+def generate_for_language(lang: Language, index_path: Path, site_root: Path) -> list[Path]:
+    """Generate one detail page per catalog feature for a language."""
+    template = (site_root / _DETAIL_TEMPLATE).read_text(encoding="utf-8")
+    entries = parse_catalog_index(index_path)
+    out_dir = site_root / lang.key
+    out_dir.mkdir(parents=True, exist_ok=True)
+    lessons_by_id = {lesson.id: lesson for lesson in lang.lessons}
+    written: list[Path] = []
+    for entry in entries:
+        slug = slugify(entry.id, lang.key)
+        lesson = lessons_by_id.get(entry.id)
+        readme = lesson.path / "README.md" if lesson else None
+        if readme and readme.is_file():
+            body = _render_markdown(readme.read_text(encoding="utf-8"))
+        else:
+            body = _stub_html(lang.key)
+        html = render_detail(template, entry, body, lang)
+        out = out_dir / f"{slug}.html"
+        out.write_text(html, encoding="utf-8")
+        written.append(out)
+    return written

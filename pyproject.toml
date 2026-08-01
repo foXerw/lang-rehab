@@ -13,6 +13,7 @@ track = "track.__main__:main"
 
 [project.optional-dependencies]
 dev = ["pytest>=7"]
+site = ["markdown"]
 
 [tool.setuptools]
 package-dir = { "" = "tools" }
