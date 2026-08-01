@@ -1,0 +1,8 @@
+id = "cpp/basics/arith-operators"
+title = "运算符与表达式"
+track = "basics"
+order = 6
+prerequisites = ["cpp/basics/types"]
+introduced = "cpp98"
+tags = ["operators", "precedence", "arithmetic", "ub"]
+objective = "掌握算术/关系/逻辑/位运算符与优先级，避开整数除法与溢出坑。"
