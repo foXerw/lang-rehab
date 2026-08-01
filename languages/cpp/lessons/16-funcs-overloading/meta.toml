@@ -1,0 +1,8 @@
+id = "cpp/funcs/overloading"
+title = "重载与 name lookup"
+track = "funcs"
+order = 16
+prerequisites = ["cpp/basics/functions"]
+introduced = "cpp98"
+tags = ["overload", "name-lookup", "overload-resolution"]
+objective = "用同名不同参的函数重载，理解重载决议。"
