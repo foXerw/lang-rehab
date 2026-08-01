@@ -1,0 +1,8 @@
+id = "cpp/templates/function-templates"
+title = "函数模板"
+track = "templates"
+order = 31
+prerequisites = ["cpp/basics/functions"]
+introduced = "cpp98"
+tags = ["template", "generic", "instantiation"]
+objective = "用函数模板写一份对多种类型通用的代码。"
