@@ -1,0 +1,8 @@
+id = "cpp/funcs/generic-lambda"
+title = "泛型 lambda"
+track = "funcs"
+order = 19
+prerequisites = ["cpp/funcs/lambda"]
+introduced = "cpp14"
+tags = ["generic-lambda", "auto", "template", "cpp14"]
+objective = "用泛型 lambda（auto 参数）写对多种类型通用的闭包。"
