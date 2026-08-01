@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>基本类型与 auto · C++ · lang-rehab</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <strong>lang-rehab · C++</strong>
+  <a href="../cpp.html">← 返回特性目录</a>
+</div></nav>
+<article class="wrap detail">
+  <p class="badge-line"><span class="badge std-cpp11">cpp11</span></p>
+  <h1>基本类型与 auto</h1>
+  <h1>基本类型与 auto</h1>
+<h2>学习目标</h2>
+<ul>
+<li>认识 <code>int</code>、<code>double</code> 等基本算术类型。</li>
+<li>学会用 <code>auto</code> 让编译器推导变量类型（C++11）。</li>
+</ul>
+<h2>精读</h2>
+<pre><code class="language-cpp">int a = 3;          // 整数
+double b = 1.5;     // 浮点
+auto sum = a + 2;   // auto 推导为 int
+auto avg = (a + 4.0) / 2;  // auto 推导为 double
+</code></pre>
+<p><code>auto</code> 由右侧初始值推导类型，能减少重复、避免写错类型。</p>
+<h2>动手</h2>
+<p>在 <code>exercise.cpp</code> 完成 <code>add(a, b)</code>，然后：</p>
+<pre><code class="language-bash">track run --lang cpp 02-basics-types
+</code></pre>
+</article>
+</body>
+</html>

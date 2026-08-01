@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hello, World 与 main · C++ · lang-rehab</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <strong>lang-rehab · C++</strong>
+  <a href="../cpp.html">← 返回特性目录</a>
+</div></nav>
+<article class="wrap detail">
+  <p class="badge-line"><span class="badge std-cpp98">cpp98</span></p>
+  <h1>Hello, World 与 main</h1>
+  <h1>Hello, World 与 main</h1>
+<h2>学习目标</h2>
+<ul>
+<li>理解一个 C++ 程序的入口：<code>int main()</code>。</li>
+<li>理解返回值 0 表示"正常结束"。</li>
+<li>会用 <code>std::cout</code> 输出文本。</li>
+</ul>
+<h2>精读</h2>
+<p>最小的 C++ 程序：</p>
+<pre><code class="language-cpp">int main() { return 0; }
+</code></pre>
+<p><code>main</code> 是程序入口，返回 <code>int</code>；约定 <code>0</code> 表示成功。</p>
+<p>输出文本用标准库的 <code>std::cout</code>（需要 <code>#include &lt;iostream&gt;</code>）：</p>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+int main() {
+    std::cout &lt;&lt; &quot;Hello, World!\n&quot;;
+    return 0;
+}
+</code></pre>
+<h2>常见坑</h2>
+<ul>
+<li>忘记 <code>return 0;</code>：<code>main</code> 里可以省略（编译器隐式返回 0），但其他函数不行。</li>
+<li><code>&lt;&lt;</code> 是"插入运算符"，把右边塞进左边的流。</li>
+</ul>
+<h2>动手</h2>
+<p>打开 <code>exercise.cpp</code>，按 <code>// TODO</code> 提示完成 <code>meaning_of_life()</code>，然后：</p>
+<pre><code class="language-bash">track run --lang cpp 01-basics-hello
+</code></pre>
+<p>测试变绿即掌握。</p>
+</article>
+</body>
+</html>
