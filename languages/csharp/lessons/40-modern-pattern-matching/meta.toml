@@ -1,0 +1,8 @@
+id = "cs/modern/pattern-matching"
+title = "switch 表达式"
+track = "modern"
+order = 40
+prerequisites = ["cs/types/extension-methods"]
+introduced = "cs8"
+tags = ["switch", "expression", "pattern"]
+objective = "用 switch 表达式做模式匹配。"

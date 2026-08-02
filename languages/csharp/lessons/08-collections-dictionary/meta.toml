@@ -1,0 +1,8 @@
+id = "cs/collections/dictionary"
+title = "Dictionary<K,V>"
+track = "collections"
+order = 8
+prerequisites = ["cs/collections/list"]
+introduced = "cs6"
+tags = ["Dictionary", "keys", "values"]
+objective = "用 Dictionary 键值存储。"

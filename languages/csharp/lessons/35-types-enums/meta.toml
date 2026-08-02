@@ -1,0 +1,8 @@
+id = "cs/types/enums"
+title = "枚举"
+track = "types"
+order = 35
+prerequisites = ["cs/errors/nullable-ref"]
+introduced = "cs6"
+tags = ["enum", "flags"]
+objective = "用 enum 定义命名常量集。"

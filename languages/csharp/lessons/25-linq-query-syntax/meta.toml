@@ -1,0 +1,8 @@
+id = "cs/linq/query-syntax"
+title = "查询表达式语法"
+track = "linq"
+order = 25
+prerequisites = ["cs/linq/deferred"]
+introduced = "cs6"
+tags = ["from", "select", "where", "query"]
+objective = "用 LINQ 查询表达式（from...select）。"

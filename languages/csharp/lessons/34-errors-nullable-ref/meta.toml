@@ -1,0 +1,8 @@
+id = "cs/errors/nullable-ref"
+title = "可空引用类型"
+track = "errors"
+order = 34
+prerequisites = ["cs/errors/using-idisposable"]
+introduced = "cs8"
+tags = ["nullable", "?", "warning"]
+objective = "理解可空引用类型与 null 安全。"

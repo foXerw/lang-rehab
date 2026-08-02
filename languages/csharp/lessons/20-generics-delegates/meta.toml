@@ -1,0 +1,8 @@
+id = "cs/generics/delegates"
+title = "委托"
+track = "generics"
+order = 20
+prerequisites = ["cs/generics/classes"]
+introduced = "cs6"
+tags = ["delegate", "Func", "Action"]
+objective = "用委托传递函数。"

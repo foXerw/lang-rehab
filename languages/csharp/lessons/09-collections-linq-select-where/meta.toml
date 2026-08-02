@@ -1,0 +1,8 @@
+id = "cs/collections/linq-select-where"
+title = "LINQ Select/Where"
+track = "collections"
+order = 9
+prerequisites = ["cs/collections/dictionary"]
+introduced = "cs6"
+tags = ["LINQ", "Where", "Select"]
+objective = "用 LINQ 过滤与投影。"

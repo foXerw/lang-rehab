@@ -1,0 +1,8 @@
+id = "cs/stdlib/reflection"
+title = "反射"
+track = "stdlib"
+order = 47
+prerequisites = ["cs/stdlib/datetime"]
+introduced = "cs6"
+tags = ["Type", "GetMethod", "reflection"]
+objective = "用反射在运行时检查类型。"

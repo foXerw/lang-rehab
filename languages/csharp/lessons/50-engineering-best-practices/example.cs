@@ -1,0 +1,6 @@
+namespace _50_engineering_best_practices;
+
+public static class Example
+{
+    public static string PascalCase(string input) => char.ToUpper(input[0]) + input[1..];
+}

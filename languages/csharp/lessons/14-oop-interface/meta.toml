@@ -1,0 +1,8 @@
+id = "cs/oop/interface"
+title = "interface"
+track = "oop"
+order = 14
+prerequisites = ["cs/oop/inheritance"]
+introduced = "cs8"
+tags = ["interface", "implements"]
+objective = "用 interface 定义契约。"

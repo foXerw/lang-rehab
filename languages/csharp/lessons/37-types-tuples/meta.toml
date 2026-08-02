@@ -1,0 +1,8 @@
+id = "cs/types/tuples"
+title = "元组"
+track = "types"
+order = 37
+prerequisites = ["cs/types/structs"]
+introduced = "cs7"
+tags = ["tuple", "ValueTuple", "deconstruct"]
+objective = "用元组返回多个值。"

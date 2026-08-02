@@ -1,0 +1,8 @@
+id = "cs/oop/inheritance"
+title = "继承"
+track = "oop"
+order = 13
+prerequisites = ["cs/oop/class"]
+introduced = "cs6"
+tags = ["inherit", "virtual", "override"]
+objective = "用继承表达 IS-A、virtual/override。"

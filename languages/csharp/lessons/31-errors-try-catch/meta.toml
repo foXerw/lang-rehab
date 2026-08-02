@@ -1,0 +1,8 @@
+id = "cs/errors/try-catch"
+title = "try/catch/finally"
+track = "errors"
+order = 31
+prerequisites = ["cs/async/cancellation"]
+introduced = "cs6"
+tags = ["try", "catch", "finally"]
+objective = "用 try/catch 捕获异常。"

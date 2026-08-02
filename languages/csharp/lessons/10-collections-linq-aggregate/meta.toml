@@ -1,0 +1,8 @@
+id = "cs/collections/linq-aggregate"
+title = "LINQ Aggregate"
+track = "collections"
+order = 10
+prerequisites = ["cs/collections/linq-select-where"]
+introduced = "cs6"
+tags = ["Sum", "Max", "Aggregate"]
+objective = "用 LINQ 聚合操作。"

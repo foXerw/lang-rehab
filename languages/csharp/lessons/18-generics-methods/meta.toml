@@ -1,0 +1,8 @@
+id = "cs/generics/methods"
+title = "泛型方法"
+track = "generics"
+order = 18
+prerequisites = ["cs/oop/records"]
+introduced = "cs6"
+tags = ["generic", "where", "T"]
+objective = "用泛型方法写类型安全的通用代码。"

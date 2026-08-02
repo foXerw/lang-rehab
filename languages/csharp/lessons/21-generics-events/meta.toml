@@ -1,0 +1,8 @@
+id = "cs/generics/events"
+title = "事件"
+track = "generics"
+order = 21
+prerequisites = ["cs/generics/delegates"]
+introduced = "cs6"
+tags = ["event", "EventHandler", "publish"]
+objective = "用 event 实现发布-订阅。"

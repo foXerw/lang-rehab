@@ -1,0 +1,8 @@
+id = "cs/engineering/testing"
+title = "单元测试"
+track = "engineering"
+order = 48
+prerequisites = ["cs/stdlib/reflection"]
+introduced = "cs6"
+tags = ["xunit", "assert", "Theory"]
+objective = "xUnit 测试框架基础。"

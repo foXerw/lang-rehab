@@ -1,0 +1,8 @@
+id = "cs/types/extension-methods"
+title = "扩展方法"
+track = "types"
+order = 39
+prerequisites = ["cs/types/ref-out"]
+introduced = "cs6"
+tags = ["this", "extension"]
+objective = "用扩展方法为现有类型添加方法。"

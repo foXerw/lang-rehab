@@ -1,0 +1,8 @@
+id = "cs/modern/global-usings"
+title = "global using"
+track = "modern"
+order = 42
+prerequisites = ["cs/modern/target-typed-new"]
+introduced = "cs10"
+tags = ["global", "using"]
+objective = "用 global using 统一导入。"

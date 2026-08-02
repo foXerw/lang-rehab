@@ -1,0 +1,8 @@
+id = "cs/stdlib/datetime"
+title = "日期时间"
+track = "stdlib"
+order = 46
+prerequisites = ["cs/stdlib/json"]
+introduced = "cs6"
+tags = ["DateTime", "TimeSpan", "format"]
+objective = "用 DateTime/TimeSpan 处理日期。"

@@ -1,0 +1,8 @@
+id = "cs/basics/strings"
+title = "字符串与插值"
+track = "basics"
+order = 3
+prerequisites = ["cs/basics/types"]
+introduced = "cs6"
+tags = ["string", "interpolation", "slice"]
+objective = "掌握字符串操作与插值。"

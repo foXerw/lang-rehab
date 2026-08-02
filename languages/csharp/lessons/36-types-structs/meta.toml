@@ -1,0 +1,8 @@
+id = "cs/types/structs"
+title = "struct"
+track = "types"
+order = 36
+prerequisites = ["cs/types/enums"]
+introduced = "cs6"
+tags = ["struct", "value-type"]
+objective = "用 struct 定义值类型。"

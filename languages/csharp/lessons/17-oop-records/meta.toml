@@ -1,0 +1,8 @@
+id = "cs/oop/records"
+title = "record 类型"
+track = "oop"
+order = 17
+prerequisites = ["cs/oop/properties"]
+introduced = "cs9"
+tags = ["record", "value-equality"]
+objective = "用 record 简化不可变值类型。"

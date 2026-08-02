@@ -1,0 +1,8 @@
+id = "cs/generics/func-action"
+title = "Func 与 Action"
+track = "generics"
+order = 22
+prerequisites = ["cs/generics/events"]
+introduced = "cs6"
+tags = ["Func", "Action", "predicate"]
+objective = "用内置委托类型 Func/Action/Predicate。"

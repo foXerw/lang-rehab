@@ -1,0 +1,8 @@
+id = "cs/linq/deferred"
+title = "延迟执行"
+track = "linq"
+order = 24
+prerequisites = ["cs/linq/orderby-groupby"]
+introduced = "cs6"
+tags = ["deferred", "IEnumerable", "lazy"]
+objective = "理解 LINQ 延迟执行。"

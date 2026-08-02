@@ -1,0 +1,8 @@
+id = "cs/collections/list"
+title = "List<T>"
+track = "collections"
+order = 7
+prerequisites = ["cs/basics/arrays"]
+introduced = "cs6"
+tags = ["List", "Add", "Contains"]
+objective = "用 List<T> 动态集合。"

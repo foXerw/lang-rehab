@@ -1,0 +1,8 @@
+id = "cs/linq/orderby-groupby"
+title = "OrderBy/GroupBy"
+track = "linq"
+order = 23
+prerequisites = ["cs/generics/func-action"]
+introduced = "cs6"
+tags = ["OrderBy", "GroupBy", "ThenBy"]
+objective = "用 LINQ 排序与分组。"

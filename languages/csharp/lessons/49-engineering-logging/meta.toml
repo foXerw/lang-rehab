@@ -1,0 +1,8 @@
+id = "cs/engineering/logging"
+title = "日志"
+track = "engineering"
+order = 49
+prerequisites = ["cs/engineering/testing"]
+introduced = "cs6"
+tags = ["logging", "ILogger"]
+objective = "理解日志最佳实践。"

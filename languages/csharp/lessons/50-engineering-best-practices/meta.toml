@@ -1,0 +1,8 @@
+id = "cs/engineering/best-practices"
+title = "最佳实践"
+track = "engineering"
+order = 50
+prerequisites = ["cs/engineering/logging"]
+introduced = "cs6"
+tags = ["style", "naming", "convention"]
+objective = "C# 代码风格与最佳实践。"

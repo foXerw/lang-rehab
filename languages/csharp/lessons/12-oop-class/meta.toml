@@ -1,0 +1,8 @@
+id = "cs/oop/class"
+title = "class 与对象"
+track = "oop"
+order = 12
+prerequisites = ["cs/collections/ienumerable"]
+introduced = "cs6"
+tags = ["class", "constructor", "property"]
+objective = "用 class 定义类型、构造函数、属性。"

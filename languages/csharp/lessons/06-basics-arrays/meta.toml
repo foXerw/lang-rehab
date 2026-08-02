@@ -1,0 +1,8 @@
+id = "cs/basics/arrays"
+title = "数组"
+track = "basics"
+order = 6
+prerequisites = ["cs/basics/methods"]
+introduced = "cs6"
+tags = ["array", "index", "foreach"]
+objective = "用数组存储固定大小元素序列。"

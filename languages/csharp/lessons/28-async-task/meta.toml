@@ -1,0 +1,8 @@
+id = "cs/async/task"
+title = "Task 基础"
+track = "async"
+order = 28
+prerequisites = ["cs/async/async-await"]
+introduced = "cs6"
+tags = ["Task", "Run", "Result"]
+objective = "用 Task 表示异步操作。"

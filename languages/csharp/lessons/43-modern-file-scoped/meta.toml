@@ -1,0 +1,8 @@
+id = "cs/modern/file-scoped"
+title = "file-scoped namespace"
+track = "modern"
+order = 43
+prerequisites = ["cs/modern/global-usings"]
+introduced = "cs10"
+tags = ["namespace", "file-scoped"]
+objective = "用 file-scoped namespace 简化缩进。"

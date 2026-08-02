@@ -1,0 +1,8 @@
+id = "cs/linq/to-objects"
+title = "LINQ to Objects"
+track = "linq"
+order = 26
+prerequisites = ["cs/linq/query-syntax"]
+introduced = "cs6"
+tags = ["Any", "All", "First", "Contains"]
+objective = "用 LINQ 实用方法（Any/All/First/Contains）。"

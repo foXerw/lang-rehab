@@ -1,0 +1,8 @@
+id = "cs/async/whenall"
+title = "Task.WhenAll"
+track = "async"
+order = 29
+prerequisites = ["cs/async/task"]
+introduced = "cs6"
+tags = ["WhenAll", "parallel"]
+objective = "并行等待多个 Task。"

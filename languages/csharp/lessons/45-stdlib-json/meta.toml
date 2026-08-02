@@ -1,0 +1,8 @@
+id = "cs/stdlib/json"
+title = "JSON 序列化"
+track = "stdlib"
+order = 45
+prerequisites = ["cs/stdlib/file-io"]
+introduced = "cs6"
+tags = ["JsonSerializer", "serialize", "deserialize"]
+objective = "用 JsonSerializer 序列化/反序列化。"

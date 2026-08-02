@@ -1,0 +1,8 @@
+id = "cs/oop/properties"
+title = "属性与访问器"
+track = "oop"
+order = 16
+prerequisites = ["cs/oop/polymorphism"]
+introduced = "cs6"
+tags = ["property", "get", "set"]
+objective = "用 auto-property 与自定义 get/set。"

@@ -1,0 +1,8 @@
+id = "cs/basics/methods"
+title = "方法与参数"
+track = "basics"
+order = 5
+prerequisites = ["cs/basics/control-flow"]
+introduced = "cs6"
+tags = ["method", "params", "default"]
+objective = "定义方法、用默认参数与 out。"

@@ -1,0 +1,8 @@
+id = "cs/errors/custom-exceptions"
+title = "自定义异常"
+track = "errors"
+order = 32
+prerequisites = ["cs/errors/try-catch"]
+introduced = "cs6"
+tags = ["Exception", "throw", "custom"]
+objective = "定义自己的异常类型。"

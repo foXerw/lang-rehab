@@ -1,0 +1,8 @@
+id = "cs/errors/using-idisposable"
+title = "using 与 IDisposable"
+track = "errors"
+order = 33
+prerequisites = ["cs/errors/custom-exceptions"]
+introduced = "cs6"
+tags = ["using", "IDisposable", "dispose"]
+objective = "用 using 自动释放资源。"

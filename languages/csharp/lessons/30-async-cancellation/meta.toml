@@ -1,0 +1,8 @@
+id = "cs/async/cancellation"
+title = "CancellationToken"
+track = "async"
+order = 30
+prerequisites = ["cs/async/whenall"]
+introduced = "cs6"
+tags = ["CancellationToken", "cancel"]
+objective = "用 CancellationToken 取消异步操作。"

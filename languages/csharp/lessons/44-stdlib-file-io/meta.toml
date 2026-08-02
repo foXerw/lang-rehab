@@ -1,0 +1,8 @@
+id = "cs/stdlib/file-io"
+title = "文件读写"
+track = "stdlib"
+order = 44
+prerequisites = ["cs/modern/file-scoped"]
+introduced = "cs6"
+tags = ["File", "ReadAllText", "WriteAllText"]
+objective = "用 File 类读写文件。"

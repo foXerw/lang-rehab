@@ -1,0 +1,8 @@
+id = "cs/oop/polymorphism"
+title = "多态"
+track = "oop"
+order = 15
+prerequisites = ["cs/oop/interface"]
+introduced = "cs6"
+tags = ["polymorphism", "virtual"]
+objective = "通过基类引用实现运行时多态。"

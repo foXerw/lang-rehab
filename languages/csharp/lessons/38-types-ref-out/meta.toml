@@ -1,0 +1,8 @@
+id = "cs/types/ref-out"
+title = "ref/out 参数"
+track = "types"
+order = 38
+prerequisites = ["cs/types/tuples"]
+introduced = "cs6"
+tags = ["ref", "out", "by-reference"]
+objective = "用 ref/out 在方法中修改实参。"

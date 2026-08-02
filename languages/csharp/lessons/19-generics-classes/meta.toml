@@ -1,0 +1,8 @@
+id = "cs/generics/classes"
+title = "泛型类"
+track = "generics"
+order = 19
+prerequisites = ["cs/generics/methods"]
+introduced = "cs6"
+tags = ["generic-class", "Box<T>"]
+objective = "用泛型类参数化容器类型。"

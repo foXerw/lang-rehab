@@ -1,0 +1,8 @@
+id = "cs/async/async-await"
+title = "async/await"
+track = "async"
+order = 27
+prerequisites = ["cs/linq/to-objects"]
+introduced = "cs6"
+tags = ["async", "await", "Task"]
+objective = "用 async/await 写异步方法。"
