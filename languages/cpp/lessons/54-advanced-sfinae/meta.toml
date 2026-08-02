@@ -1,0 +1,8 @@
+id = "cpp/advanced/sfinae"
+title = "SFINAE 与 if constexpr"
+track = "advanced"
+order = 54
+prerequisites = ["cpp/advanced/type-deduction"]
+introduced = "cpp17"
+tags = ["sfinae", "if-constexpr", "enable_if", "cpp17"]
+objective = "用 if constexpr 在编译期按类型分支，替代 SFINAE。"
