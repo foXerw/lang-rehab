@@ -1,0 +1,8 @@
+id = "cpp/advanced/ub"
+title = "未定义行为 (UB) 与常见坑"
+track = "advanced"
+order = 56
+prerequisites = ["cpp/templates/function-templates"]
+introduced = "cpp98"
+tags = ["ub", "undefined-behavior", "pitfalls", "safety"]
+objective = "识别并避免未定义行为：越界、空指针、溢出、悬空。"
