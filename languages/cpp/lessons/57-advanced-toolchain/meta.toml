@@ -1,0 +1,8 @@
+id = "cpp/advanced/toolchain"
+title = "工具链: CMake/clang-tidy/sanitizers/gdb"
+track = "advanced"
+order = 57
+prerequisites = ["cpp/templates/function-templates"]
+introduced = "n/a"
+tags = ["cmake", "clang-tidy", "sanitizers", "gdb", "toolchain"]
+objective = "了解构建工具链：CMake、sanitizers、静态分析、调试器。"
