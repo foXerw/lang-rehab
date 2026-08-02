@@ -79,3 +79,24 @@ a.feat-link:hover h4, a.feat-link:focus h4 { color: var(--accent); }
 .std-py310 { background: #ffd43b; color: #333; }
 .std-py312 { background: #ffde57; color: #333; }
 .std-pyna { background: #6b7280; }
+
+/* C# version badges */
+.std-cs6 { background: #9b4f96; }
+.std-cs8 { background: #68217a; }
+.std-cs9 { background: #b5318b; }
+.std-cs10 { background: #c9382d; }
+.std-cs12 { background: #d13438; }
+.std-csna { background: #6b7280; }
+
+/* Rust version badges */
+.std-rs2015 { background: #ce422b; }
+.std-rs2018 { background: #dea584; color: #333; }
+.std-rs2021 { background: #f74c00; }
+
+/* JavaScript version badges */
+.std-es2015 { background: #f7df1e; color: #333; }
+.std-es2017 { background: #e8c400; color: #333; }
+.std-es2019 { background: #d4b300; color: #333; }
+.std-es2020 { background: #c0a300; color: #333; }
+.std-es2024 { background: #a89000; color: #333; }
+.std-esna { background: #6b7280; }
