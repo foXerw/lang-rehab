@@ -1,0 +1,8 @@
+id = "cpp/advanced/type-deduction"
+title = "类型推导深度 (decltype)"
+track = "advanced"
+order = 53
+prerequisites = ["cpp/templates/function-templates"]
+introduced = "cpp11"
+tags = ["decltype", "auto", "type-deduction", "cpp11"]
+objective = "用 decltype 和尾置返回类型精确推导表达式类型。"
