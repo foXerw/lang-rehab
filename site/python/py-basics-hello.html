@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hello, World 与 print · Python · lang-rehab</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <strong>lang-rehab · Python</strong>
+  <a href="../python.html">← 返回特性目录</a>
+</div></nav>
+<article class="wrap detail">
+  <p class="badge-line"><span class="badge std-py36">py36</span></p>
+  <h1>Hello, World 与 print</h1>
+  <h2>学习目标</h2>
+<ul>
+<li>写出第一个 Python 程序。</li>
+<li>用 <code>print()</code> 输出文本。</li>
+<li>理解 Python 基本语法：无分号、缩进、<code>def</code> 定义函数、f-string。</li>
+</ul>
+<h2>精读</h2>
+<p><strong>print</strong>：Python 最常用的输出函数。</p>
+<pre><code class="language-python">print(&quot;Hello, World!&quot;)          # Hello, World!
+print(&quot;Sum:&quot;, 1 + 2)            # Sum: 3
+</code></pre>
+<p><strong>定义函数</strong>：用 <code>def</code>，缩进定义函数体（不用花括号）。</p>
+<pre><code class="language-python">def greet(name):
+    return f&quot;Hello, {name}!&quot;    # f-string：用 {} 插入变量
+
+greet(&quot;World&quot;)                  # &quot;Hello, World!&quot;
+</code></pre>
+<p><strong>f-string（Python 3.6+）</strong>：在字符串前加 <code>f</code>，用 <code>{expr}</code> 插入表达式。</p>
+<pre><code class="language-python">name = &quot;Ada&quot;
+f&quot;Hello, {name}!&quot;              # &quot;Hello, Ada!&quot;
+f&quot;{1 + 2}&quot;                      # &quot;3&quot;
+</code></pre>
+<p><strong>脚本入口</strong>：<code>if __name__ == "__main__":</code> 让文件既能被 import 又能直接运行。</p>
+<h2>常见坑</h2>
+<ul>
+<li><strong>缩进不一致</strong>：Python 用缩进定义块——Tab 和空格混用会报错。统一用 4 空格。</li>
+<li><strong>忘记冒号</strong>：<code>def</code>/<code>if</code>/<code>for</code>/<code>while</code> 行末必须有 <code>:</code>。</li>
+<li><strong>f-string 需要 py3.6+</strong>：老版本用 <code>"Hello, " + name</code> 或 <code>"Hello, %s" % name</code>。</li>
+</ul>
+<h2>动手</h2>
+<p>打开 <code>exercise.py</code>，按 <code># TODO</code> 用 f-string 补完 <code>greet</code>，然后：</p>
+<pre><code class="language-bash">track run --lang python 01-basics-hello
+</code></pre>
+<p>测试变绿即掌握。</p>
+</article>
+</body>
+</html>
