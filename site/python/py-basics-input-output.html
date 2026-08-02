@@ -14,7 +14,27 @@
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-py36">py36</span></p>
   <h1>输入与输出</h1>
-  <p class="planned">🔒 此特性尚未编写课程（规划中）。</p><p><a href="../python.html">← 返回特性目录</a></p>
+  <h2>学习目标</h2>
+<ul>
+<li>用 print 格式化输出（f-string / sep / end）。</li>
+<li>用 input() 读用户输入。</li>
+<li>用 with open() 读写文件。</li>
+</ul>
+<h2>精读</h2>
+<pre><code class="language-python">print(&quot;Hello&quot;, &quot;World&quot;, sep=&quot;, &quot;)   # Hello, World
+print(&quot;no newline&quot;, end=&quot;&quot;)         # 不换行
+name = input(&quot;Name? &quot;)              # 读一行
+with open(&quot;f.txt&quot;, &quot;w&quot;) as f: f.write(&quot;hi&quot;)   # 写文件
+with open(&quot;f.txt&quot;, &quot;r&quot;) as f: text = f.read() # 读文件
+</code></pre>
+<h2>常见坑</h2>
+<ul>
+<li><strong>input 返回 str</strong>：<code>age = input()</code> → age 是字符串；要 int 用 <code>int(input())</code>。</li>
+<li><strong>with 自动关闭</strong>：用 <code>with open(...)</code> 不用 <code>close()</code>——即使异常也关闭。</li>
+<li><strong>编码</strong>：读写中文文件加 <code>encoding="utf-8"</code>。</li>
+</ul>
+<h2>动手</h2>
+<p>补完 <code>format_temperature</code>（f-string）和 <code>word_count</code>（<code>.split()</code>），然后 <code>track run --lang python 06-basics-input-output</code>。</p>
 </article>
 </body>
 </html>

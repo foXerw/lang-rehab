@@ -14,7 +14,23 @@
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-py36">py36</span></p>
   <h1>字符串与切片</h1>
-  <p class="planned">🔒 此特性尚未编写课程（规划中）。</p><p><a href="../python.html">← 返回特性目录</a></p>
+  <h2>学习目标</h2>
+<ul>
+<li>掌握字符串切片 <code>[start:stop:step]</code>。</li>
+<li>用 f-string 格式化。</li>
+<li>用常用方法（upper/lower/split/join/strip/replace）。</li>
+</ul>
+<h2>精读</h2>
+<p><strong>切片</strong>：<code>s[::-1]</code> 反转、<code>s[1:4]</code> 取子串、<code>s[:3]</code> 前三个。</p>
+<p><strong>f-string</strong>：<code>f"Hello, {name}!"</code>。</p>
+<p><strong>常用方法</strong>：<code>.upper()</code> / <code>.lower()</code> / <code>.split(",")</code> / <code>",".join([...])</code> / <code>.strip()</code> / <code>.replace("a","b")</code>。</p>
+<h2>常见坑</h2>
+<ul>
+<li><strong>字符串不可变</strong>：<code>s.upper()</code> 返回新字符串，不改原 s。</li>
+<li><strong>split 空串</strong>：<code>"".split()</code> 返回 <code>[]</code>，但 <code>"".split(" ")</code> 返回 <code>[""]</code>。</li>
+</ul>
+<h2>动手</h2>
+<p>补完 <code>reverse_string</code>（用切片 <code>[::-1]</code>）和 <code>shout</code>（用 <code>.upper() + "!"</code>），然后 <code>track run --lang python 03-basics-strings</code>。</p>
 </article>
 </body>
 </html>

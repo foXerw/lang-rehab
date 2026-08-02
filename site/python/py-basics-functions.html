@@ -14,7 +14,26 @@
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-py36">py36</span></p>
   <h1>函数 def</h1>
-  <p class="planned">🔒 此特性尚未编写课程（规划中）。</p><p><a href="../python.html">← 返回特性目录</a></p>
+  <h2>学习目标</h2>
+<ul>
+<li>用 def 定义函数。</li>
+<li>用默认参数（<code>exp=2</code>）和关键字参数（<code>power(exp=3, base=2)</code>）。</li>
+<li>理解 return 与 None。</li>
+</ul>
+<h2>精读</h2>
+<pre><code class="language-python">def power(base, exp=2): return base ** exp   # 默认参数
+power(5)          # 25（exp 用默认）
+power(2, 3)       # 8
+power(exp=3, base=2)  # 8（关键字参数，顺序可换）
+</code></pre>
+<p>无 return 的函数返回 None。</p>
+<h2>常见坑</h2>
+<ul>
+<li><strong>默认参数可变对象</strong>：<code>def f(x=[])</code> 共享同一个 list——用 <code>x=None</code> + 内部 <code>x = [] or []</code>。</li>
+<li><strong>关键字参数必须在位置参数后</strong>：<code>f(1, b=2)</code> 合法；<code>f(b=2, 1)</code> 语法错误。</li>
+</ul>
+<h2>动手</h2>
+<p>补完 <code>power</code>（用 <code>**</code> 幂运算）和 <code>safe_divide</code>（除零返回 None），然后 <code>track run --lang python 05-basics-functions</code>。</p>
 </article>
 </body>
 </html>

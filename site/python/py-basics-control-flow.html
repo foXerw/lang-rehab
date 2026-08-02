@@ -14,7 +14,25 @@
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-py36">py36</span></p>
   <h1>控制流 if/for/while</h1>
-  <p class="planned">🔒 此特性尚未编写课程（规划中）。</p><p><a href="../python.html">← 返回特性目录</a></p>
+  <h2>学习目标</h2>
+<ul>
+<li>用 if/elif/else 分支、for/while 循环。</li>
+<li>用 range、enumerate 遍历。</li>
+<li>理解 break/continue。</li>
+</ul>
+<h2>精读</h2>
+<pre><code class="language-python">for i in range(5): print(i)          # 0 1 2 3 4
+for i, v in enumerate([&quot;a&quot;,&quot;b&quot;]):    # (0,'a') (1,'b')
+if x &gt; 0: ... elif x == 0: ... else: ...
+while cond: ... break
+</code></pre>
+<h2>常见坑</h2>
+<ul>
+<li><strong>range 上界不含</strong>：<code>range(5)</code> 是 0..4，不含 5。</li>
+<li><strong>for...else</strong>：<code>else</code> 在循环正常结束（非 break）时执行——不常用但易混淆。</li>
+</ul>
+<h2>动手</h2>
+<p>补完 <code>fizzbuzz</code>（if/elif 链）和 <code>sum_evens</code>（for + if 或 sum 生成式），然后 <code>track run --lang python 04-basics-control-flow</code>。</p>
 </article>
 </body>
 </html>
