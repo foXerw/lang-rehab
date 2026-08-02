@@ -1,0 +1,8 @@
+id = "py/modern/f-strings"
+title = "f-string 深度"
+track = "modern"
+order = 45
+prerequisites = ["py/concurrency/concurrent-futures"]
+introduced = "py3.6"
+tags = ["f-string", "format"]
+objective = "f-string 格式化。"

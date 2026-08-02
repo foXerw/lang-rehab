@@ -1,0 +1,8 @@
+id = "py/engineering/packaging"
+title = "打包与发布"
+track = "engineering"
+order = 52
+prerequisites = ["py/engineering/logging"]
+introduced = "py3.6"
+tags = ["pyproject", "packaging"]
+objective = "pyproject.toml 与打包概念。"

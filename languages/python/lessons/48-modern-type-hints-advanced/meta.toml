@@ -1,0 +1,8 @@
+id = "py/modern/type-hints-advanced"
+title = "泛型与 Protocol"
+track = "modern"
+order = 48
+prerequisites = ["py/modern/match-case"]
+introduced = "py3.10"
+tags = ["TypeVar", "Protocol"]
+objective = "泛型类型标注。"

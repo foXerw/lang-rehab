@@ -1,0 +1,8 @@
+id = "py/engineering/testing"
+title = "pytest"
+track = "engineering"
+order = 50
+prerequisites = ["py/modern/py312"]
+introduced = "py3.6"
+tags = ["pytest", "fixture", "assert"]
+objective = "pytest 测试基础。"

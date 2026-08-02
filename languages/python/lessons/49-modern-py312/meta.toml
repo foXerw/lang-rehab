@@ -1,0 +1,8 @@
+id = "py/modern/py312"
+title = "Python 3.12 亮点"
+track = "modern"
+order = 49
+prerequisites = ["py/modern/type-hints-advanced"]
+introduced = "py3.12"
+tags = ["py312", "type-param"]
+objective = "Python 3.12 新特性。"

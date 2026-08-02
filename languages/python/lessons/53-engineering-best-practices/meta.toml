@@ -1,0 +1,8 @@
+id = "py/engineering/best-practices"
+title = "最佳实践"
+track = "engineering"
+order = 53
+prerequisites = ["py/engineering/packaging"]
+introduced = "py3.6"
+tags = ["pep8", "mypy", "style"]
+objective = "PEP 8、类型检查、代码风格。"

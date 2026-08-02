@@ -1,0 +1,8 @@
+id = "py/modern/walrus"
+title = "海象运算符 :="
+track = "modern"
+order = 46
+prerequisites = ["py/modern/f-strings"]
+introduced = "py3.8"
+tags = ["walrus", ":="]
+objective = "赋值表达式 :=。"

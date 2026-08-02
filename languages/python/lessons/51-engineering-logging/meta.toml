@@ -1,0 +1,8 @@
+id = "py/engineering/logging"
+title = "logging"
+track = "engineering"
+order = 51
+prerequisites = ["py/engineering/testing"]
+introduced = "py3.6"
+tags = ["logging", "level"]
+objective = "日志模块。"
