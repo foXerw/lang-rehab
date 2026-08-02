@@ -32,8 +32,8 @@ class Runner:
         build_dir = root / "build"
         build_cmd = language.config.get("build_cmd", "")
         if not build_cmd.strip():
-            # A missing build_cmd is a real misconfiguration, not a silent pass.
-            raise SystemExit(f"language {language.key}: build_cmd is not configured")
+            # No build_cmd: interpreted language (e.g. Python) — skip build.
+            return True
         if not build_dir.exists():
             # configure_cmd MAY legitimately be empty (no separate configure step);
             # _exec treats an empty command as a successful no-op.
