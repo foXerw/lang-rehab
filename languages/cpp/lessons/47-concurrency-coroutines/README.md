@@ -39,3 +39,8 @@ track run --lang cpp 47-concurrency-coroutines
 ```
 
 测试变绿即掌握（`Task` 已给定，只写协程体）。
+
+## 延伸阅读
+- [C++ 官方文档](https://en.cppreference.com/w/cpp/thread)
+- 本节引入标准：cpp20
+- 上一节：原子操作与内存序（）

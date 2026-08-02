@@ -41,3 +41,8 @@ track run --lang cpp 53-advanced-type-deduction
 ```
 
 测试变绿即掌握。
+
+## 延伸阅读
+- [C++ 官方文档](https://en.cppreference.com/w/cpp/language)
+- 本节引入标准：cpp11
+- 下一节：SFINAE 与 if constexpr（）

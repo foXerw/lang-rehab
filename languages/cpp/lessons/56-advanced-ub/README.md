@@ -35,3 +35,9 @@ track run --lang cpp 56-advanced-ub
 ```
 
 测试变绿即掌握。
+
+## 延伸阅读
+- [C++ 官方文档](https://en.cppreference.com/w/cpp/language)
+- 本节引入标准：cpp98
+- 上一节：type traits（）
+- 下一节：工具链: CMake/clang-tidy/sanitizers/gdb（）

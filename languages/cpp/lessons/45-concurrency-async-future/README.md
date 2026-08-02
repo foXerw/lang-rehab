@@ -36,3 +36,9 @@ track run --lang cpp 45-concurrency-async-future
 ```
 
 测试变绿即掌握。
+
+## 延伸阅读
+- [C++ 官方文档](https://en.cppreference.com/w/cpp/thread)
+- 本节引入标准：cpp11
+- 上一节：mutex / lock_guard / lock（）
+- 下一节：原子操作与内存序（）

@@ -20,3 +20,9 @@ while cond: ... break
 
 ## 动手
 补完 `fizzbuzz`（if/elif 链）和 `sum_evens`（for + if 或 sum 生成式），然后 `track run --lang python 04-basics-control-flow`。
+
+## 延伸阅读
+- [Python 官方文档](https://docs.python.org/3/tutorial/)
+- 本节引入标准：py3.6
+- 上一节：字符串与切片（）
+- 下一节：函数 def（）

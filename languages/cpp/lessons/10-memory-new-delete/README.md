@@ -38,3 +38,9 @@ track run --lang cpp 10-memory-new-delete
 ```
 
 测试变绿即掌握。
+
+## 延伸阅读
+- [C++ 官方文档](https://en.cppreference.com/w/cpp/memory)
+- 本节引入标准：cpp98
+- 上一节：const 与 constexpr（）
+- 下一节：string 与 string_view（）

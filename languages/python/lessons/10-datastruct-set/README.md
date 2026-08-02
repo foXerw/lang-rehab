@@ -14,3 +14,9 @@
 
 ## 动手
 补完 unique_sorted 和 common，然后 track run --lang python 10-datastruct-set。
+
+## 延伸阅读
+- [Python 官方文档](https://docs.python.org/3/tutorial/datastructures.html)
+- 本节引入标准：py3.6
+- 上一节：dict 字典（）
+- 下一节：推导式（）

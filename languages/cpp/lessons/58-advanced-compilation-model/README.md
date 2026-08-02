@@ -47,3 +47,8 @@ track run --lang cpp 58-advanced-compilation-model
 ```
 
 测试变绿即掌握。**恭喜——这是 58 节课程的最后一节！** 🎉
+
+## 延伸阅读
+- [C++ 官方文档](https://en.cppreference.com/w/cpp/language)
+- 本节引入标准：cpp98
+- 上一节：工具链: CMake/clang-tidy/sanitizers/gdb（）

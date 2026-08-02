@@ -42,3 +42,9 @@ track run --lang cpp 18-funcs-lambda
 ```
 
 测试变绿即掌握。
+
+## 延伸阅读
+- [C++ 官方文档](https://en.cppreference.com/w/cpp/language/functions)
+- 本节引入标准：cpp11
+- 上一节：函数指针与 std::function（）
+- 下一节：泛型 lambda（）

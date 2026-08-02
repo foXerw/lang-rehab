@@ -41,3 +41,9 @@ track run --lang cpp 17-funcs-function-pointers
 ```
 
 测试变绿即掌握。
+
+## 延伸阅读
+- [C++ 官方文档](https://en.cppreference.com/w/cpp/language/functions)
+- 本节引入标准：cpp98
+- 上一节：重载与 name lookup（）
+- 下一节：lambda 表达式（）

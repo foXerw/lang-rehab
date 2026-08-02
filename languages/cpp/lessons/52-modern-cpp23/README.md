@@ -55,3 +55,8 @@ track run --lang cpp 52-modern-cpp23
 ```
 
 测试变绿即掌握（README 理解了 C++23 三大新特性）。
+
+## 延伸阅读
+- [C++ 官方文档](https://en.cppreference.com/w/cpp/language/cpp23)
+- 本节引入标准：cpp23
+- 上一节：用 concept/ranges/模块综合重写一例（）

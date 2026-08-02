@@ -47,3 +47,9 @@ track run --lang cpp 57-advanced-toolchain
 ```
 
 测试变绿即掌握。
+
+## 延伸阅读
+- [C++ 官方文档](https://en.cppreference.com/w/cpp/language)
+- 本节引入标准：n/a
+- 上一节：未定义行为 (UB) 与常见坑（）
+- 下一节：编译模型 / ODR / 头文件（）

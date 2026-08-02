@@ -41,3 +41,9 @@ track run --lang cpp 13-composite-class-basics
 ```
 
 测试变绿即掌握。
+
+## 延伸阅读
+- [C++ 官方文档](https://en.cppreference.com/w/cpp/language/classes)
+- 本节引入标准：cpp98
+- 上一节：struct 与聚合（）
+- 下一节：enum / enum class（）

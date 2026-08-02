@@ -42,3 +42,8 @@ track run --lang cpp 30-resource-rule-of-5
 ```
 
 测试变绿即掌握。
+
+## 延伸阅读
+- [C++ 官方文档](https://en.cppreference.com/w/cpp/memory)
+- 本节引入标准：cpp11
+- 上一节：异常与异常安全等级（）

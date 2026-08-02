@@ -36,3 +36,9 @@ track run --lang cpp 34-templates-variadic
 ```
 
 测试变绿即掌握。
+
+## 延伸阅读
+- [C++ 官方文档](https://en.cppreference.com/w/cpp/language/templates)
+- 本节引入标准：cpp11
+- 上一节：特化与偏特化（）
+- 下一节：类模板参数推导 CTAD（）

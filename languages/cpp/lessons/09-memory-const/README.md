@@ -44,3 +44,9 @@ track run --lang cpp 09-memory-const
 ```
 
 测试变绿即掌握。
+
+## 延伸阅读
+- [C++ 官方文档](https://en.cppreference.com/w/cpp/memory)
+- 本节引入标准：cpp11
+- 上一节：引用 (lvalue ref)（）
+- 下一节：动态内存 new/delete（）

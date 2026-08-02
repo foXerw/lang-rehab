@@ -31,3 +31,8 @@ int main() {
 track run --lang cpp 01-basics-hello
 ```
 测试变绿即掌握。
+
+## 延伸阅读
+- [C++ 官方文档](https://en.cppreference.com/w/cpp/language/basic)
+- 本节引入标准：cpp98
+- 下一节：基本类型与 auto（）

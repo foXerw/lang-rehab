@@ -39,3 +39,9 @@ track run --lang cpp 27-resource-perfect-forwarding
 ```
 
 测试变绿即掌握（左值实参转发到左值重载、右值实参到右值重载）。
+
+## 延伸阅读
+- [C++ 官方文档](https://en.cppreference.com/w/cpp/memory)
+- 本节引入标准：cpp11
+- 上一节：右值引用与移动语义（）
+- 下一节：unique_ptr / shared_ptr / weak_ptr（）

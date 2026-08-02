@@ -39,3 +39,9 @@ track run --lang cpp 33-templates-specialization
 ```
 
 测试变绿即掌握（特化类型走特化、未特化类型走主模板）。
+
+## 延伸阅读
+- [C++ 官方文档](https://en.cppreference.com/w/cpp/language/templates)
+- 本节引入标准：cpp98
+- 上一节：类模板（）
+- 下一节：可变参数模板（）

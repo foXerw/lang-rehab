@@ -49,3 +49,9 @@ track run --lang cpp 41-stdlib-optional-variant
 ```
 
 测试变绿即掌握。
+
+## 延伸阅读
+- [C++ 官方文档](https://en.cppreference.com/w/cpp/algorithm)
+- 本节引入标准：cpp17
+- 上一节：ranges（）
+- 下一节：string 与正则（）

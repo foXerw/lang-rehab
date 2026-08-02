@@ -37,3 +37,8 @@ track run --lang cpp 11-memory-string-view
 ```
 
 测试变绿即掌握。
+
+## 延伸阅读
+- [C++ 官方文档](https://en.cppreference.com/w/cpp/memory)
+- 本节引入标准：cpp17
+- 上一节：动态内存 new/delete（）

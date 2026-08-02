@@ -43,3 +43,8 @@ track run --lang cpp 48-modern-constexpr
 ```
 
 测试变绿即掌握（`constexpr int f5 = factorial(5)` 在编译期求值）。
+
+## 延伸阅读
+- [C++ 官方文档](https://en.cppreference.com/w/cpp/language/cpp23)
+- 本节引入标准：cpp14
+- 下一节：三路比较 <=>（）

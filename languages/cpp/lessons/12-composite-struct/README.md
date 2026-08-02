@@ -36,3 +36,8 @@ track run --lang cpp 12-composite-struct
 ```
 
 测试变绿即掌握。
+
+## 延伸阅读
+- [C++ 官方文档](https://en.cppreference.com/w/cpp/language/classes)
+- 本节引入标准：cpp98
+- 下一节：class、访问控制、构造/析构（）

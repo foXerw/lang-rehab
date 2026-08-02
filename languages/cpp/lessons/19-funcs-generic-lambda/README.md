@@ -31,3 +31,8 @@ track run --lang cpp 19-funcs-generic-lambda
 ```
 
 测试变绿即掌握（测试对同一闭包传 int / double / std::string 三种类型）。
+
+## 延伸阅读
+- [C++ 官方文档](https://en.cppreference.com/w/cpp/language/functions)
+- 本节引入标准：cpp14
+- 上一节：lambda 表达式（）

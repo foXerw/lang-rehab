@@ -41,3 +41,9 @@ track run --lang cpp 22-oop-polymorphism
 ```
 
 测试变绿即掌握。
+
+## 延伸阅读
+- [C++ 官方文档](https://en.cppreference.com/w/cpp/language/classes)
+- 本节引入标准：cpp98
+- 上一节：继承（）
+- 下一节：多继承与虚继承（）

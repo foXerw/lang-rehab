@@ -36,3 +36,9 @@ track run --lang cpp 46-concurrency-atomics
 ```
 
 测试变绿即掌握。
+
+## 延伸阅读
+- [C++ 官方文档](https://en.cppreference.com/w/cpp/thread)
+- 本节引入标准：cpp11
+- 上一节：async / future / promise（）
+- 下一节：协程 coroutines（）

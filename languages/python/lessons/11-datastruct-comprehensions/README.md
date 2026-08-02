@@ -14,3 +14,9 @@
 
 ## 动手
 补完 squares 和 char_counts，然后 track run --lang python 11-datastruct-comprehensions。
+
+## 延伸阅读
+- [Python 官方文档](https://docs.python.org/3/tutorial/datastructures.html)
+- 本节引入标准：py3.6
+- 上一节：set 集合（）
+- 下一节：嵌套数据结构（）

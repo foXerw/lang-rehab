@@ -35,3 +35,8 @@ track run --lang cpp 31-templates-function-templates
 ```
 
 测试变绿即掌握（同一模板对 int/double/string 都成立）。
+
+## 延伸阅读
+- [C++ 官方文档](https://en.cppreference.com/w/cpp/language/templates)
+- 本节引入标准：cpp98
+- 下一节：类模板（）

@@ -19,3 +19,9 @@
 
 ## 动手
 补完 `reverse_string`（用切片 `[::-1]`）和 `shout`（用 `.upper() + "!"`），然后 `track run --lang python 03-basics-strings`。
+
+## 延伸阅读
+- [Python 官方文档](https://docs.python.org/3/tutorial/)
+- 本节引入标准：py3.6
+- 上一节：变量与基本类型（）
+- 下一节：控制流 if/for/while（）

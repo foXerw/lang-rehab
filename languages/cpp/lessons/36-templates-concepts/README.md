@@ -44,3 +44,8 @@ track run --lang cpp 36-templates-concepts
 ```
 
 测试变绿即掌握（`int`/`long` 通过；非整数类型会被 concept 拒绝）。
+
+## 延伸阅读
+- [C++ 官方文档](https://en.cppreference.com/w/cpp/language/templates)
+- 本节引入标准：cpp20
+- 上一节：类模板参数推导 CTAD（）

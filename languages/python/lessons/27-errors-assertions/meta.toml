@@ -1,0 +1,8 @@
+id = "py/errors/assertions"
+title = "assert 断言"
+track = "errors"
+order = 27
+prerequisites = ["py/errors/context-managers"]
+introduced = "py3.6"
+tags = ["assert", "debug"]
+objective = "用 assert 做调试断言。"

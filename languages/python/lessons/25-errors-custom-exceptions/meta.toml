@@ -1,0 +1,8 @@
+id = "py/errors/custom-exceptions"
+title = "自定义异常"
+track = "errors"
+order = 25
+prerequisites = ["py/errors/try-except"]
+introduced = "py3.6"
+tags = ["exception", "raise"]
+objective = "定义自己的异常类。"

@@ -1,0 +1,8 @@
+id = "py/errors/context-managers"
+title = "上下文管理器"
+track = "errors"
+order = 26
+prerequisites = ["py/errors/custom-exceptions"]
+introduced = "py3.6"
+tags = ["with", "context"]
+objective = "用 with / __enter__/__exit__。"

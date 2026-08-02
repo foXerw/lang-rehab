@@ -42,3 +42,9 @@ track run --lang cpp 21-oop-inheritance
 ```
 
 测试变绿即掌握。
+
+## 延伸阅读
+- [C++ 官方文档](https://en.cppreference.com/w/cpp/language/classes)
+- 本节引入标准：cpp98
+- 上一节：封装与不变式（）
+- 下一节：virtual 与多态（）

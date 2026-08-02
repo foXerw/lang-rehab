@@ -22,3 +22,8 @@ with open("f.txt", "r") as f: text = f.read() # 读文件
 
 ## 动手
 补完 `format_temperature`（f-string）和 `word_count`（`.split()`），然后 `track run --lang python 06-basics-input-output`。
+
+## 延伸阅读
+- [Python 官方文档](https://docs.python.org/3/tutorial/)
+- 本节引入标准：py3.6
+- 上一节：函数 def（）

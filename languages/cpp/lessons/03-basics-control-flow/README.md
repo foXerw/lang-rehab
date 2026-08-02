@@ -59,3 +59,9 @@ int abs_n = (n >= 0) ? n : -n;
 track run --lang cpp 03-basics-control-flow
 ```
 测试变绿即掌握。
+
+## 延伸阅读
+- [C++ 官方文档](https://en.cppreference.com/w/cpp/language/basic)
+- 本节引入标准：cpp11
+- 上一节：基本类型与 auto（）
+- 下一节：函数、参数传递、默认参数（）

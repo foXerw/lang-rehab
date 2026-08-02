@@ -38,3 +38,8 @@ track run --lang cpp 37-stdlib-containers
 ```
 
 测试变绿即掌握。
+
+## 延伸阅读
+- [C++ 官方文档](https://en.cppreference.com/w/cpp/algorithm)
+- 本节引入标准：cpp98
+- 下一节：迭代器（）

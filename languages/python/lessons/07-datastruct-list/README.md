@@ -15,3 +15,8 @@
 
 ## 动手
 补完 `sum_positive`（生成式 + sum）和 `evens`（列表推导），然后 `track run --lang python 07-datastruct-list`。
+
+## 延伸阅读
+- [Python 官方文档](https://docs.python.org/3/tutorial/datastructures.html)
+- 本节引入标准：py3.6
+- 下一节：tuple 元组（）

@@ -42,3 +42,9 @@ track run --lang cpp 49-modern-spaceship
 ```
 
 测试变绿即掌握。
+
+## 延伸阅读
+- [C++ 官方文档](https://en.cppreference.com/w/cpp/language/cpp23)
+- 本节引入标准：cpp20
+- 上一节：constexpr/consteval/constinit（）
+- 下一节：modules（）

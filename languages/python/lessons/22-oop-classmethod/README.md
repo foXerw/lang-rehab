@@ -8,3 +8,9 @@
 
 ## 动手
 补完 exercise.py，然后 `track run --lang python 22-oop-classmethod`。
+
+## 延伸阅读
+- [Python 官方文档](https://docs.python.org/3/tutorial/classes.html)
+- 本节引入标准：py3.6
+- 上一节：@property（）
+- 下一节：dataclass（）

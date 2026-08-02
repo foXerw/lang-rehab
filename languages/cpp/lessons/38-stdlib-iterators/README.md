@@ -32,3 +32,9 @@ track run --lang cpp 38-stdlib-iterators
 ```
 
 测试变绿即掌握。
+
+## 延伸阅读
+- [C++ 官方文档](https://en.cppreference.com/w/cpp/algorithm)
+- 本节引入标准：cpp98
+- 上一节：容器总览 (vector/map/unordered_map)（）
+- 下一节：<algorithm>（）

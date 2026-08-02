@@ -14,3 +14,9 @@
 
 ## 动手
 补完 swap_pair 和 first_last，然后 track run --lang python 08-datastruct-tuple。
+
+## 延伸阅读
+- [Python 官方文档](https://docs.python.org/3/tutorial/datastructures.html)
+- 本节引入标准：py3.6
+- 上一节：list 列表（）
+- 下一节：dict 字典（）

@@ -47,3 +47,9 @@ track run --lang cpp 50-modern-modules
 ```
 
 测试变绿即掌握（README 理解了模块语法与优势）。
+
+## 延伸阅读
+- [C++ 官方文档](https://en.cppreference.com/w/cpp/language/cpp23)
+- 本节引入标准：cpp20
+- 上一节：三路比较 <=>（）
+- 下一节：用 concept/ranges/模块综合重写一例（）

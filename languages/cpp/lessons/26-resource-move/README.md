@@ -44,3 +44,9 @@ track run --lang cpp 26-resource-move
 ```
 
 测试变绿即掌握。
+
+## 延伸阅读
+- [C++ 官方文档](https://en.cppreference.com/w/cpp/memory)
+- 本节引入标准：cpp11
+- 上一节：RAII（）
+- 下一节：完美转发 std::forward（）

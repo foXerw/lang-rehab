@@ -40,3 +40,9 @@ track run --lang cpp 51-modern-rewrite
 ```
 
 测试变绿即掌握。
+
+## 延伸阅读
+- [C++ 官方文档](https://en.cppreference.com/w/cpp/language/cpp23)
+- 本节引入标准：cpp20
+- 上一节：modules（）
+- 下一节：C++23 亮点 (expected/print/deducing this)（）

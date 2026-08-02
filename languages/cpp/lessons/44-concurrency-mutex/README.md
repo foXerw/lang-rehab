@@ -44,3 +44,9 @@ track run --lang cpp 44-concurrency-mutex
 ```
 
 测试变绿即掌握。
+
+## 延伸阅读
+- [C++ 官方文档](https://en.cppreference.com/w/cpp/thread)
+- 本节引入标准：cpp11
+- 上一节：thread 基础（）
+- 下一节：async / future / promise（）

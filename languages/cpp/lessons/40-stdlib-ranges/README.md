@@ -42,3 +42,9 @@ track run --lang cpp 40-stdlib-ranges
 ```
 
 测试变绿即掌握。
+
+## 延伸阅读
+- [C++ 官方文档](https://en.cppreference.com/w/cpp/algorithm)
+- 本节引入标准：cpp20
+- 上一节：<algorithm>（）
+- 下一节：optional/variant/any/tuple（）

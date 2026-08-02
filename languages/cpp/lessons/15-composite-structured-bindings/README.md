@@ -38,3 +38,8 @@ track run --lang cpp 15-composite-structured-bindings
 ```
 
 测试变绿即掌握。（测试本身演示了结构化绑定：`auto [code, msg] = make_result(42);`。）
+
+## 延伸阅读
+- [C++ 官方文档](https://en.cppreference.com/w/cpp/language/classes)
+- 本节引入标准：cpp17
+- 上一节：enum / enum class（）

@@ -22,3 +22,9 @@ power(exp=3, base=2)  # 8（关键字参数，顺序可换）
 
 ## 动手
 补完 `power`（用 `**` 幂运算）和 `safe_divide`（除零返回 None），然后 `track run --lang python 05-basics-functions`。
+
+## 延伸阅读
+- [Python 官方文档](https://docs.python.org/3/tutorial/)
+- 本节引入标准：py3.6
+- 上一节：控制流 if/for/while（）
+- 下一节：输入与输出（）

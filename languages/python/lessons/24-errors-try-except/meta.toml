@@ -1,0 +1,8 @@
+id = "py/errors/try-except"
+title = "try/except"
+track = "errors"
+order = 24
+prerequisites = ["py/oop/dataclasses"]
+introduced = "py3.6"
+tags = ["try", "except"]
+objective = "用 try/except 捕获异常。"

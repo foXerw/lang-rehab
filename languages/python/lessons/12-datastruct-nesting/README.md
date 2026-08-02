@@ -14,3 +14,8 @@
 
 ## 动手
 补完 get_names 和 flatten，然后 track run --lang python 12-datastruct-nesting。
+
+## 延伸阅读
+- [Python 官方文档](https://docs.python.org/3/tutorial/datastructures.html)
+- 本节引入标准：py3.6
+- 上一节：推导式（）

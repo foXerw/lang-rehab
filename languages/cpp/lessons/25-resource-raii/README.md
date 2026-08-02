@@ -39,3 +39,8 @@ track run --lang cpp 25-resource-raii
 ```
 
 测试变绿即掌握（体会出作用域时计数自动归零）。
+
+## 延伸阅读
+- [C++ 官方文档](https://en.cppreference.com/w/cpp/memory)
+- 本节引入标准：cpp98
+- 下一节：右值引用与移动语义（）

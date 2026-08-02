@@ -59,3 +59,9 @@ show("hi");   // 调 string 版
 track run --lang cpp 04-basics-functions
 ```
 测试变绿即掌握。
+
+## 延伸阅读
+- [C++ 官方文档](https://en.cppreference.com/w/cpp/language/basic)
+- 本节引入标准：cpp98
+- 上一节：控制流 if/for/while/range-for（）
+- 下一节：作用域与生命周期（）
