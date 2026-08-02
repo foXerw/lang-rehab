@@ -1,0 +1,8 @@
+id = "cs/basics/hello"
+title = "Hello, World 与 Console"
+track = "basics"
+order = 1
+prerequisites = []
+introduced = "cs6"
+tags = ["console", "interpolation", "basics"]
+objective = "写出第一个 C# 程序，理解 Console 与字符串插值。"

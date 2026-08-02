@@ -1,0 +1,5 @@
+name = "C#"
+std_default = "8.0"
+build_cmd = "dotnet build"
+test_cmd = "dotnet test --filter Lesson={lesson_dir} --no-build -v q"
+lesson_glob = "lessons/*/"
