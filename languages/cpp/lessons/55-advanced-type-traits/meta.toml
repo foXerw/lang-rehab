@@ -1,0 +1,8 @@
+id = "cpp/advanced/type-traits"
+title = "type traits"
+track = "advanced"
+order = 55
+prerequisites = ["cpp/advanced/sfinae"]
+introduced = "cpp11"
+tags = ["type-traits", "is-same", "is-integral", "cpp11"]
+objective = "用 type traits 在编译期查询和变换类型。"
