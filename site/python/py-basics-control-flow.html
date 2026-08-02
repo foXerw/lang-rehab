@@ -15,30 +15,41 @@
   <p class="badge-line"><span class="badge std-py36">py36</span></p>
   <h1>控制流 if/for/while</h1>
   <h2>学习目标</h2>
-<ul>
-<li>用 if/elif/else 分支、for/while 循环。</li>
-<li>用 range、enumerate 遍历。</li>
-<li>理解 break/continue。</li>
-</ul>
+<p>用分支与循环控制程序流程。</p>
 <h2>精读</h2>
-<pre><code class="language-python">for i in range(5): print(i)          # 0 1 2 3 4
-for i, v in enumerate([&quot;a&quot;,&quot;b&quot;]):    # (0,'a') (1,'b')
-if x &gt; 0: ... elif x == 0: ... else: ...
-while cond: ... break
+<p>以下是本节的参考实现（<code>example.py</code>），仔细阅读注释和代码结构：</p>
+<pre><code class="language-py"># 完整可运行示例：照着读。
+def fizzbuzz(n):
+    if n % 15 == 0: return &quot;FizzBuzz&quot;
+    if n % 3 == 0: return &quot;Fizz&quot;
+    if n % 5 == 0: return &quot;Buzz&quot;
+    return str(n)
+
+def sum_evens(limit):
+    return sum(i for i in range(limit) if i % 2 == 0)
+
+
+if __name__ == &quot;__main__&quot;:
+    for i in range(1, 6):
+        print(fizzbuzz(i))    # 1, 2, Fizz, 4, Buzz
+    print(sum_evens(10))      # 20
 </code></pre>
+<p>本节对应 Python 版本：<code>py3.6</code>。理解上述代码后，在 <code>exercise.py</code> 中按 <code>TODO</code> 提示实现相同功能。</p>
 <h2>常见坑</h2>
 <ul>
-<li><strong>range 上界不含</strong>：<code>range(5)</code> 是 0..4，不含 5。</li>
-<li><strong>for...else</strong>：<code>else</code> 在循环正常结束（非 break）时执行——不常用但易混淆。</li>
+<li>注意 <code>test</code> 文件中的<strong>边界断言</strong>——空输入、零值、负数、单元素等情况。</li>
+<li>仔细看 <code>TODO</code> 注释的提示，不要改函数签名。</li>
+<li>如果测试报错，先看错误信息定位问题，再修改 <code>exercise</code>。</li>
 </ul>
 <h2>动手</h2>
-<p>补完 <code>fizzbuzz</code>（if/elif 链）和 <code>sum_evens</code>（for + if 或 sum 生成式），然后 <code>track run --lang python 04-basics-control-flow</code>。</p>
+<p>打开 <code>exercise.py</code>，按 <code>TODO</code> 补完代码，然后：</p>
+<pre><code class="language-bash">track run --lang python 04-basics-control-flow
+</code></pre>
+<p>测试变绿即掌握。</p>
 <h2>延伸阅读</h2>
 <ul>
-<li><a href="https://docs.python.org/3/tutorial/">Python 官方文档</a></li>
-<li>本节引入标准：py3.6</li>
-<li>上一节：字符串与切片（）</li>
-<li>下一节：函数 def（）</li>
+<li><a href="https://docs.python.org/3">Python 官方文档</a></li>
+<li>本节引入版本：py3.6</li>
 </ul>
 </article>
 </body>

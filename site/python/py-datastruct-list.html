@@ -15,28 +15,36 @@
   <p class="badge-line"><span class="badge std-py36">py36</span></p>
   <h1>list 列表</h1>
   <h2>学习目标</h2>
-<ul>
-<li>掌握 list 增删查、切片、排序。</li>
-</ul>
+<p>掌握 list 的增删查、切片与排序。</p>
 <h2>精读</h2>
-<ul>
-<li><code>append/pop/insert/remove</code> 增删</li>
-<li><code>sort()/reverse()</code> 排序</li>
-<li><code>lst[1:3]</code> 切片</li>
-<li><code>x in lst</code> 成员判断</li>
-</ul>
+<p>以下是本节的参考实现（<code>example.py</code>），仔细阅读注释和代码结构：</p>
+<pre><code class="language-py">def sum_positive(lst):
+    return sum(x for x in lst if x &gt; 0)
+
+def evens(lst):
+    return [x for x in lst if x % 2 == 0]
+
+
+if __name__ == &quot;__main__&quot;:
+    print(sum_positive([-1, 2, 3, -4, 5]))
+    print(evens([1, 2, 3, 4, 5, 6]))
+</code></pre>
+<p>本节对应 Python 版本：<code>py3.6</code>。理解上述代码后，在 <code>exercise.py</code> 中按 <code>TODO</code> 提示实现相同功能。</p>
 <h2>常见坑</h2>
 <ul>
-<li><strong>可变引用</strong>：<code>b = a</code> 不是拷贝；用 <code>a.copy()</code>。</li>
-<li><strong>遍历时删除</strong>：用推导式替代。</li>
+<li>注意 <code>test</code> 文件中的<strong>边界断言</strong>——空输入、零值、负数、单元素等情况。</li>
+<li>仔细看 <code>TODO</code> 注释的提示，不要改函数签名。</li>
+<li>如果测试报错，先看错误信息定位问题，再修改 <code>exercise</code>。</li>
 </ul>
 <h2>动手</h2>
-<p>补完 <code>sum_positive</code>（生成式 + sum）和 <code>evens</code>（列表推导），然后 <code>track run --lang python 07-datastruct-list</code>。</p>
+<p>打开 <code>exercise.py</code>，按 <code>TODO</code> 补完代码，然后：</p>
+<pre><code class="language-bash">track run --lang python 07-datastruct-list
+</code></pre>
+<p>测试变绿即掌握。</p>
 <h2>延伸阅读</h2>
 <ul>
-<li><a href="https://docs.python.org/3/tutorial/datastructures.html">Python 官方文档</a></li>
-<li>本节引入标准：py3.6</li>
-<li>下一节：tuple 元组（）</li>
+<li><a href="https://docs.python.org/3">Python 官方文档</a></li>
+<li>本节引入版本：py3.6</li>
 </ul>
 </article>
 </body>

@@ -15,34 +15,39 @@
   <p class="badge-line"><span class="badge std-py36">py36</span></p>
   <h1>变量与基本类型</h1>
   <h2>学习目标</h2>
-<ul>
-<li>认识 Python 四种基本类型：int / float / str / bool。</li>
-<li>理解动态类型：变量无类型声明，值的类型决定一切。</li>
-<li>用 type() 查询类型。</li>
-</ul>
+<p>理解 Python 的基本类型与动态类型系统。</p>
 <h2>精读</h2>
-<p>Python 变量不需要声明类型——赋什么就是什么（动态类型）：</p>
-<pre><code class="language-python">x = 42          # int
-x = &quot;hello&quot;     # 同一个变量变成 str（合法！）
-type(x)         # &lt;class 'str'&gt;
-type(x).__name__  # 'str'
+<p>以下是本节的参考实现（<code>example.py</code>），仔细阅读注释和代码结构：</p>
+<pre><code class="language-py"># 完整可运行示例：照着读。
+def type_name(value):
+    t = type(value).__name__
+    if t in (&quot;int&quot;, &quot;float&quot;, &quot;str&quot;, &quot;bool&quot;):
+        return t
+    return &quot;other&quot;
+
+
+if __name__ == &quot;__main__&quot;:
+    print(type_name(42))       # int
+    print(type_name(3.14))     # float
+    print(type_name(&quot;hello&quot;))  # str
+    print(type_name(True))     # bool
 </code></pre>
-<p>四种基本类型：int（整数）、float（浮点）、str（字符串）、bool（True/False）。</p>
-<p>类型转换：<code>int("42")</code>、<code>str(42)</code>、<code>float("3.14")</code>、<code>bool(0)</code>（False）。</p>
+<p>本节对应 Python 版本：<code>py3.6</code>。理解上述代码后，在 <code>exercise.py</code> 中按 <code>TODO</code> 提示实现相同功能。</p>
 <h2>常见坑</h2>
 <ul>
-<li><strong>整数除法</strong>：<code>/</code> 返回 float（<code>7/2 == 3.5</code>），<code>//</code> 整除（<code>7//2 == 3</code>）。</li>
-<li><strong>bool 是 int 的子类</strong>：<code>True == 1</code>、<code>False == 0</code>；<code>isinstance(True, int)</code> 为 True。</li>
-<li><strong>None 不是 False</strong>：<code>None</code> 是 NoneType，不是 bool（但 <code>if None:</code> 为假）。</li>
+<li>注意 <code>test</code> 文件中的<strong>边界断言</strong>——空输入、零值、负数、单元素等情况。</li>
+<li>仔细看 <code>TODO</code> 注释的提示，不要改函数签名。</li>
+<li>如果测试报错，先看错误信息定位问题，再修改 <code>exercise</code>。</li>
 </ul>
 <h2>动手</h2>
-<p>打开 <code>exercise.py</code>，用 <code>type(value).__name__</code> 补完 <code>type_name</code>，然后 <code>track run --lang python 02-basics-types</code>。</p>
+<p>打开 <code>exercise.py</code>，按 <code>TODO</code> 补完代码，然后：</p>
+<pre><code class="language-bash">track run --lang python 02-basics-types
+</code></pre>
+<p>测试变绿即掌握。</p>
 <h2>延伸阅读</h2>
 <ul>
-<li><a href="https://docs.python.org/3/tutorial/">Python 官方文档</a></li>
-<li>本节引入标准：py3.6</li>
-<li>上一节：Hello, World 与 print（）</li>
-<li>下一节：字符串与切片（）</li>
+<li><a href="https://docs.python.org/3">Python 官方文档</a></li>
+<li>本节引入版本：py3.6</li>
 </ul>
 </article>
 </body>

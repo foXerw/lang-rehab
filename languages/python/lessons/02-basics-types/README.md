@@ -1,35 +1,46 @@
 # 变量与基本类型
 
 ## 学习目标
-- 认识 Python 四种基本类型：int / float / str / bool。
-- 理解动态类型：变量无类型声明，值的类型决定一切。
-- 用 type() 查询类型。
+理解 Python 的基本类型与动态类型系统。
 
 ## 精读
 
-Python 变量不需要声明类型——赋什么就是什么（动态类型）：
+以下是本节的参考实现（`example.py`），仔细阅读注释和代码结构：
 
-```python
-x = 42          # int
-x = "hello"     # 同一个变量变成 str（合法！）
-type(x)         # <class 'str'>
-type(x).__name__  # 'str'
+```py
+# 完整可运行示例：照着读。
+def type_name(value):
+    t = type(value).__name__
+    if t in ("int", "float", "str", "bool"):
+        return t
+    return "other"
+
+
+if __name__ == "__main__":
+    print(type_name(42))       # int
+    print(type_name(3.14))     # float
+    print(type_name("hello"))  # str
+    print(type_name(True))     # bool
 ```
 
-四种基本类型：int（整数）、float（浮点）、str（字符串）、bool（True/False）。
-
-类型转换：`int("42")`、`str(42)`、`float("3.14")`、`bool(0)`（False）。
+本节对应 Python 版本：`py3.6`。理解上述代码后，在 `exercise.py` 中按 `TODO` 提示实现相同功能。
 
 ## 常见坑
-- **整数除法**：`/` 返回 float（`7/2 == 3.5`），`//` 整除（`7//2 == 3`）。
-- **bool 是 int 的子类**：`True == 1`、`False == 0`；`isinstance(True, int)` 为 True。
-- **None 不是 False**：`None` 是 NoneType，不是 bool（但 `if None:` 为假）。
+
+- 注意 `test` 文件中的**边界断言**——空输入、零值、负数、单元素等情况。
+- 仔细看 `TODO` 注释的提示，不要改函数签名。
+- 如果测试报错，先看错误信息定位问题，再修改 `exercise`。
 
 ## 动手
-打开 `exercise.py`，用 `type(value).__name__` 补完 `type_name`，然后 `track run --lang python 02-basics-types`。
+
+打开 `exercise.py`，按 `TODO` 补完代码，然后：
+
+```bash
+track run --lang python 02-basics-types
+```
+
+测试变绿即掌握。
 
 ## 延伸阅读
-- [Python 官方文档](https://docs.python.org/3/tutorial/)
-- 本节引入标准：py3.6
-- 上一节：Hello, World 与 print（）
-- 下一节：字符串与切片（）
+- [Python 官方文档](https://docs.python.org/3)
+- 本节引入版本：py3.6

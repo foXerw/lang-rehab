@@ -1,22 +1,44 @@
 # tuple 元组
 
 ## 学习目标
-- 理解不可变性、解包、多返回值。
+掌握元组的不可变性、解包与多返回值。
 
 ## 精读
-- a, b = (1, 2) 解包
-- x, y = y, x 交换
-- return (first, last) 多返回值
+
+以下是本节的参考实现（`example.py`），仔细阅读注释和代码结构：
+
+```py
+def swap_pair(pair):
+    a, b = pair
+    return (b, a)
+
+def first_last(seq):
+    return (seq[0], seq[-1])
+
+
+if __name__ == '__main__':
+    print(swap_pair((1, 2)))
+    print(first_last([10, 20, 30]))
+```
+
+本节对应 Python 版本：`py3.6`。理解上述代码后，在 `exercise.py` 中按 `TODO` 提示实现相同功能。
 
 ## 常见坑
-- 单元素元组写 (42,) 不是 (42)。
-- 元组不可变但元素可能可变。
+
+- 注意 `test` 文件中的**边界断言**——空输入、零值、负数、单元素等情况。
+- 仔细看 `TODO` 注释的提示，不要改函数签名。
+- 如果测试报错，先看错误信息定位问题，再修改 `exercise`。
 
 ## 动手
-补完 swap_pair 和 first_last，然后 track run --lang python 08-datastruct-tuple。
+
+打开 `exercise.py`，按 `TODO` 补完代码，然后：
+
+```bash
+track run --lang python 08-datastruct-tuple
+```
+
+测试变绿即掌握。
 
 ## 延伸阅读
-- [Python 官方文档](https://docs.python.org/3/tutorial/datastructures.html)
-- 本节引入标准：py3.6
-- 上一节：list 列表（）
-- 下一节：dict 字典（）
+- [Python 官方文档](https://docs.python.org/3)
+- 本节引入版本：py3.6

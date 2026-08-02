@@ -1,27 +1,52 @@
 # 字符串与切片
 
 ## 学习目标
-- 掌握字符串切片 `[start:stop:step]`。
-- 用 f-string 格式化。
-- 用常用方法（upper/lower/split/join/strip/replace）。
+掌握字符串操作、切片、f-string 与常用方法。
 
 ## 精读
 
-**切片**：`s[::-1]` 反转、`s[1:4]` 取子串、`s[:3]` 前三个。
+以下是本节的参考实现（`example.py`），仔细阅读注释和代码结构：
 
-**f-string**：`f"Hello, {name}!"`。
+```py
+# 完整可运行示例：照着读。
+def reverse_string(s):
+    return s[::-1]   # 切片 [::-1] 反转
 
-**常用方法**：`.upper()` / `.lower()` / `.split(",")` / `",".join([...])` / `.strip()` / `.replace("a","b")`。
+def shout(s):
+    return s.upper() + "!"
+
+
+if __name__ == "__main__":
+    print(reverse_string("hello"))  # olleh
+    print(shout("hi"))              # HI!
+
+    # 字符串常用操作
+    name = "Ada"
+    print(name.upper())              # ADA
+    print(name.lower())              # ada
+    print(name * 3)                  # AdaAdaAda
+    print(f"Hello, {name}!")         # Hello, Ada!
+    print("a,b,c".split(","))        # ['a', 'b', 'c']
+```
+
+本节对应 Python 版本：`py3.6`。理解上述代码后，在 `exercise.py` 中按 `TODO` 提示实现相同功能。
 
 ## 常见坑
-- **字符串不可变**：`s.upper()` 返回新字符串，不改原 s。
-- **split 空串**：`"".split()` 返回 `[]`，但 `"".split(" ")` 返回 `[""]`。
+
+- 注意 `test` 文件中的**边界断言**——空输入、零值、负数、单元素等情况。
+- 仔细看 `TODO` 注释的提示，不要改函数签名。
+- 如果测试报错，先看错误信息定位问题，再修改 `exercise`。
 
 ## 动手
-补完 `reverse_string`（用切片 `[::-1]`）和 `shout`（用 `.upper() + "!"`），然后 `track run --lang python 03-basics-strings`。
+
+打开 `exercise.py`，按 `TODO` 补完代码，然后：
+
+```bash
+track run --lang python 03-basics-strings
+```
+
+测试变绿即掌握。
 
 ## 延伸阅读
-- [Python 官方文档](https://docs.python.org/3/tutorial/)
-- 本节引入标准：py3.6
-- 上一节：变量与基本类型（）
-- 下一节：控制流 if/for/while（）
+- [Python 官方文档](https://docs.python.org/3)
+- 本节引入版本：py3.6

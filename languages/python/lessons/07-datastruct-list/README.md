@@ -1,22 +1,43 @@
 # list 列表
 
 ## 学习目标
-- 掌握 list 增删查、切片、排序。
+掌握 list 的增删查、切片与排序。
 
 ## 精读
-- `append/pop/insert/remove` 增删
-- `sort()/reverse()` 排序
-- `lst[1:3]` 切片
-- `x in lst` 成员判断
+
+以下是本节的参考实现（`example.py`），仔细阅读注释和代码结构：
+
+```py
+def sum_positive(lst):
+    return sum(x for x in lst if x > 0)
+
+def evens(lst):
+    return [x for x in lst if x % 2 == 0]
+
+
+if __name__ == "__main__":
+    print(sum_positive([-1, 2, 3, -4, 5]))
+    print(evens([1, 2, 3, 4, 5, 6]))
+```
+
+本节对应 Python 版本：`py3.6`。理解上述代码后，在 `exercise.py` 中按 `TODO` 提示实现相同功能。
 
 ## 常见坑
-- **可变引用**：`b = a` 不是拷贝；用 `a.copy()`。
-- **遍历时删除**：用推导式替代。
+
+- 注意 `test` 文件中的**边界断言**——空输入、零值、负数、单元素等情况。
+- 仔细看 `TODO` 注释的提示，不要改函数签名。
+- 如果测试报错，先看错误信息定位问题，再修改 `exercise`。
 
 ## 动手
-补完 `sum_positive`（生成式 + sum）和 `evens`（列表推导），然后 `track run --lang python 07-datastruct-list`。
+
+打开 `exercise.py`，按 `TODO` 补完代码，然后：
+
+```bash
+track run --lang python 07-datastruct-list
+```
+
+测试变绿即掌握。
 
 ## 延伸阅读
-- [Python 官方文档](https://docs.python.org/3/tutorial/datastructures.html)
-- 本节引入标准：py3.6
-- 下一节：tuple 元组（）
+- [Python 官方文档](https://docs.python.org/3)
+- 本节引入版本：py3.6

@@ -15,28 +15,36 @@
   <p class="badge-line"><span class="badge std-py36">py36</span></p>
   <h1>推导式</h1>
   <h2>学习目标</h2>
-<ul>
-<li>用 [expr for x in iter if cond] 列表推导、{k:v for ...} 字典推导。</li>
-</ul>
+<p>用推导式简洁地创建列表/字典。</p>
 <h2>精读</h2>
-<ul>
-<li>[x**2 for x in range(5)] 列表推导</li>
-<li>[x for x in lst if x &gt; 0] 带条件</li>
-<li>{c: s.count(c) for c in set(s)} 字典推导</li>
-</ul>
+<p>以下是本节的参考实现（<code>example.py</code>），仔细阅读注释和代码结构：</p>
+<pre><code class="language-py">def squares(n):
+    return [i ** 2 for i in range(n)]
+
+def char_counts(s):
+    return {c: s.count(c) for c in set(s)}
+
+
+if __name__ == '__main__':
+    print(squares(5))
+    print(char_counts('aab'))
+</code></pre>
+<p>本节对应 Python 版本：<code>py3.6</code>。理解上述代码后，在 <code>exercise.py</code> 中按 <code>TODO</code> 提示实现相同功能。</p>
 <h2>常见坑</h2>
 <ul>
-<li>嵌套过深不如 for 循环。</li>
-<li>(x for x in ...) 生成器表达式是惰性的。</li>
+<li>注意 <code>test</code> 文件中的<strong>边界断言</strong>——空输入、零值、负数、单元素等情况。</li>
+<li>仔细看 <code>TODO</code> 注释的提示，不要改函数签名。</li>
+<li>如果测试报错，先看错误信息定位问题，再修改 <code>exercise</code>。</li>
 </ul>
 <h2>动手</h2>
-<p>补完 squares 和 char_counts，然后 track run --lang python 11-datastruct-comprehensions。</p>
+<p>打开 <code>exercise.py</code>，按 <code>TODO</code> 补完代码，然后：</p>
+<pre><code class="language-bash">track run --lang python 11-datastruct-comprehensions
+</code></pre>
+<p>测试变绿即掌握。</p>
 <h2>延伸阅读</h2>
 <ul>
-<li><a href="https://docs.python.org/3/tutorial/datastructures.html">Python 官方文档</a></li>
-<li>本节引入标准：py3.6</li>
-<li>上一节：set 集合（）</li>
-<li>下一节：嵌套数据结构（）</li>
+<li><a href="https://docs.python.org/3">Python 官方文档</a></li>
+<li>本节引入版本：py3.6</li>
 </ul>
 </article>
 </body>

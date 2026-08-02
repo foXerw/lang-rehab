@@ -17,15 +17,27 @@
   <h2>学习目标</h2>
 <p>用 path 模块。</p>
 <h2>精读</h2>
-<p>见 <code>example.js</code> 中的参考实现，对照 <code>exercise.js</code> 的 TODO 补完。</p>
-<p>本节对应 JavaScript 版本：<code>es2015</code>。</p>
+<p>以下是本节的参考实现（<code>example.js</code>），仔细阅读注释和代码结构：</p>
+<pre><code class="language-js">const path = require(&quot;path&quot;); function getExt(f) { return path.extname(f); }
+module.exports = { getExt };
+</code></pre>
+<p>本节对应 JavaScript 版本：<code>es2015</code>。理解上述代码后，在 <code>exercise.js</code> 中按 <code>TODO</code> 提示实现相同功能。</p>
 <h2>常见坑</h2>
-<p>仔细看 <code>test</code> 文件中的断言——边界情况（空输入、零值、负数等）是练习的重点。</p>
+<ul>
+<li>注意 <code>test</code> 文件中的<strong>边界断言</strong>——空输入、零值、负数、单元素等情况。</li>
+<li>仔细看 <code>TODO</code> 注释的提示，不要改函数签名。</li>
+<li>如果测试报错，先看错误信息定位问题，再修改 <code>exercise</code>。</li>
+</ul>
 <h2>动手</h2>
-<p>补完 <code>exercise.js</code> 中的 TODO，然后：</p>
+<p>打开 <code>exercise.js</code>，按 <code>TODO</code> 补完代码，然后：</p>
 <pre><code class="language-bash">track run --lang javascript 36-node-path
 </code></pre>
 <p>测试变绿即掌握。</p>
+<h2>延伸阅读</h2>
+<ul>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript">JavaScript 官方文档</a></li>
+<li>本节引入版本：es2015</li>
+</ul>
 </article>
 </body>
 </html>

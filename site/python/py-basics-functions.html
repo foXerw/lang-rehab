@@ -15,31 +15,40 @@
   <p class="badge-line"><span class="badge std-py36">py36</span></p>
   <h1>函数 def</h1>
   <h2>学习目标</h2>
-<ul>
-<li>用 def 定义函数。</li>
-<li>用默认参数（<code>exp=2</code>）和关键字参数（<code>power(exp=3, base=2)</code>）。</li>
-<li>理解 return 与 None。</li>
-</ul>
+<p>定义函数，用默认参数与关键字参数。</p>
 <h2>精读</h2>
-<pre><code class="language-python">def power(base, exp=2): return base ** exp   # 默认参数
-power(5)          # 25（exp 用默认）
-power(2, 3)       # 8
-power(exp=3, base=2)  # 8（关键字参数，顺序可换）
+<p>以下是本节的参考实现（<code>example.py</code>），仔细阅读注释和代码结构：</p>
+<pre><code class="language-py"># 完整可运行示例：照着读。
+def power(base, exp=2):
+    return base ** exp           # ** 是幂运算
+
+def safe_divide(a, b):
+    if b == 0: return None
+    return a / b
+
+
+if __name__ == &quot;__main__&quot;:
+    print(power(2, 3))      # 8
+    print(power(5))         # 25（默认 exp=2）
+    print(safe_divide(10, 2))  # 5.0
+    print(safe_divide(10, 0))  # None
 </code></pre>
-<p>无 return 的函数返回 None。</p>
+<p>本节对应 Python 版本：<code>py3.6</code>。理解上述代码后，在 <code>exercise.py</code> 中按 <code>TODO</code> 提示实现相同功能。</p>
 <h2>常见坑</h2>
 <ul>
-<li><strong>默认参数可变对象</strong>：<code>def f(x=[])</code> 共享同一个 list——用 <code>x=None</code> + 内部 <code>x = [] or []</code>。</li>
-<li><strong>关键字参数必须在位置参数后</strong>：<code>f(1, b=2)</code> 合法；<code>f(b=2, 1)</code> 语法错误。</li>
+<li>注意 <code>test</code> 文件中的<strong>边界断言</strong>——空输入、零值、负数、单元素等情况。</li>
+<li>仔细看 <code>TODO</code> 注释的提示，不要改函数签名。</li>
+<li>如果测试报错，先看错误信息定位问题，再修改 <code>exercise</code>。</li>
 </ul>
 <h2>动手</h2>
-<p>补完 <code>power</code>（用 <code>**</code> 幂运算）和 <code>safe_divide</code>（除零返回 None），然后 <code>track run --lang python 05-basics-functions</code>。</p>
+<p>打开 <code>exercise.py</code>，按 <code>TODO</code> 补完代码，然后：</p>
+<pre><code class="language-bash">track run --lang python 05-basics-functions
+</code></pre>
+<p>测试变绿即掌握。</p>
 <h2>延伸阅读</h2>
 <ul>
-<li><a href="https://docs.python.org/3/tutorial/">Python 官方文档</a></li>
-<li>本节引入标准：py3.6</li>
-<li>上一节：控制流 if/for/while（）</li>
-<li>下一节：输入与输出（）</li>
+<li><a href="https://docs.python.org/3">Python 官方文档</a></li>
+<li>本节引入版本：py3.6</li>
 </ul>
 </article>
 </body>

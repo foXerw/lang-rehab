@@ -1,30 +1,47 @@
 # 函数 def
 
 ## 学习目标
-- 用 def 定义函数。
-- 用默认参数（`exp=2`）和关键字参数（`power(exp=3, base=2)`）。
-- 理解 return 与 None。
+定义函数，用默认参数与关键字参数。
 
 ## 精读
 
-```python
-def power(base, exp=2): return base ** exp   # 默认参数
-power(5)          # 25（exp 用默认）
-power(2, 3)       # 8
-power(exp=3, base=2)  # 8（关键字参数，顺序可换）
+以下是本节的参考实现（`example.py`），仔细阅读注释和代码结构：
+
+```py
+# 完整可运行示例：照着读。
+def power(base, exp=2):
+    return base ** exp           # ** 是幂运算
+
+def safe_divide(a, b):
+    if b == 0: return None
+    return a / b
+
+
+if __name__ == "__main__":
+    print(power(2, 3))      # 8
+    print(power(5))         # 25（默认 exp=2）
+    print(safe_divide(10, 2))  # 5.0
+    print(safe_divide(10, 0))  # None
 ```
 
-无 return 的函数返回 None。
+本节对应 Python 版本：`py3.6`。理解上述代码后，在 `exercise.py` 中按 `TODO` 提示实现相同功能。
 
 ## 常见坑
-- **默认参数可变对象**：`def f(x=[])` 共享同一个 list——用 `x=None` + 内部 `x = [] or []`。
-- **关键字参数必须在位置参数后**：`f(1, b=2)` 合法；`f(b=2, 1)` 语法错误。
+
+- 注意 `test` 文件中的**边界断言**——空输入、零值、负数、单元素等情况。
+- 仔细看 `TODO` 注释的提示，不要改函数签名。
+- 如果测试报错，先看错误信息定位问题，再修改 `exercise`。
 
 ## 动手
-补完 `power`（用 `**` 幂运算）和 `safe_divide`（除零返回 None），然后 `track run --lang python 05-basics-functions`。
+
+打开 `exercise.py`，按 `TODO` 补完代码，然后：
+
+```bash
+track run --lang python 05-basics-functions
+```
+
+测试变绿即掌握。
 
 ## 延伸阅读
-- [Python 官方文档](https://docs.python.org/3/tutorial/)
-- 本节引入标准：py3.6
-- 上一节：控制流 if/for/while（）
-- 下一节：输入与输出（）
+- [Python 官方文档](https://docs.python.org/3)
+- 本节引入版本：py3.6

@@ -1,29 +1,50 @@
 # 输入与输出
 
 ## 学习目标
-- 用 print 格式化输出（f-string / sep / end）。
-- 用 input() 读用户输入。
-- 用 with open() 读写文件。
+用 print 格式化输出、读写文件。
 
 ## 精读
 
-```python
-print("Hello", "World", sep=", ")   # Hello, World
-print("no newline", end="")         # 不换行
-name = input("Name? ")              # 读一行
-with open("f.txt", "w") as f: f.write("hi")   # 写文件
-with open("f.txt", "r") as f: text = f.read() # 读文件
+以下是本节的参考实现（`example.py`），仔细阅读注释和代码结构：
+
+```py
+# 完整可运行示例：照着读。
+def format_temperature(celsius):
+    f = celsius * 9 // 5 + 32
+    return f"{celsius}°C = {f}°F"
+
+def word_count(text):
+    return len(text.split()) if text.strip() else 0
+
+
+if __name__ == "__main__":
+    print(format_temperature(0))     # 0°C = 32°F
+    print(format_temperature(100))   # 100°C = 212°F
+    print(word_count("hello world python"))  # 3
+
+    # 文件读写（with 语句自动关闭）
+    # with open("test.txt", "w") as f: f.write("hello")
+    # with open("test.txt", "r") as f: print(f.read())
 ```
 
+本节对应 Python 版本：`py3.6`。理解上述代码后，在 `exercise.py` 中按 `TODO` 提示实现相同功能。
+
 ## 常见坑
-- **input 返回 str**：`age = input()` → age 是字符串；要 int 用 `int(input())`。
-- **with 自动关闭**：用 `with open(...)` 不用 `close()`——即使异常也关闭。
-- **编码**：读写中文文件加 `encoding="utf-8"`。
+
+- 注意 `test` 文件中的**边界断言**——空输入、零值、负数、单元素等情况。
+- 仔细看 `TODO` 注释的提示，不要改函数签名。
+- 如果测试报错，先看错误信息定位问题，再修改 `exercise`。
 
 ## 动手
-补完 `format_temperature`（f-string）和 `word_count`（`.split()`），然后 `track run --lang python 06-basics-input-output`。
+
+打开 `exercise.py`，按 `TODO` 补完代码，然后：
+
+```bash
+track run --lang python 06-basics-input-output
+```
+
+测试变绿即掌握。
 
 ## 延伸阅读
-- [Python 官方文档](https://docs.python.org/3/tutorial/)
-- 本节引入标准：py3.6
-- 上一节：函数 def（）
+- [Python 官方文档](https://docs.python.org/3)
+- 本节引入版本：py3.6

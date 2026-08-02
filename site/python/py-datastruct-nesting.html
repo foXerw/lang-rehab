@@ -15,27 +15,36 @@
   <p class="badge-line"><span class="badge std-py36">py36</span></p>
   <h1>嵌套数据结构</h1>
   <h2>学习目标</h2>
-<ul>
-<li>操作 list of dict、矩阵、嵌套遍历。</li>
-</ul>
+<p>操作嵌套数据结构。</p>
 <h2>精读</h2>
-<ul>
-<li>[p[name] for p in people] 提取嵌套值</li>
-<li>[x for row in matrix for x in row] 展平二维</li>
-<li>data[users][0][name] 深层访问</li>
-</ul>
+<p>以下是本节的参考实现（<code>example.py</code>），仔细阅读注释和代码结构：</p>
+<pre><code class="language-py">def get_names(people):
+    return [p['name'] for p in people]
+
+def flatten(matrix):
+    return [x for row in matrix for x in row]
+
+
+if __name__ == '__main__':
+    print(get_names([{'name': 'Ada'}, {'name': 'Linus'}]))
+    print(flatten([[1, 2], [3, 4]]))
+</code></pre>
+<p>本节对应 Python 版本：<code>py3.6</code>。理解上述代码后，在 <code>exercise.py</code> 中按 <code>TODO</code> 提示实现相同功能。</p>
 <h2>常见坑</h2>
 <ul>
-<li>浅拷贝只复制一层；嵌套用 copy.deepcopy()。</li>
-<li>双重推导：外层 for 在前、内层 for 在后。</li>
+<li>注意 <code>test</code> 文件中的<strong>边界断言</strong>——空输入、零值、负数、单元素等情况。</li>
+<li>仔细看 <code>TODO</code> 注释的提示，不要改函数签名。</li>
+<li>如果测试报错，先看错误信息定位问题，再修改 <code>exercise</code>。</li>
 </ul>
 <h2>动手</h2>
-<p>补完 get_names 和 flatten，然后 track run --lang python 12-datastruct-nesting。</p>
+<p>打开 <code>exercise.py</code>，按 <code>TODO</code> 补完代码，然后：</p>
+<pre><code class="language-bash">track run --lang python 12-datastruct-nesting
+</code></pre>
+<p>测试变绿即掌握。</p>
 <h2>延伸阅读</h2>
 <ul>
-<li><a href="https://docs.python.org/3/tutorial/datastructures.html">Python 官方文档</a></li>
-<li>本节引入标准：py3.6</li>
-<li>上一节：推导式（）</li>
+<li><a href="https://docs.python.org/3">Python 官方文档</a></li>
+<li>本节引入版本：py3.6</li>
 </ul>
 </article>
 </body>
