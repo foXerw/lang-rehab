@@ -1,0 +1,8 @@
+id = "py/datastruct/tuple"
+title = "tuple 元组"
+track = "datastruct"
+order = 8
+prerequisites = ["py/datastruct/list"]
+introduced = "py3.6"
+tags = ["tuple", "unpack", "immutable"]
+objective = "掌握元组的不可变性、解包与多返回值。"

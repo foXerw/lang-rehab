@@ -1,0 +1,8 @@
+id = "py/datastruct/set"
+title = "set 集合"
+track = "datastruct"
+order = 10
+prerequisites = ["py/datastruct/dict"]
+introduced = "py3.6"
+tags = ["set", "union", "intersection", "unique"]
+objective = "掌握集合的运算与去重。"

@@ -1,0 +1,8 @@
+id = "py/datastruct/nesting"
+title = "嵌套数据结构"
+track = "datastruct"
+order = 12
+prerequisites = ["py/datastruct/comprehensions"]
+introduced = "py3.6"
+tags = ["nesting", "matrix", "json"]
+objective = "操作嵌套数据结构。"

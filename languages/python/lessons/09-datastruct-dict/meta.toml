@@ -1,0 +1,8 @@
+id = "py/datastruct/dict"
+title = "dict 字典"
+track = "datastruct"
+order = 9
+prerequisites = ["py/datastruct/list"]
+introduced = "py3.6"
+tags = ["dict", "keys", "values", "merge"]
+objective = "掌握字典的增删查与合并。"

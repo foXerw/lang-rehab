@@ -1,0 +1,8 @@
+id = "py/datastruct/comprehensions"
+title = "推导式"
+track = "datastruct"
+order = 11
+prerequisites = ["py/datastruct/set"]
+introduced = "py3.6"
+tags = ["comprehension", "list", "dict"]
+objective = "用推导式简洁地创建列表/字典。"

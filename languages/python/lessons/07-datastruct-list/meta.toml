@@ -1,0 +1,8 @@
+id = "py/datastruct/list"
+title = "list 列表"
+track = "datastruct"
+order = 7
+prerequisites = ["py/basics/input-output"]
+introduced = "py3.6"
+tags = ["list", "append", "slice", "sort"]
+objective = "掌握 list 的增删查、切片与排序。"
