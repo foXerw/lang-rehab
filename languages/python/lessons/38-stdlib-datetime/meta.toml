@@ -1,0 +1,8 @@
+id = "py/stdlib/datetime"
+title = "datetime"
+track = "stdlib"
+order = 38
+prerequisites = ["py/stdlib/collections"]
+introduced = "py3.6"
+tags = ["datetime", "date"]
+objective = "用 datetime。"

@@ -1,0 +1,8 @@
+id = "py/concurrency/multiprocessing"
+title = "multiprocessing"
+track = "concurrency"
+order = 42
+prerequisites = ["py/concurrency/threading"]
+introduced = "py3.6"
+tags = ["multiprocessing", "Pool"]
+objective = "理解多进程。"

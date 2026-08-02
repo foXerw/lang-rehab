@@ -1,0 +1,8 @@
+id = "py/stdlib/os-sys"
+title = "os/sys"
+track = "stdlib"
+order = 40
+prerequisites = ["py/stdlib/json"]
+introduced = "py3.6"
+tags = ["os", "sys", "environ"]
+objective = "用 os/sys。"

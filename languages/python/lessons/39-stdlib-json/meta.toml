@@ -1,0 +1,8 @@
+id = "py/stdlib/json"
+title = "json"
+track = "stdlib"
+order = 39
+prerequisites = ["py/stdlib/datetime"]
+introduced = "py3.6"
+tags = ["json", "loads", "dumps"]
+objective = "用 json 序列化。"

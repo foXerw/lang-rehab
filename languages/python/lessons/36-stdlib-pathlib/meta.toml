@@ -1,0 +1,8 @@
+id = "py/stdlib/pathlib"
+title = "pathlib"
+track = "stdlib"
+order = 36
+prerequisites = ["py/functional/typing-basics"]
+introduced = "py3.6"
+tags = ["pathlib", "Path"]
+objective = "用 pathlib 操作路径。"

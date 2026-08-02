@@ -1,0 +1,8 @@
+id = "py/concurrency/concurrent-futures"
+title = "concurrent.futures"
+track = "concurrency"
+order = 44
+prerequisites = ["py/concurrency/asyncio"]
+introduced = "py3.6"
+tags = ["ThreadPoolExecutor"]
+objective = "用 ThreadPoolExecutor。"

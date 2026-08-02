@@ -1,0 +1,8 @@
+id = "py/concurrency/threading"
+title = "threading"
+track = "concurrency"
+order = 41
+prerequisites = ["py/stdlib/os-sys"]
+introduced = "py3.6"
+tags = ["threading", "Lock"]
+objective = "用 threading。"

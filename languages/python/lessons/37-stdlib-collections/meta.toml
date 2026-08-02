@@ -1,0 +1,8 @@
+id = "py/stdlib/collections"
+title = "collections"
+track = "stdlib"
+order = 37
+prerequisites = ["py/stdlib/pathlib"]
+introduced = "py3.6"
+tags = ["Counter", "defaultdict"]
+objective = "用 collections.Counter。"

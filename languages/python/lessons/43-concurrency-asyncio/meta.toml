@@ -1,0 +1,8 @@
+id = "py/concurrency/asyncio"
+title = "asyncio"
+track = "concurrency"
+order = 43
+prerequisites = ["py/concurrency/multiprocessing"]
+introduced = "py3.5"
+tags = ["async", "await"]
+objective = "用 async/await。"
