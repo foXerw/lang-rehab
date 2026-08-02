@@ -1,0 +1,8 @@
+id = "py/oop/dataclasses"
+title = "dataclass"
+track = "oop"
+order = 23
+prerequisites = ["py/oop/classmethod"]
+introduced = "py3.7"
+tags = ["dataclass", "auto-init"]
+objective = "用 @dataclass 简化数据类。"

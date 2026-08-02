@@ -1,0 +1,8 @@
+id = "py/oop/inheritance"
+title = "继承"
+track = "oop"
+order = 19
+prerequisites = ["py/oop/class-basics"]
+introduced = "py3.6"
+tags = ["inheritance", "super"]
+objective = "用继承表达 IS-A。"

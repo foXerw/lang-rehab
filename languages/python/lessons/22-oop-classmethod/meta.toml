@@ -1,0 +1,8 @@
+id = "py/oop/classmethod"
+title = "类方法与静态方法"
+track = "oop"
+order = 22
+prerequisites = ["py/oop/properties"]
+introduced = "py3.6"
+tags = ["classmethod", "staticmethod"]
+objective = "用 @classmethod/@staticmethod。"

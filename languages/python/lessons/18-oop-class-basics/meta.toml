@@ -1,0 +1,8 @@
+id = "py/oop/class-basics"
+title = "class 基础"
+track = "oop"
+order = 18
+prerequisites = ["py/funcs/generators"]
+introduced = "py3.6"
+tags = ["class", "init", "self"]
+objective = "用 class 定义类、__init__、实例方法。"

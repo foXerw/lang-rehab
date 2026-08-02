@@ -1,0 +1,8 @@
+id = "py/oop/properties"
+title = "@property"
+track = "oop"
+order = 21
+prerequisites = ["py/oop/dunder-methods"]
+introduced = "py3.6"
+tags = ["property", "getter"]
+objective = "用 @property 定义计算属性。"

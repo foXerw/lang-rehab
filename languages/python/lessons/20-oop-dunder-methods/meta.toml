@@ -1,0 +1,8 @@
+id = "py/oop/dunder-methods"
+title = "魔法方法"
+track = "oop"
+order = 20
+prerequisites = ["py/oop/class-basics"]
+introduced = "py3.6"
+tags = ["dunder", "str", "len"]
+objective = "用 __str__/__len__ 自定义行为。"
