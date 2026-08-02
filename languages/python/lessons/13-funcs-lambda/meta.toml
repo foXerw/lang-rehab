@@ -1,0 +1,8 @@
+id = "py/funcs/lambda"
+title = "lambda 匿名函数"
+track = "funcs"
+order = 13
+prerequisites = ["py/datastruct/nesting"]
+introduced = "py3.6"
+tags = ["lambda", "sorted", "key"]
+objective = "用 lambda 写一行函数，配合 sorted/key。"

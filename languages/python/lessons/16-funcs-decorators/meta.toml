@@ -1,0 +1,8 @@
+id = "py/funcs/decorators"
+title = "装饰器"
+track = "funcs"
+order = 16
+prerequisites = ["py/funcs/closures"]
+introduced = "py3.6"
+tags = ["decorator", "wraps", "functools"]
+objective = "用装饰器增强函数行为。"

@@ -1,0 +1,8 @@
+id = "py/funcs/generators"
+title = "生成器"
+track = "funcs"
+order = 17
+prerequisites = ["py/funcs/decorators"]
+introduced = "py3.6"
+tags = ["generator", "yield", "lazy"]
+objective = "用 yield 写惰性生成器。"

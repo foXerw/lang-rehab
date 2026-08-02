@@ -1,0 +1,8 @@
+id = "py/funcs/closures"
+title = "闭包与作用域"
+track = "funcs"
+order = 15
+prerequisites = ["py/funcs/args-kwargs"]
+introduced = "py3.6"
+tags = ["closure", "scope", "LEGB"]
+objective = "理解闭包：函数捕获外部变量。"

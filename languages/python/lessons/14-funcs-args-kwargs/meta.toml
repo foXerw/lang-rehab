@@ -1,0 +1,8 @@
+id = "py/funcs/args-kwargs"
+title = "*args 与 **kwargs"
+track = "funcs"
+order = 14
+prerequisites = ["py/funcs/lambda"]
+introduced = "py3.6"
+tags = ["args", "kwargs", "variadic"]
+objective = "用 *args/**kwargs 接收可变参数。"
