@@ -14,7 +14,57 @@
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-na">na</span></p>
   <h1>工具链: CMake/clang-tidy/sanitizers/gdb</h1>
-  <p class="planned">🔒 此特性尚未编写课程（规划中）。</p><p><a href="../cpp.html">← 返回特性目录</a></p>
+  <h2>学习目标</h2>
+<ul>
+<li>了解 C++ 工程的工具链：构建（CMake）、静态分析（clang-tidy）、动态检测（sanitizers）、调试（gdb/LLDB）。</li>
+</ul>
+<h2>精读</h2>
+<h3>CMake（构建系统）</h3>
+<p>跨平台构建配置。本项目用它配置编译器、标准、依赖：</p>
+<pre><code class="language-cmake">cmake_minimum_required(VERSION 3.20)
+project(my_app CXX)
+set(CMAKE_CXX_STANDARD 20)
+add_executable(my_app main.cpp)
+</code></pre>
+<h3>Sanitizers（动态 UB 检测）</h3>
+<p>编译时加 <code>-fsanitize=</code>，运行时检测 UB：</p>
+<table>
+<thead>
+<tr>
+<th>Sanitizer</th>
+<th>检测</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-fsanitize=address</code></td>
+<td>越界、use-after-free、泄漏</td>
+</tr>
+<tr>
+<td><code>-fsanitize=undefined</code></td>
+<td>有符号溢出、空指针、除零</td>
+</tr>
+<tr>
+<td><code>-fsanitize=thread</code></td>
+<td>数据竞争</td>
+</tr>
+</tbody>
+</table>
+<h3>clang-tidy（静态分析）</h3>
+<p>不需要运行就能检查代码风格、bug、现代化（"用 <code>nullptr</code> 替代 <code>NULL</code>"、"用 <code>override</code>"）。</p>
+<h3>gdb / LLDB（调试器）</h3>
+<p>断点、单步、查看变量、栈回溯。</p>
+<h2>常见坑</h2>
+<ul>
+<li><strong>Sanitizers 有开销</strong>：AddressSanitizer 约 2x 内存 + 减速；只在 Debug/测试时开。</li>
+<li><strong>Release 优化掩盖 UB</strong>：Debug 能跑但 Release 崩溃 → 多半是 UB；用 sanitizers 抓。</li>
+<li><strong>工具链是"安全网"</strong>：它们不替代正确的编码习惯，但能帮你抓遗漏。</li>
+</ul>
+<h2>动手</h2>
+<p>打开 <code>exercise.cpp</code>，按 <code>// TODO</code> 补完 <code>safe_divide</code>（除零保护），然后：</p>
+<pre><code class="language-bash">track run --lang cpp 57-advanced-toolchain
+</code></pre>
+<p>测试变绿即掌握。</p>
 </article>
 </body>
 </html>

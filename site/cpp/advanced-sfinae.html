@@ -14,7 +14,37 @@
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-cpp17">cpp17</span></p>
   <h1>SFINAE 与 if constexpr</h1>
-  <p class="planned">🔒 此特性尚未编写课程（规划中）。</p><p><a href="../cpp.html">← 返回特性目录</a></p>
+  <h2>学习目标</h2>
+<ul>
+<li>用 <code>if constexpr</code>（C++17）在编译期按类型分支——比经典 SFINAE 更简洁。</li>
+<li>认识 SFINAE（替换失败不是错误）与 <code>std::enable_if</code>。</li>
+</ul>
+<h2>精读</h2>
+<p><strong>if constexpr</strong>：条件在编译期求值；false 分支的代码<strong>不编译</strong>（不会报类型错误）。</p>
+<pre><code class="language-cpp">template &lt;typename T&gt;
+std::string describe() {
+    if constexpr (std::is_integral_v&lt;T&gt;) return &quot;integral&quot;;
+    else return &quot;other&quot;;
+}
+describe&lt;int&gt;();      // &quot;integral&quot;
+describe&lt;double&gt;();   // &quot;other&quot;
+</code></pre>
+<p><strong>经典 SFINAE</strong>（替换失败不是错误）：用 <code>std::enable_if</code> 在模板参数上做条件——编译器匹配失败时静默跳过，不报错。</p>
+<pre><code class="language-cpp">template &lt;typename T, typename = std::enable_if_t&lt;std::is_integral_v&lt;T&gt;&gt;&gt;
+T doubled(T x) { return x * 2; }   // 只对整数类型有效
+</code></pre>
+<p><code>if constexpr</code> 比 SFINAE 简洁得多：一个函数体搞定，不用拆重载/特化。</p>
+<h2>常见坑</h2>
+<ul>
+<li><strong>SFINAE 复杂、错误信息难读</strong>：经典 SFINAE 的报错几百行；concepts（C++20）和 <code>if constexpr</code> 是更好的替代。</li>
+<li><strong>if constexpr 仍是编译期</strong>：条件必须是常量表达式（类型 traits 返回 <code>bool</code>）。</li>
+<li><strong>false 分支必须编译通过或被丢弃</strong>：<code>if constexpr</code> 的 false 分支不编译，所以可以放类型不安全的代码（仅对 true 分支的 T 才编译）。</li>
+</ul>
+<h2>动手</h2>
+<p>打开 <code>exercise.cpp</code>，按 <code>// TODO</code> 用 <code>if constexpr + is_integral_v</code> 分支，然后：</p>
+<pre><code class="language-bash">track run --lang cpp 54-advanced-sfinae
+</code></pre>
+<p>测试变绿即掌握。</p>
 </article>
 </body>
 </html>

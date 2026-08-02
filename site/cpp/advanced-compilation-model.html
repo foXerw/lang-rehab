@@ -14,7 +14,45 @@
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-cpp98">cpp98</span></p>
   <h1>编译模型 / ODR / 头文件</h1>
-  <p class="planned">🔒 此特性尚未编写课程（规划中）。</p><p><a href="../cpp.html">← 返回特性目录</a></p>
+  <h2>学习目标</h2>
+<ul>
+<li>理解 C++ 的<strong>编译模型</strong>：预处理 → 编译（翻译单元）→ 链接。</li>
+<li>理解 <strong>ODR</strong>（一次定义规则）与 <code>inline</code> 的角色。</li>
+<li>理解头文件包含、include guard、前向声明。</li>
+</ul>
+<h2>精读</h2>
+<h3>编译三步</h3>
+<ol>
+<li><strong>预处理</strong>：展开 <code>#include</code>（把头文件文本插入）、展开宏。</li>
+<li><strong>编译</strong>：每个 <code>.cpp</code>（<strong>翻译单元 TU</strong>）独立编译为一个目标文件（<code>.o</code>/<code>.obj</code>）。</li>
+<li><strong>链接</strong>：合并所有目标文件 + 库 → 可执行文件；解析跨 TU 的符号引用。</li>
+</ol>
+<h3>ODR（一次定义规则）</h3>
+<p>每个非 inline 函数 / 非 inline 变量在整个程序中<strong>只能定义一次</strong>。违反 → 链接错误（重复定义）。</p>
+<p><code>inline</code> 放松了 ODR：允许多个翻译单元各有一份<strong>完全相同</strong>的定义，链接器去重。</p>
+<h3>头文件与 include guard</h3>
+<pre><code class="language-cpp">// math.h
+#pragma once            // 或 #ifndef MATH_H / #define MATH_H / #endif
+inline int square(int x) { return x * x; }   // inline：多 TU 包含不违反 ODR
+int add(int, int);                              // 声明（定义在 .cpp）
+</code></pre>
+<h3>链接性</h3>
+<ul>
+<li><strong>外部链接</strong>（默认）：跨 TU 可见，其他 TU 能链接到。</li>
+<li><strong>内部链接</strong>（<code>static</code>/匿名 namespace）：仅在当前 TU 可见。</li>
+<li><strong>无链接</strong>：局部变量。</li>
+</ul>
+<h2>常见坑</h2>
+<ul>
+<li><strong>头文件里定义非 inline 函数 → 重复定义</strong>：多个 TU 包含该头文件时链接器报错。放声明在 <code>.h</code>、定义在 <code>.cpp</code>，或用 <code>inline</code>。</li>
+<li><strong>模板不受 ODR 限制</strong>：模板定义通常在头文件中（编译器按需实例化，链接器自动去重）。</li>
+<li><strong><code>#include</code> 是文本展开</strong>：循环包含需用 include guard 防止。</li>
+</ul>
+<h2>动手</h2>
+<p>打开 <code>exercise.cpp</code>，按 <code>// TODO</code> 让 <code>computed_value</code> 返回 42（<code>inline</code> 让它可安全放在头文件），然后：</p>
+<pre><code class="language-bash">track run --lang cpp 58-advanced-compilation-model
+</code></pre>
+<p>测试变绿即掌握。<strong>恭喜——这是 58 节课程的最后一节！</strong> 🎉</p>
 </article>
 </body>
 </html>

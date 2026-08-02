@@ -14,7 +14,38 @@
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-cpp11">cpp11</span></p>
   <h1>类型推导深度 (decltype)</h1>
-  <p class="planned">🔒 此特性尚未编写课程（规划中）。</p><p><a href="../cpp.html">← 返回特性目录</a></p>
+  <h2>学习目标</h2>
+<ul>
+<li>用 <code>decltype(expr)</code> 精确推导表达式的类型。</li>
+<li>用尾置返回类型 <code>auto f(...) -&gt; decltype(...)</code> 让编译器推导函数返回类型。</li>
+</ul>
+<h2>精读</h2>
+<p><strong>decltype</strong>：给出表达式的<strong>精确类型</strong>（包括引用/const）。</p>
+<pre><code class="language-cpp">int x = 42;
+decltype(x) y;        // y: int
+decltype(x + 1.0) z;  // z: double（int+double 结果）
+int&amp; r = x;
+decltype(r) s = y;    // s: int&amp;（引用）
+</code></pre>
+<p><strong>尾置返回类型</strong>：先声明参数，再用 <code>decltype(expr)</code> 推导返回类型——适合模板函数。</p>
+<pre><code class="language-cpp">template &lt;typename A, typename B&gt;
+auto add(A a, B b) -&gt; decltype(a + b) {   // 返回 a+b 的精确类型
+    return a + b;
+}
+add(2, 3.5);   // 返回 double（int+double）
+</code></pre>
+<p><strong>auto（C++14）</strong>：<code>auto f(...)</code> 让编译器从 <code>return</code> 推导；但多条 return 须一致。<code>decltype(auto)</code>（C++14）保留引用/const。</p>
+<h2>常见坑</h2>
+<ul>
+<li><strong>decltype(x) vs decltype((x))</strong>：<code>decltype(x)</code> 是 <code>int</code>；<code>decltype((x))</code> 是 <code>int&amp;</code>（加括号变成 lvalue 表达式）。</li>
+<li><strong>auto 去引用/const</strong>：<code>auto y = x;</code> 中 y 是 <code>int</code>（非引用、非 const）。要保留用 <code>decltype(auto)</code> 或 <code>auto&amp;</code>。</li>
+<li><strong>多条 return 推导冲突</strong>：C++14 <code>auto</code> 返回要求所有 return 类型一致。</li>
+</ul>
+<h2>动手</h2>
+<p>打开 <code>exercise.cpp</code>，按 <code>// TODO</code> 让 <code>add</code> 返回 <code>a + b</code>（返回类型已由 <code>decltype</code> 声明），然后：</p>
+<pre><code class="language-bash">track run --lang cpp 53-advanced-type-deduction
+</code></pre>
+<p>测试变绿即掌握。</p>
 </article>
 </body>
 </html>

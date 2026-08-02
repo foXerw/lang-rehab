@@ -14,7 +14,37 @@
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-cpp11">cpp11</span></p>
   <h1>type traits</h1>
-  <p class="planned">🔒 此特性尚未编写课程（规划中）。</p><p><a href="../cpp.html">← 返回特性目录</a></p>
+  <h2>学习目标</h2>
+<ul>
+<li>用 <code>&lt;type_traits&gt;</code> 在编译期查询类型属性（<code>is_integral</code>、<code>is_same</code>…）。</li>
+<li>用类型变换（<code>remove_const</code>、<code>add_pointer</code>…）做编译期类型操作。</li>
+</ul>
+<h2>精读</h2>
+<p><strong>查询类 traits</strong>：返回 <code>bool</code>（或 <code>_v</code> 变量模板），编译期可判。</p>
+<pre><code class="language-cpp">#include &lt;type_traits&gt;
+
+std::is_same_v&lt;int, int&gt;;           // true
+std::is_integral_v&lt;int&gt;;            // true
+std::is_floating_point_v&lt;double&gt;;   // true
+std::is_pointer_v&lt;int*&gt;;            // true
+</code></pre>
+<p><strong>变换类 traits</strong>：输入一个类型，输出一个变体。</p>
+<pre><code class="language-cpp">std::remove_const_t&lt;const int&gt;;     // int（去掉 const）
+std::add_pointer_t&lt;int&gt;;            // int*
+std::decay_t&lt;int[5&gt;;                // int*（数组退化为指针）
+</code></pre>
+<p><strong>配合 <code>static_assert</code> / <code>if constexpr</code></strong>：在编译期做类型检查与分支。</p>
+<h2>常见坑</h2>
+<ul>
+<li><strong><code>_v</code> 是 C++17 简写</strong>：<code>is_same_v&lt;A,B&gt;</code> 等价于 <code>is_same&lt;A,B&gt;::value</code>。本仓库 C++20，<code>_v</code> 可用。</li>
+<li><strong>变换不修改原类型</strong>：<code>remove_const_t&lt;const int&gt;</code> 返回一个新类型 <code>int</code>；原 <code>const int</code> 不变。</li>
+<li><strong>traits 是编译期的</strong>：零运行开销——它们只影响编译，不产生运行时代码。</li>
+</ul>
+<h2>动手</h2>
+<p>打开 <code>exercise.cpp</code>，按 <code>// TODO</code> 用 <code>is_same_v</code> 判断 T 是否为 int，然后：</p>
+<pre><code class="language-bash">track run --lang cpp 55-advanced-type-traits
+</code></pre>
+<p>测试变绿即掌握。</p>
 </article>
 </body>
 </html>

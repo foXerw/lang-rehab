@@ -14,7 +14,65 @@
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-cpp98">cpp98</span></p>
   <h1>未定义行为 (UB) 与常见坑</h1>
-  <p class="planned">🔒 此特性尚未编写课程（规划中）。</p><p><a href="../cpp.html">← 返回特性目录</a></p>
+  <h2>学习目标</h2>
+<ul>
+<li>识别 C++ 中最常见的<strong>未定义行为（UB）</strong>。</li>
+<li>学会在代码中主动避免 UB。</li>
+</ul>
+<h2>精读</h2>
+<p><strong>UB</strong>：标准未规定的行为——编译器可以假设它不发生，实际可能崩溃、给出错误结果、或"碰巧正常"（不可依赖）。</p>
+<table>
+<thead>
+<tr>
+<th>UB 类型</th>
+<th>示例</th>
+<th>后果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>空指针解引用</td>
+<td><code>*nullptr</code></td>
+<td>崩溃 / 随机行为</td>
+</tr>
+<tr>
+<td>数组越界</td>
+<td><code>int a[3]; a[10];</code></td>
+<td>覆盖内存 / 崩溃</td>
+</tr>
+<tr>
+<td>有符号溢出</td>
+<td><code>INT_MAX + 1</code></td>
+<td>包绕 / 错误优化</td>
+</tr>
+<tr>
+<td>悬空引用/指针</td>
+<td>返回局部引用</td>
+<td>随机值 / 崩溃</td>
+</tr>
+<tr>
+<td>未初始化读取</td>
+<td><code>int x; use(x);</code></td>
+<td>随机值</td>
+</tr>
+</tbody>
+</table>
+<p><strong>避免 UB 的手段</strong>：
+- 空指针：使用前判空。
+- 越界：检查 <code>n</code> / 用 <code>.at()</code>。
+- 溢出：提前判断 / 用更大类型。
+- 生命周期：RAII / 智能指针。</p>
+<h2>常见坑</h2>
+<ul>
+<li><strong>"在我机器上能跑"≠ 正确</strong>：UB 的表现因编译器/优化级别而异；Debug 能跑 Release 崩溃是经典 UB 症状。</li>
+<li><strong>编译器假设 UB 不发生</strong>：优化器可能利用"UB 不发生"做激进假设，导致非直觉行为。</li>
+<li><strong>sanitizers 帮你抓 UB</strong>：<code>-fsanitize=address,undefined</code>（下一节 toolchain 详谈）。</li>
+</ul>
+<h2>动手</h2>
+<p>打开 <code>exercise.cpp</code>，按 <code>// TODO</code> 补完 <code>safe_middle</code>（加空指针/越界保护），然后：</p>
+<pre><code class="language-bash">track run --lang cpp 56-advanced-ub
+</code></pre>
+<p>测试变绿即掌握。</p>
 </article>
 </body>
 </html>

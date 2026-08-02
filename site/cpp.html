@@ -296,27 +296,27 @@
   <section>
     <h3>Track 11 · 进阶与工程</h3>
     <ul class="features">
-      <li data-feature="cpp/advanced/type-deduction" data-status="planned">
+      <li data-feature="cpp/advanced/type-deduction" data-status="available">
         <div class="feat-head"><span class="badge std-cpp11">cpp11</span><a class="feat-link" href="cpp/advanced-type-deduction.html"><h4>类型推导深度 (decltype)</h4></a></div>
         <p class="intro"><code>decltype</code> 给出表达式的精确类型，与 <code>auto</code> 那套“丢弃值类别”的推导规则不同。本节深入模板参数推导、<code>decltype(auto)</code> 的返回类型转发，以及 <code>auto&amp;&amp;</code> 在转发引用中的角色。</p>
       </li>
-      <li data-feature="cpp/advanced/sfinae" data-status="planned">
+      <li data-feature="cpp/advanced/sfinae" data-status="available">
         <div class="feat-head"><span class="badge std-cpp17">cpp17</span><a class="feat-link" href="cpp/advanced-sfinae.html"><h4>SFINAE 与 if constexpr</h4></a></div>
         <p class="intro">SFINAE 让非法的模板替换“静默失败”而非报错；C++17 的 <code>if constexpr</code> 则能在编译期按条件丢弃分支，大幅简化代码。本节对比两种“编译期分支”手段，并预告 C++20 concepts 的更优解。</p>
       </li>
-      <li data-feature="cpp/advanced/type-traits" data-status="planned">
+      <li data-feature="cpp/advanced/type-traits" data-status="available">
         <div class="feat-head"><span class="badge std-cpp11">cpp11</span><a class="feat-link" href="cpp/advanced-type-traits.html"><h4>type traits</h4></a></div>
         <p class="intro"><code>&lt;type_traits&gt;</code> 提供编译期类型查询（<code>is_integral</code>、<code>is_same</code>）与变换（<code>remove_const</code>），是元编程的基本工具。本节练习它与 <code>constexpr if</code>、concepts 配合，让一份代码针对不同类型走不同路径。</p>
       </li>
-      <li data-feature="cpp/advanced/ub" data-status="planned">
+      <li data-feature="cpp/advanced/ub" data-status="available">
         <div class="feat-head"><span class="badge std-cpp98">cpp98</span><a class="feat-link" href="cpp/advanced-ub.html"><h4>未定义行为 (UB) 与常见坑</h4></a></div>
         <p class="intro">未定义行为（越界、有符号溢出、数据竞争、违反 ODR）让编译器有权做不可预测的优化。本节梳理最常见的 UB 与未指定行为，理解“它在你的机器上能跑”不等于“它正确”。</p>
       </li>
-      <li data-feature="cpp/advanced/toolchain" data-status="planned">
+      <li data-feature="cpp/advanced/toolchain" data-status="available">
         <div class="feat-head"><span class="badge std-na">n/a</span><a class="feat-link" href="cpp/advanced-toolchain.html"><h4>工具链: CMake/clang-tidy/sanitizers/gdb</h4></a></div>
         <p class="intro">工程级 C++ 不只写代码：CMake 管理构建、clang-tidy 做静态检查、sanitizers（ASan/UBSan/TSan）在运行期查错、gdb 等调试器排查崩溃。本节建立“工具守护质量”的日常工作流。</p>
       </li>
-      <li data-feature="cpp/advanced/compilation-model" data-status="planned">
+      <li data-feature="cpp/advanced/compilation-model" data-status="available">
         <div class="feat-head"><span class="badge std-cpp98">cpp98</span><a class="feat-link" href="cpp/advanced-compilation-model.html"><h4>编译模型 / ODR / 头文件</h4></a></div>
         <p class="intro">C++ 把每个 <code>.cpp</code> 当作独立翻译单元预处理→编译→再链接，头文件的文本包含带来 ODR（一次定义规则）挑战。本节理解 include guard / pragma once、声明与定义的区别，以及链接错误的常见来源。</p>
       </li>
