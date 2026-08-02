@@ -1,0 +1,8 @@
+id = "py/basics/types"
+title = "变量与基本类型"
+track = "basics"
+order = 2
+prerequisites = ["py/basics/hello"]
+introduced = "py3.6"
+tags = ["int", "float", "str", "bool", "type"]
+objective = "理解 Python 的基本类型与动态类型系统。"

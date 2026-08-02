@@ -1,0 +1,8 @@
+id = "py/basics/functions"
+title = "函数 def"
+track = "basics"
+order = 5
+prerequisites = ["py/basics/control-flow"]
+introduced = "py3.6"
+tags = ["def", "default-args", "return", "kwargs"]
+objective = "定义函数，用默认参数与关键字参数。"

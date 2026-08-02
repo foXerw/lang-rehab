@@ -1,0 +1,8 @@
+id = "py/basics/control-flow"
+title = "控制流 if/for/while"
+track = "basics"
+order = 4
+prerequisites = ["py/basics/strings"]
+introduced = "py3.6"
+tags = ["if", "for", "while", "range", "break"]
+objective = "用分支与循环控制程序流程。"

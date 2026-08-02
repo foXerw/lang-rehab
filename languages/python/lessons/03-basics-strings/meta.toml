@@ -1,0 +1,8 @@
+id = "py/basics/strings"
+title = "字符串与切片"
+track = "basics"
+order = 3
+prerequisites = ["py/basics/types"]
+introduced = "py3.6"
+tags = ["string", "slice", "f-string", "methods"]
+objective = "掌握字符串操作、切片、f-string 与常用方法。"

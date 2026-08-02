@@ -1,0 +1,8 @@
+id = "py/basics/input-output"
+title = "输入与输出"
+track = "basics"
+order = 6
+prerequisites = ["py/basics/functions"]
+introduced = "py3.6"
+tags = ["print", "input", "file", "formatting"]
+objective = "用 print 格式化输出、读写文件。"
