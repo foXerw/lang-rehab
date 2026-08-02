@@ -1,0 +1,8 @@
+id = "py/functional/typing-basics"
+title = "type hints 基础"
+track = "functional"
+order = 35
+prerequisites = ["py/functional/functools"]
+introduced = "py3.6"
+tags = ["typing", "hints"]
+objective = "用类型标注。"

@@ -1,0 +1,8 @@
+id = "py/modules/packages"
+title = "包与 __init__.py"
+track = "modules"
+order = 29
+prerequisites = ["py/modules/import-basics"]
+introduced = "py3.6"
+tags = ["package", "__init__"]
+objective = "理解包结构。"

@@ -1,0 +1,8 @@
+id = "py/modules/namespaces"
+title = "命名空间与 __all__"
+track = "modules"
+order = 30
+prerequisites = ["py/modules/packages"]
+introduced = "py3.6"
+tags = ["namespace", "__all__"]
+objective = "理解模块命名空间。"

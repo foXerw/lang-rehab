@@ -1,0 +1,8 @@
+id = "py/modules/virtual-env"
+title = "venv 与 pip"
+track = "modules"
+order = 31
+prerequisites = ["py/modules/namespaces"]
+introduced = "py3.6"
+tags = ["venv", "pip"]
+objective = "理解虚拟环境。"

@@ -1,0 +1,8 @@
+id = "py/functional/itertools"
+title = "itertools"
+track = "functional"
+order = 33
+prerequisites = ["py/functional/map-filter"]
+introduced = "py3.6"
+tags = ["itertools", "islice"]
+objective = "用 itertools。"

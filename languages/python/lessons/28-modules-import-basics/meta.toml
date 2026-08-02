@@ -1,0 +1,8 @@
+id = "py/modules/import-basics"
+title = "import 基础"
+track = "modules"
+order = 28
+prerequisites = ["py/errors/assertions"]
+introduced = "py3.6"
+tags = ["import", "__name__"]
+objective = "用 import/from-import/__name__。"

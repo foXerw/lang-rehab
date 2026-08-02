@@ -1,0 +1,8 @@
+id = "py/functional/map-filter"
+title = "map/filter/reduce"
+track = "functional"
+order = 32
+prerequisites = ["py/modules/virtual-env"]
+introduced = "py3.6"
+tags = ["map", "filter"]
+objective = "用 map/filter。"

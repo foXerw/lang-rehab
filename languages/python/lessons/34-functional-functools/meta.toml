@@ -1,0 +1,8 @@
+id = "py/functional/functools"
+title = "functools"
+track = "functional"
+order = 34
+prerequisites = ["py/functional/itertools"]
+introduced = "py3.6"
+tags = ["functools", "reduce"]
+objective = "用 functools。"
