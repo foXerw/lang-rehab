@@ -1,0 +1,8 @@
+id = "rs/ownership/lifetimes"
+title = "生命周期"
+track = "ownership"
+order = 10
+prerequisites = ["rs/ownership/slices"]
+introduced = "rs2015"
+tags = ["lifetime"]
+objective = "理解生命周期标注。"

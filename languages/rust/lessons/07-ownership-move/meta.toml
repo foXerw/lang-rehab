@@ -1,0 +1,8 @@
+id = "rs/ownership/move"
+title = "所有权与移动"
+track = "ownership"
+order = 7
+prerequisites = ["rs/basics/vectors"]
+introduced = "rs2015"
+tags = ["ownership", "move"]
+objective = "理解所有权移动语义。"

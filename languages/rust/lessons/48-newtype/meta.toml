@@ -1,0 +1,8 @@
+id = "rs/advanced/newtype"
+title = "Newtype 模式"
+track = "advanced"
+order = 48
+prerequisites = ["rs/advanced/builder"]
+introduced = "rs2015"
+tags = ["newtype", "wrapper", "type-safety"]
+objective = "用 Newtype 包装类型提升安全性。"

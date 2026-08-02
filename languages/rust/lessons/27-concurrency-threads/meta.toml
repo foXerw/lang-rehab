@@ -1,0 +1,8 @@
+id = "rs/concurrency/threads"
+title = "线程"
+track = "concurrency"
+order = 27
+prerequisites = ["rs/pointers/rc"]
+introduced = "rs2015"
+tags = ["thread", "spawn", "join"]
+objective = "用 std::thread 创建线程。"

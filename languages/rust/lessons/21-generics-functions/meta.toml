@@ -1,0 +1,8 @@
+id = "rs/generics/functions"
+title = "泛型函数"
+track = "generics"
+order = 21
+prerequisites = ["rs/errors/question"]
+introduced = "rs2015"
+tags = ["generic", "PartialOrd"]
+objective = "用泛型写通用代码。"

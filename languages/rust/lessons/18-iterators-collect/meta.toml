@@ -1,0 +1,8 @@
+id = "rs/iterators/collect"
+title = "collect 与 map"
+track = "iterators"
+order = 18
+prerequisites = ["rs/iterators/basics"]
+introduced = "rs2015"
+tags = ["collect", "map", "Vec"]
+objective = "用 collect 转换集合。"

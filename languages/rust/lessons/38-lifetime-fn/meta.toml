@@ -1,0 +1,8 @@
+id = "rs/advanced/lifetimes"
+title = "函数生命周期"
+track = "advanced"
+order = 38
+prerequisites = ["rs/advanced/errors"]
+introduced = "rs2015"
+tags = ["lifetime", "fn", "elision"]
+objective = "标注函数生命周期。"

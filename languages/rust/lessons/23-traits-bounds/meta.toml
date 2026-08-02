@@ -1,0 +1,8 @@
+id = "rs/traits/bounds"
+title = "Trait 约束"
+track = "traits"
+order = 23
+prerequisites = ["rs/traits/basics"]
+introduced = "rs2015"
+tags = ["trait-bound", "where"]
+objective = "用 trait bound 约束泛型。"

@@ -1,0 +1,8 @@
+id = "rs/enum/match"
+title = "模式匹配"
+track = "enum"
+order = 15
+prerequisites = ["rs/enum/result"]
+introduced = "rs2015"
+tags = ["match", "if-let"]
+objective = "用 match 做穷尽匹配。"

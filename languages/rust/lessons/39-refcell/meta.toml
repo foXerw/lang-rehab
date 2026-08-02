@@ -1,0 +1,8 @@
+id = "rs/advanced/refcell"
+title = "RefCell"
+track = "advanced"
+order = 39
+prerequisites = ["rs/advanced/lifetimes"]
+introduced = "rs2015"
+tags = ["RefCell", "borrow_mut"]
+objective = "用 RefCell 做内部可变性。"

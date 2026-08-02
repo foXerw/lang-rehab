@@ -1,0 +1,8 @@
+id = "rs/basics/functions"
+title = "函数"
+track = "basics"
+order = 5
+prerequisites = ["rs/basics/control-flow"]
+introduced = "rs2015"
+tags = ["fn", "return"]
+objective = "定义函数、理解表达式。"

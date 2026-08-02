@@ -1,0 +1,8 @@
+id = "rs/enum/basics"
+title = "枚举"
+track = "enum"
+order = 12
+prerequisites = ["rs/struct/basics"]
+introduced = "rs2015"
+tags = ["enum", "match"]
+objective = "用 enum 定义取值集合。"

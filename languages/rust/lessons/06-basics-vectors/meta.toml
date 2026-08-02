@@ -1,0 +1,8 @@
+id = "rs/basics/vectors"
+title = "Vec<T>"
+track = "basics"
+order = 6
+prerequisites = ["rs/basics/functions"]
+introduced = "rs2015"
+tags = ["Vec", "iter"]
+objective = "用 Vec 动态数组。"

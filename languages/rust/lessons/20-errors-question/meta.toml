@@ -1,0 +1,8 @@
+id = "rs/errors/question"
+title = "? 运算符"
+track = "errors"
+order = 20
+prerequisites = ["rs/closures/basics"]
+introduced = "rs2015"
+tags = ["?", "Result", "propagate"]
+objective = "用 ? 传播错误。"

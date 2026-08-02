@@ -1,0 +1,8 @@
+id = "rs/concurrency/channels"
+title = "通道"
+track = "concurrency"
+order = 28
+prerequisites = ["rs/concurrency/threads"]
+introduced = "rs2015"
+tags = ["mpsc", "channel"]
+objective = "用 mpsc channel 通信。"

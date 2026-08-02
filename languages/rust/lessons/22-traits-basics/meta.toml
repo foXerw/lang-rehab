@@ -1,0 +1,8 @@
+id = "rs/traits/basics"
+title = "Trait"
+track = "traits"
+order = 22
+prerequisites = ["rs/generics/functions"]
+introduced = "rs2015"
+tags = ["trait", "impl"]
+objective = "定义和实现 trait。"

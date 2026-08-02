@@ -1,0 +1,8 @@
+id = "rs/functional/zip"
+title = "zip 与 enumerate"
+track = "functional"
+order = 44
+prerequisites = ["rs/functional/map-filter"]
+introduced = "rs2015"
+tags = ["zip", "enumerate", "collect"]
+objective = "用 zip/enumerate 组合迭代器。"

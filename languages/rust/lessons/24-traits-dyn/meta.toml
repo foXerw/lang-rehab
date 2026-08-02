@@ -1,0 +1,8 @@
+id = "rs/traits/dyn"
+title = "Trait 对象 dyn"
+track = "traits"
+order = 24
+prerequisites = ["rs/traits/bounds"]
+introduced = "rs2015"
+tags = ["dyn", "Box"]
+objective = "用 dyn Trait 做动态分发。"

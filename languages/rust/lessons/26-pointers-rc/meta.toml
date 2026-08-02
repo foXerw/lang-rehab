@@ -1,0 +1,8 @@
+id = "rs/pointers/rc"
+title = "Rc<T>"
+track = "pointers"
+order = 26
+prerequisites = ["rs/pointers/box"]
+introduced = "rs2015"
+tags = ["Rc", "shared"]
+objective = "用 Rc 共享所有权。"

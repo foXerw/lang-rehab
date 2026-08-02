@@ -1,0 +1,8 @@
+id = "rs/collections/hashmap"
+title = "HashMap"
+track = "collections"
+order = 16
+prerequisites = ["rs/enum/match"]
+introduced = "rs2015"
+tags = ["HashMap", "entry"]
+objective = "用 HashMap 键值存储。"

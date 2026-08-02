@@ -1,0 +1,8 @@
+id = "rs/advanced/copy-clone"
+title = "Copy 与 Clone"
+track = "advanced"
+order = 42
+prerequisites = ["rs/advanced/format"]
+introduced = "rs2015"
+tags = ["Copy", "Clone", "derive"]
+objective = "理解 Copy/Clone 语义。"

@@ -1,0 +1,8 @@
+id = "rs/basics/strings"
+title = "String 与 &str"
+track = "basics"
+order = 3
+prerequisites = ["rs/basics/variables"]
+introduced = "rs2015"
+tags = ["String", "str"]
+objective = "区分 String 与 &str。"

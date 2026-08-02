@@ -1,0 +1,8 @@
+id = "rs/ownership/borrow"
+title = "借用与引用"
+track = "ownership"
+order = 8
+prerequisites = ["rs/ownership/move"]
+introduced = "rs2015"
+tags = ["borrow", "ref"]
+objective = "用 & 和 &mut 借用。"

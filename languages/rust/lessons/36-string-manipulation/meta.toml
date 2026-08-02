@@ -1,0 +1,8 @@
+id = "rs/advanced/strings"
+title = "字符串操作"
+track = "advanced"
+order = 36
+prerequisites = ["rs/advanced/iter"]
+introduced = "rs2015"
+tags = ["split", "join", "replace"]
+objective = "掌握字符串操作方法。"

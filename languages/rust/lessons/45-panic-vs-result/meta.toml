@@ -1,0 +1,8 @@
+id = "rs/errors/panic"
+title = "panic vs Result"
+track = "errors"
+order = 45
+prerequisites = ["rs/functional/zip"]
+introduced = "rs2015"
+tags = ["panic", "unwrap", "expect"]
+objective = "理解 panic 与 Result 的使用场景。"

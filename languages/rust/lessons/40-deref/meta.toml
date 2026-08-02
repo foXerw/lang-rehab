@@ -1,0 +1,8 @@
+id = "rs/advanced/deref"
+title = "Deref 强制转换"
+track = "advanced"
+order = 40
+prerequisites = ["rs/advanced/refcell"]
+introduced = "rs2015"
+tags = ["Deref", "coercion"]
+objective = "实现 Deref trait。"

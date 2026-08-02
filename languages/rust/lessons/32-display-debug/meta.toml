@@ -1,0 +1,8 @@
+id = "rs/advanced/display"
+title = "Display 与 Debug"
+track = "advanced"
+order = 32
+prerequisites = ["rs/advanced/modules"]
+introduced = "rs2015"
+tags = ["Display", "Debug", "derive"]
+objective = "实现 Display/Debug trait。"

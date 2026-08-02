@@ -1,0 +1,8 @@
+id = "rs/basics/variables"
+title = "变量与类型"
+track = "basics"
+order = 2
+prerequisites = ["rs/basics/hello"]
+introduced = "rs2015"
+tags = ["let", "mut", "i32"]
+objective = "理解 let/mut 与类型推导。"

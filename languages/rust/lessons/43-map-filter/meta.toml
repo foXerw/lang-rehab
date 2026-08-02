@@ -1,0 +1,8 @@
+id = "rs/functional/map-filter"
+title = "函数式链式"
+track = "functional"
+order = 43
+prerequisites = ["rs/advanced/copy-clone"]
+introduced = "rs2015"
+tags = ["map", "filter", "sum"]
+objective = "函数式 map/filter/reduce。"

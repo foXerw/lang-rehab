@@ -1,0 +1,8 @@
+id = "rs/advanced/assoc-types"
+title = "关联类型"
+track = "advanced"
+order = 46
+prerequisites = ["rs/errors/panic"]
+introduced = "rs2015"
+tags = ["associated-type", "trait"]
+objective = "用关联类型定义 trait。"

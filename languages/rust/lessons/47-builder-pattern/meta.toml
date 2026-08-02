@@ -1,0 +1,8 @@
+id = "rs/advanced/builder"
+title = "Builder 模式"
+track = "advanced"
+order = 47
+prerequisites = ["rs/advanced/assoc-types"]
+introduced = "rs2015"
+tags = ["builder", "chain", "self"]
+objective = "用 Builder 模式构建对象。"

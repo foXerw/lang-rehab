@@ -1,0 +1,8 @@
+id = "rs/advanced/format"
+title = "格式化输出"
+track = "advanced"
+order = 41
+prerequisites = ["rs/advanced/deref"]
+introduced = "rs2015"
+tags = ["format", "Display", "Formatter"]
+objective = "用 format! 与 Display 格式化。"

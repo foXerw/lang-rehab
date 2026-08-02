@@ -1,0 +1,8 @@
+id = "rs/basics/control-flow"
+title = "控制流"
+track = "basics"
+order = 4
+prerequisites = ["rs/basics/strings"]
+introduced = "rs2015"
+tags = ["if", "loop", "match"]
+objective = "用 if/match 控制流程。"

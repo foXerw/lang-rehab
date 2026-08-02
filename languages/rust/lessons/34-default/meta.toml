@@ -1,0 +1,8 @@
+id = "rs/advanced/default"
+title = "Default trait"
+track = "advanced"
+order = 34
+prerequisites = ["rs/advanced/from-into"]
+introduced = "rs2015"
+tags = ["Default", "derive"]
+objective = "实现 Default trait。"

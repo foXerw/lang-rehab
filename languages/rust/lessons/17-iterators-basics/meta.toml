@@ -1,0 +1,8 @@
+id = "rs/iterators/basics"
+title = "迭代器"
+track = "iterators"
+order = 17
+prerequisites = ["rs/collections/hashmap"]
+introduced = "rs2015"
+tags = ["iter", "map", "filter"]
+objective = "用迭代器方法链。"

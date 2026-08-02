@@ -1,0 +1,5 @@
+name = "Rust"
+std_default = "2021"
+build_cmd = "cargo build --manifest-path Cargo.toml"
+test_cmd = "cargo test --manifest-path Cargo.toml"
+lesson_glob = "lessons/*/"

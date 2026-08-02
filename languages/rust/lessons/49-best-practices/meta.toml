@@ -1,0 +1,8 @@
+id = "rs/advanced/best-practices"
+title = "最佳实践"
+track = "advanced"
+order = 49
+prerequisites = ["rs/advanced/newtype"]
+introduced = "rs2015"
+tags = ["clippy", "fmt", "idiomatic"]
+objective = "Rust 代码风格与最佳实践。"

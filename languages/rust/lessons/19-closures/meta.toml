@@ -1,0 +1,8 @@
+id = "rs/closures/basics"
+title = "闭包"
+track = "closures"
+order = 19
+prerequisites = ["rs/iterators/collect"]
+introduced = "rs2015"
+tags = ["closure", "Fn"]
+objective = "用闭包捕获环境。"
