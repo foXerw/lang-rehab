@@ -1,0 +1,8 @@
+id = "js/objects/basics"
+title = "对象"
+track = "objects"
+order = 7
+prerequisites = ["js/basics/arrays"]
+introduced = "es2015"
+tags = ["object", "key", "property"]
+objective = "用对象存储键值。"

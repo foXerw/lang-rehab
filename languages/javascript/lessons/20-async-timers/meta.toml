@@ -1,0 +1,8 @@
+id = "js/async/timers"
+title = "定时器"
+track = "async"
+order = 20
+prerequisites = ["js/async/promise-all"]
+introduced = "es2015"
+tags = ["setTimeout", "delay"]
+objective = "用 setTimeout。"

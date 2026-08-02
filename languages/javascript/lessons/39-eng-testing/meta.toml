@@ -1,0 +1,8 @@
+id = "js/eng/testing"
+title = "测试"
+track = "eng"
+order = 39
+prerequisites = ["js/node/http"]
+introduced = "es2015"
+tags = ["assert", "test"]
+objective = "用 assert 测试。"

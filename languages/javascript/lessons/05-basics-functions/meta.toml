@@ -1,0 +1,8 @@
+id = "js/basics/functions"
+title = "函数"
+track = "basics"
+order = 5
+prerequisites = ["js/basics/control-flow"]
+introduced = "es2015"
+tags = ["function", "rest", "return"]
+objective = "定义函数、理解参数。"

@@ -1,0 +1,8 @@
+id = "js/node/process"
+title = "process"
+track = "node"
+order = 37
+prerequisites = ["js/node/path"]
+introduced = "es2015"
+tags = ["process", "env"]
+objective = "理解 process。"

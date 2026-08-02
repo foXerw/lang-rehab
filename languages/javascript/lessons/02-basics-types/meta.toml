@@ -1,0 +1,8 @@
+id = "js/basics/types"
+title = "类型与转换"
+track = "basics"
+order = 2
+prerequisites = ["js/basics/hello"]
+introduced = "es2015"
+tags = ["typeof", "number", "string"]
+objective = "理解 JS 动态类型。"

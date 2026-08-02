@@ -1,0 +1,8 @@
+id = "js/oop/class"
+title = "class"
+track = "oop"
+order = 21
+prerequisites = ["js/async/timers"]
+introduced = "es2015"
+tags = ["class", "constructor"]
+objective = "用 class 定义类。"

@@ -1,0 +1,8 @@
+id = "js/basics/control-flow"
+title = "控制流"
+track = "basics"
+order = 4
+prerequisites = ["js/basics/strings"]
+introduced = "es2015"
+tags = ["if", "for", "while"]
+objective = "用 if/for 控制流程。"

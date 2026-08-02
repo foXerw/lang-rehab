@@ -1,0 +1,8 @@
+id = "js/funcs/callbacks"
+title = "回调"
+track = "funcs"
+order = 14
+prerequisites = ["js/funcs/closures"]
+introduced = "es2015"
+tags = ["callback", "higher-order"]
+objective = "用回调。"

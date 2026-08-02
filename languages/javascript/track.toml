@@ -1,0 +1,4 @@
+name = "JavaScript"
+std_default = "ES2024"
+test_cmd = "node lessons/{lesson_dir}/test.js"
+lesson_glob = "lessons/*/"

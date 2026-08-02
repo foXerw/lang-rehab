@@ -1,0 +1,8 @@
+id = "js/oop/extends"
+title = "继承"
+track = "oop"
+order = 22
+prerequisites = ["js/oop/class"]
+introduced = "es2015"
+tags = ["extends", "super"]
+objective = "用 extends 继承。"

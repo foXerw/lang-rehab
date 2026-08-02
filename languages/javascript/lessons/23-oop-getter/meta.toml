@@ -1,0 +1,8 @@
+id = "js/oop/getter"
+title = "getter/setter"
+track = "oop"
+order = 23
+prerequisites = ["js/oop/extends"]
+introduced = "es2015"
+tags = ["get", "set"]
+objective = "用 get/set。"

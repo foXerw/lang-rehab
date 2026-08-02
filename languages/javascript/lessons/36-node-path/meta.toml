@@ -1,0 +1,8 @@
+id = "js/node/path"
+title = "路径"
+track = "node"
+order = 36
+prerequisites = ["js/node/fs"]
+introduced = "es2015"
+tags = ["path", "extname"]
+objective = "用 path 模块。"

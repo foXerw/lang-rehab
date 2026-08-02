@@ -1,0 +1,8 @@
+id = "js/modules/scope"
+title = "作用域"
+track = "modules"
+order = 25
+prerequisites = ["js/oop/static"]
+introduced = "es2015"
+tags = ["let", "const", "scope"]
+objective = "理解 let/const 作用域。"

@@ -1,0 +1,8 @@
+id = "js/objects/array-methods"
+title = "数组方法"
+track = "objects"
+order = 8
+prerequisites = ["js/objects/basics"]
+introduced = "es2015"
+tags = ["map", "filter"]
+objective = "用 map/filter 操作数组。"

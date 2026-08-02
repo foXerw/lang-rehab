@@ -1,0 +1,8 @@
+id = "js/modern/optional-chaining"
+title = "可选链 ?. "
+track = "modern"
+order = 32
+prerequisites = ["js/collections/generators"]
+introduced = "es2020"
+tags = ["optional-chaining"]
+objective = "用 ?. 安全访问。"

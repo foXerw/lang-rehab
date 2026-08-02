@@ -1,0 +1,8 @@
+id = "js/collections/map-set"
+title = "Map 与 Set"
+track = "collections"
+order = 30
+prerequisites = ["js/functional/compose"]
+introduced = "es2015"
+tags = ["Set", "unique"]
+objective = "用 Set 去重。"

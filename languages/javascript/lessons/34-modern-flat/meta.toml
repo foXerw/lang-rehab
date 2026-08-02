@@ -1,0 +1,8 @@
+id = "js/modern/flat"
+title = "数组扁平化"
+track = "modern"
+order = 34
+prerequisites = ["js/modern/nullish"]
+introduced = "es2019"
+tags = ["flat", "flatMap"]
+objective = "用 flat。"

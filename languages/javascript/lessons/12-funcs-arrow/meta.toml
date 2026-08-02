@@ -1,0 +1,8 @@
+id = "js/funcs/arrow"
+title = "箭头函数"
+track = "funcs"
+order = 12
+prerequisites = ["js/objects/json"]
+introduced = "es2015"
+tags = ["arrow", "=>"]
+objective = "用箭头函数。"

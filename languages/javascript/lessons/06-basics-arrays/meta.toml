@@ -1,0 +1,8 @@
+id = "js/basics/arrays"
+title = "数组"
+track = "basics"
+order = 6
+prerequisites = ["js/basics/functions"]
+introduced = "es2015"
+tags = ["array", "reduce", "sum"]
+objective = "用数组存储序列。"

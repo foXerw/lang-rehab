@@ -1,0 +1,8 @@
+id = "js/async/promise-all"
+title = "Promise.all"
+track = "async"
+order = 19
+prerequisites = ["js/async/await"]
+introduced = "es2015"
+tags = ["Promise.all", "parallel"]
+objective = "用 Promise.all 并行。"

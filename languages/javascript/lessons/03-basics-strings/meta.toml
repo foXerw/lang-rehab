@@ -1,0 +1,8 @@
+id = "js/basics/strings"
+title = "字符串"
+track = "basics"
+order = 3
+prerequisites = ["js/basics/types"]
+introduced = "es2015"
+tags = ["split", "reverse", "join"]
+objective = "掌握字符串方法。"

@@ -1,0 +1,8 @@
+id = "js/objects/json"
+title = "JSON"
+track = "objects"
+order = 11
+prerequisites = ["js/objects/spread"]
+introduced = "es2015"
+tags = ["JSON", "parse", "stringify"]
+objective = "用 JSON 序列化。"

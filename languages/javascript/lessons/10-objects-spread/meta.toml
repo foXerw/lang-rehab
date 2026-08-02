@@ -1,0 +1,8 @@
+id = "js/objects/spread"
+title = "展开与剩余"
+track = "objects"
+order = 10
+prerequisites = ["js/objects/destructuring"]
+introduced = "es2015"
+tags = ["spread", "rest"]
+objective = "用 ... 展开收集。"

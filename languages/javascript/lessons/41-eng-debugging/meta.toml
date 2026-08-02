@@ -1,0 +1,8 @@
+id = "js/eng/debugging"
+title = "调试"
+track = "eng"
+order = 41
+prerequisites = ["js/eng/errors"]
+introduced = "es2015"
+tags = ["console", "typeof"]
+objective = "理解调试。"

@@ -1,0 +1,8 @@
+id = "js/objects/destructuring"
+title = "解构"
+track = "objects"
+order = 9
+prerequisites = ["js/objects/array-methods"]
+introduced = "es2015"
+tags = ["destructuring"]
+objective = "用解构赋值。"

@@ -1,0 +1,8 @@
+id = "js/eng/best-practices"
+title = "最佳实践"
+track = "eng"
+order = 42
+prerequisites = ["js/eng/debugging"]
+introduced = "es2015"
+tags = ["strict", "equality"]
+objective = "JS 最佳实践。"

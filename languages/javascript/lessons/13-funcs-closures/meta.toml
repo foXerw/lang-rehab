@@ -1,0 +1,8 @@
+id = "js/funcs/closures"
+title = "闭包"
+track = "funcs"
+order = 13
+prerequisites = ["js/funcs/arrow"]
+introduced = "es2015"
+tags = ["closure", "counter"]
+objective = "理解闭包。"

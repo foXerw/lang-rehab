@@ -1,0 +1,8 @@
+id = "js/modules/commonjs"
+title = "CommonJS"
+track = "modules"
+order = 26
+prerequisites = ["js/modules/scope"]
+introduced = "es2015"
+tags = ["require", "exports"]
+objective = "理解 require。"

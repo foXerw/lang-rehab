@@ -1,0 +1,8 @@
+id = "js/oop/static"
+title = "静态方法"
+track = "oop"
+order = 24
+prerequisites = ["js/oop/getter"]
+introduced = "es2015"
+tags = ["static", "class-method"]
+objective = "用 static。"

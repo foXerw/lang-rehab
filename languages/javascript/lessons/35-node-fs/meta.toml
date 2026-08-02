@@ -1,0 +1,8 @@
+id = "js/node/fs"
+title = "文件系统"
+track = "node"
+order = 35
+prerequisites = ["js/modern/flat"]
+introduced = "es2015"
+tags = ["fs", "existsSync"]
+objective = "用 fs 模块。"

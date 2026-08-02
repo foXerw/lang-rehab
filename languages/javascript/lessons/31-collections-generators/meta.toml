@@ -1,0 +1,8 @@
+id = "js/collections/generators"
+title = "生成器"
+track = "collections"
+order = 31
+prerequisites = ["js/collections/map-set"]
+introduced = "es2015"
+tags = ["function*", "yield"]
+objective = "用生成器。"

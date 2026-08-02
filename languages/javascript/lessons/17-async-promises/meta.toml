@@ -1,0 +1,8 @@
+id = "js/async/promises"
+title = "Promise"
+track = "async"
+order = 17
+prerequisites = ["js/funcs/recursion"]
+introduced = "es2015"
+tags = ["Promise", "resolve"]
+objective = "用 Promise。"

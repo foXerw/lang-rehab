@@ -1,0 +1,8 @@
+id = "js/eng/errors"
+title = "错误处理"
+track = "eng"
+order = 40
+prerequisites = ["js/eng/testing"]
+introduced = "es2015"
+tags = ["try", "catch", "throw"]
+objective = "用 try/catch。"

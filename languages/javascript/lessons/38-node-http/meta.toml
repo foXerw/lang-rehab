@@ -1,0 +1,8 @@
+id = "js/node/http"
+title = "HTTP"
+track = "node"
+order = 38
+prerequisites = ["js/node/process"]
+introduced = "es2015"
+tags = ["http", "createServer"]
+objective = "用 http 建服务。"

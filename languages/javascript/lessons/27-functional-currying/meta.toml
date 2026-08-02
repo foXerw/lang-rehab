@@ -1,0 +1,8 @@
+id = "js/functional/currying"
+title = "柯里化"
+track = "functional"
+order = 27
+prerequisites = ["js/modules/commonjs"]
+introduced = "es2015"
+tags = ["curry", "partial"]
+objective = "用柯里化。"
