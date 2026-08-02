@@ -17,7 +17,7 @@
 
 ## 状态
 
-🚧 规划中 —— 设计文档见 [`docs/superpowers/specs/2026-07-29-lang-rehab-design.md`](docs/superpowers/specs/2026-07-29-lang-rehab-design.md)。
+✅ **C++ 全部 58 节课程已完成**（11 条 track，从 C++98 到 C++20/23）。每节含精读笔记（README）、可运行示例、RED 练习、doctest 测试。站点含 58 个深度特性详情页 + 索引页。
 
 ## 快速开始
 
