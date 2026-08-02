@@ -1,0 +1,8 @@
+id = "cpp/advanced/compilation-model"
+title = "编译模型 / ODR / 头文件"
+track = "advanced"
+order = 58
+prerequisites = ["cpp/templates/function-templates"]
+introduced = "cpp98"
+tags = ["compilation-model", "odr", "header", "linkage", "tu"]
+objective = "理解翻译单元、一次定义规则 (ODR)、头文件包含与链接。"
