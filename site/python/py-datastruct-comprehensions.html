@@ -14,7 +14,23 @@
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-py36">py36</span></p>
   <h1>推导式</h1>
-  <p class="planned">🔒 此特性尚未编写课程（规划中）。</p><p><a href="../python.html">← 返回特性目录</a></p>
+  <h2>学习目标</h2>
+<ul>
+<li>用 [expr for x in iter if cond] 列表推导、{k:v for ...} 字典推导。</li>
+</ul>
+<h2>精读</h2>
+<ul>
+<li>[x**2 for x in range(5)] 列表推导</li>
+<li>[x for x in lst if x &gt; 0] 带条件</li>
+<li>{c: s.count(c) for c in set(s)} 字典推导</li>
+</ul>
+<h2>常见坑</h2>
+<ul>
+<li>嵌套过深不如 for 循环。</li>
+<li>(x for x in ...) 生成器表达式是惰性的。</li>
+</ul>
+<h2>动手</h2>
+<p>补完 squares 和 char_counts，然后 track run --lang python 11-datastruct-comprehensions。</p>
 </article>
 </body>
 </html>

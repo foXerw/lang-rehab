@@ -14,7 +14,23 @@
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-py36">py36</span></p>
   <h1>嵌套数据结构</h1>
-  <p class="planned">🔒 此特性尚未编写课程（规划中）。</p><p><a href="../python.html">← 返回特性目录</a></p>
+  <h2>学习目标</h2>
+<ul>
+<li>操作 list of dict、矩阵、嵌套遍历。</li>
+</ul>
+<h2>精读</h2>
+<ul>
+<li>[p[name] for p in people] 提取嵌套值</li>
+<li>[x for row in matrix for x in row] 展平二维</li>
+<li>data[users][0][name] 深层访问</li>
+</ul>
+<h2>常见坑</h2>
+<ul>
+<li>浅拷贝只复制一层；嵌套用 copy.deepcopy()。</li>
+<li>双重推导：外层 for 在前、内层 for 在后。</li>
+</ul>
+<h2>动手</h2>
+<p>补完 get_names 和 flatten，然后 track run --lang python 12-datastruct-nesting。</p>
 </article>
 </body>
 </html>
