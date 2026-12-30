@@ -6,3 +6,4 @@ prerequisites = ["cs/generics/events"]
 introduced = "cs6"
 tags = ["Func", "Action", "predicate"]
 objective = "用内置委托类型 Func/Action/Predicate。"
+task = "用传入的判定函数检查是否所有元素都符合条件。"

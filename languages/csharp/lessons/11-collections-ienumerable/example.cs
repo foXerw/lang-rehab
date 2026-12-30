@@ -1,6 +1,6 @@
 namespace _11_collections_ienumerable;
 
-public static class Example
+public static class Exercise
 {
     public static IEnumerable<int> EvensUpTo(int n)
     {

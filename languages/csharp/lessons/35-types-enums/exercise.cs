@@ -6,7 +6,7 @@ public static class Exercise
 {
     public static string DescribeColor(Color c)
     {
-        // TODO: return c switch { Color.Red => "red", _ => "other" };
+        // TODO
         return "";
     }
 }

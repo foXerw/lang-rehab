@@ -1,6 +1,7 @@
 #[path = "exercise.rs"]
 mod exercise;
 use exercise::*;
+use std::cell::RefCell;
 
 #[test]
 fn test_main() {

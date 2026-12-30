@@ -6,3 +6,4 @@ prerequisites = ["rs/ownership/slices"]
 introduced = "rs2015"
 tags = ["lifetime"]
 objective = "理解生命周期标注。"
+task = "借用两个字符串并返回较长的那个切片，不分配新字符串。"

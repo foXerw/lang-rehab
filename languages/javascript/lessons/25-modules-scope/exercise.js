@@ -1,5 +1,5 @@
 function blockScoped() {
-    // TODO: let x = 1; { let x = 2; } return x
-    return 1;
+    // TODO
+    return 0;
 }
 module.exports = { blockScoped };

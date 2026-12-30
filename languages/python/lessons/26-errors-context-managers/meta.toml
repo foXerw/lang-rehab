@@ -6,3 +6,4 @@ prerequisites = ["py/errors/custom-exceptions"]
 introduced = "py3.6"
 tags = ["with", "context"]
 objective = "用 with / __enter__/__exit__。"
+task = "进入 with 时将资源标记为已打开，离开时保证关闭，包括出现异常的情况。"

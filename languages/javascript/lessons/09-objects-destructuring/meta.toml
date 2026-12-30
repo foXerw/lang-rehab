@@ -6,3 +6,4 @@ prerequisites = ["js/objects/array-methods"]
 introduced = "es2015"
 tags = ["destructuring"]
 objective = "用解构赋值。"
+task = "解构一对值并按相反顺序返回新数组。"

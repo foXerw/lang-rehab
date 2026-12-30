@@ -6,3 +6,4 @@ prerequisites = ["js/basics/types"]
 introduced = "es2015"
 tags = ["split", "reverse", "join"]
 objective = "掌握字符串方法。"
+task = "反转字符串，空字符串保持不变。"

@@ -6,3 +6,4 @@ prerequisites = ["cpp/basics/hello"]
 introduced = "cpp11"
 tags = ["types", "auto"]
 objective = "掌握基本算术类型，会用 auto 让编译器推导类型。"
+task = "把两个整数相加，试试正负数相抵的情况。"

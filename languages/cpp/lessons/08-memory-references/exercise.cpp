@@ -7,6 +7,6 @@ void increment(int& x) {
 
 // 返回 a、b 中较大者的引用（调用方可借此修改它）。
 int& larger(int& a, int& b) {
-    // TODO: return a >= b ? a : b;
+    // TODO
     return a;  // 占位
 }

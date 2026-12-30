@@ -43,13 +43,13 @@ int main() {
 打开 `exercise.cpp`，按 `// TODO` 实现 `square`（这个函数就是模块里会 `export` 的内容），然后：
 
 ```bash
-track run --lang cpp 50-modern-modules
+python rehab.py run --lang cpp 50-modern-modules
 ```
 
 测试变绿即掌握（README 理解了模块语法与优势）。
 
 ## 延伸阅读
-- [C++ 官方文档](https://en.cppreference.com/w/cpp/language/cpp23)
+- [cppreference 语言参考](https://en.cppreference.com/w/cpp/language/cpp23)
 - 本节引入标准：cpp20
-- 上一节：三路比较 <=>（）
-- 下一节：用 concept/ranges/模块综合重写一例（）
+- 上一节：三路比较 <=>
+- 下一节：用 concept/ranges/模块综合重写一例

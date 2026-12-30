@@ -3,6 +3,6 @@
 
 // 返回一个独占拥有 int 的 unique_ptr，初值为 v。
 std::unique_ptr<int> make_owner(int v) {
-    // TODO: return std::make_unique<int>(v);
+    // TODO
     return nullptr;   // 占位
 }

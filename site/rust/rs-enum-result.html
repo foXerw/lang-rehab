@@ -8,33 +8,34 @@
 </head>
 <body>
 <nav class="top"><div class="wrap">
-  <strong>lang-rehab · Rust</strong>
+  <a href="../index.html#home/rust"><strong>LangRehab · Rust</strong></a>
   <a href="../rust.html">← 返回特性目录</a>
 </div></nav>
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-rs2015">rs2015</span></p>
   <h1>Result</h1>
+  <aside class="practice"><p>解析严格为正的整数，非正数和格式错误都要返回错误。</p><a href="../index.html#practice/rust/14-enum-result">进入练习 →</a></aside>
   <h2>学习目标</h2>
 <p>用 Result 处理错误。</p>
 <h2>精读</h2>
-<p>以下是本节的参考实现（<code>example.rs</code>），仔细阅读注释和代码结构：</p>
+<p>先尝试练习，再对照参考实现（<code>example.rs</code>）检查自己的写法。</p>
 <pre><code class="language-rs">pub fn parse_pos(s: &amp;str) -&gt; Result&lt;i32, String&gt; {
-    let n: i32 = s.parse().map_err(|e| e.to_string())?;
+    let n: i32 = s.parse::&lt;i32&gt;().map_err(|e| e.to_string())?;
     if n &gt; 0 { Ok(n) } else { Err(&quot;not positive&quot;.into()) }
 }
 </code></pre>
 <p>本节对应 Rust 版本：<code>rs2015</code>。理解上述代码后，在 <code>exercise.rs</code> 中按 <code>TODO</code> 提示实现相同功能。</p>
 <h2>常见坑</h2>
 <ul>
-<li>注意 <code>test</code> 文件中的<strong>边界断言</strong>——空输入、零值、负数、单元素等情况。</li>
+<li>对照断言检查返回值和类型。再试一个用例没有覆盖的输入。</li>
 <li>仔细看 <code>TODO</code> 注释的提示，不要改函数签名。</li>
 <li>如果测试报错，先看错误信息定位问题，再修改 <code>exercise</code>。</li>
 </ul>
 <h2>动手</h2>
 <p>打开 <code>exercise.rs</code>，按 <code>TODO</code> 补完代码，然后：</p>
-<pre><code class="language-bash">track run --lang rust 14-enum-result
+<pre><code class="language-bash">python rehab.py run --lang rust 14-enum-result
 </code></pre>
-<p>测试变绿即掌握。</p>
+<p>通过后，合上示例，试着解释一条断言为什么成立。下次复习时再从骨架写一遍。</p>
 <h2>延伸阅读</h2>
 <ul>
 <li><a href="https://doc.rust-lang.org">Rust 官方文档</a></li>

@@ -6,3 +6,4 @@ prerequisites = ["cpp/composite/struct"]
 introduced = "cpp17"
 tags = ["structured-bindings", "destructure", "cpp17"]
 objective = "用结构化绑定一次解构 struct/pair/tuple。"
+task = "保留原状态码，负数搭配 error，其余搭配 ok。用结构化绑定检查结果。"

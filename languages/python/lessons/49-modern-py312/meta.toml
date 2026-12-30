@@ -6,3 +6,4 @@ prerequisites = ["py/modern/type-hints-advanced"]
 introduced = "py3.12"
 tags = ["py312", "type-param"]
 objective = "Python 3.12 新特性。"
+task = "根据解释器主次版本判断是否达到 3.12，检查 3.9 和 4.0 两个边界。"

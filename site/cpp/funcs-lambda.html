@@ -8,12 +8,13 @@
 </head>
 <body>
 <nav class="top"><div class="wrap">
-  <strong>lang-rehab · C++</strong>
+  <a href="../index.html#home/cpp"><strong>LangRehab · C++</strong></a>
   <a href="../cpp.html">← 返回特性目录</a>
 </div></nav>
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-cpp11">cpp11</span></p>
   <h1>lambda 表达式</h1>
+  <aside class="practice"><p>返回加法闭包。即使创建函数已返回，也要保留当时的增量。</p><a href="../index.html#practice/cpp/18-funcs-lambda">进入练习 →</a></aside>
   <h2>学习目标</h2>
 <ul>
 <li>用 lambda 写<strong>匿名函数</strong>（闭包）。</li>
@@ -41,15 +42,15 @@ auto add_ref = [&amp;n](int x) { n = x; };        // 按引用捕获 n（可改�
 </ul>
 <h2>动手</h2>
 <p>打开 <code>exercise.cpp</code>，按 <code>// TODO</code> 让 <code>adder(n)</code> 返回"加 n"的 lambda（按值捕获 n），然后：</p>
-<pre><code class="language-bash">track run --lang cpp 18-funcs-lambda
+<pre><code class="language-bash">python rehab.py run --lang cpp 18-funcs-lambda
 </code></pre>
-<p>测试变绿即掌握。</p>
+<p>通过后，合上示例，试着解释一条断言为什么成立。下次复习时再从骨架写一遍。</p>
 <h2>延伸阅读</h2>
 <ul>
-<li><a href="https://en.cppreference.com/w/cpp/language/functions">C++ 官方文档</a></li>
+<li><a href="https://en.cppreference.com/w/cpp/language/functions">cppreference 语言参考</a></li>
 <li>本节引入标准：cpp11</li>
-<li>上一节：函数指针与 std::function（）</li>
-<li>下一节：泛型 lambda（）</li>
+<li>上一节：函数指针与 std::function</li>
+<li>下一节：泛型 lambda</li>
 </ul>
 </article>
 </body>

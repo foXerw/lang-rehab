@@ -43,12 +43,12 @@ int add(int, int);                              // 声明（定义在 .cpp）
 打开 `exercise.cpp`，按 `// TODO` 让 `computed_value` 返回 42（`inline` 让它可安全放在头文件），然后：
 
 ```bash
-track run --lang cpp 58-advanced-compilation-model
+python rehab.py run --lang cpp 58-advanced-compilation-model
 ```
 
-测试变绿即掌握。**恭喜——这是 58 节课程的最后一节！** 🎉
+通过后，合上示例，试着解释一条断言为什么成立。下次复习时再从骨架写一遍。**恭喜——这是 58 节课程的最后一节！** 🎉
 
 ## 延伸阅读
-- [C++ 官方文档](https://en.cppreference.com/w/cpp/language)
+- [cppreference 语言参考](https://en.cppreference.com/w/cpp/language)
 - 本节引入标准：cpp98
-- 上一节：工具链: CMake/clang-tidy/sanitizers/gdb（）
+- 上一节：工具链: CMake/clang-tidy/sanitizers/gdb

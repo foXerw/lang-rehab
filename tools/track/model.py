@@ -19,6 +19,7 @@ class Lesson:
     dir: str          # lesson directory basename, e.g. "01-basics-hello"
     lang: str         # language key, e.g. "cpp"
     path: Path        # absolute path to the lesson directory
+    task: str = ""
 
 
 @dataclass
@@ -64,6 +65,7 @@ def discover_lessons(language: Language) -> list[Lesson]:
                 introduced=meta.get("introduced", ""),
                 objective=meta.get("objective", ""),
                 tags=list(meta.get("tags", [])),
+                task=meta.get("task", ""),
                 dir=lesson_dir.name,
                 lang=language.key,
                 path=lesson_dir.resolve(),

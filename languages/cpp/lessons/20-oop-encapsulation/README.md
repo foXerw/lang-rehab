@@ -34,12 +34,12 @@ private:
 打开 `exercise.cpp`，按 `// TODO` 补完 `deposit`/`withdraw`/`balance`（withdraw 要守住"不可透支"），然后：
 
 ```bash
-track run --lang cpp 20-oop-encapsulation
+python rehab.py run --lang cpp 20-oop-encapsulation
 ```
 
-测试变绿即掌握。
+通过后，合上示例，试着解释一条断言为什么成立。下次复习时再从骨架写一遍。
 
 ## 延伸阅读
-- [C++ 官方文档](https://en.cppreference.com/w/cpp/language/classes)
+- [cppreference 语言参考](https://en.cppreference.com/w/cpp/language/classes)
 - 本节引入标准：cpp98
-- 下一节：继承（）
+- 下一节：继承

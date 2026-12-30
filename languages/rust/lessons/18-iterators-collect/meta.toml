@@ -6,3 +6,4 @@ prerequisites = ["rs/iterators/basics"]
 introduced = "rs2015"
 tags = ["collect", "map", "Vec"]
 objective = "用 collect 转换集合。"
+task = "把每个元素翻倍并收集到新的向量中。"

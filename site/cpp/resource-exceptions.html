@@ -8,12 +8,13 @@
 </head>
 <body>
 <nav class="top"><div class="wrap">
-  <strong>lang-rehab · C++</strong>
+  <a href="../index.html#home/cpp"><strong>LangRehab · C++</strong></a>
   <a href="../cpp.html">← 返回特性目录</a>
 </div></nav>
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-cpp98">cpp98</span></p>
   <h1>异常与异常安全等级</h1>
+  <aside class="practice"><p>非负输入翻倍，负数抛出 std::invalid_argument。</p><a href="../index.html#practice/cpp/29-resource-exceptions">进入练习 →</a></aside>
   <h2>学习目标</h2>
 <ul>
 <li>用 <code>throw</code> 抛出、<code>try</code>/<code>catch</code> 捕获异常。</li>
@@ -46,15 +47,15 @@ try {
 </ul>
 <h2>动手</h2>
 <p>打开 <code>exercise.cpp</code>，按 <code>// TODO</code> 让 <code>double_or_throw</code> 在 <code>n&lt;0</code> 时抛 <code>std::invalid_argument</code>，然后：</p>
-<pre><code class="language-bash">track run --lang cpp 29-resource-exceptions
+<pre><code class="language-bash">python rehab.py run --lang cpp 29-resource-exceptions
 </code></pre>
 <p>测试变绿即掌握（doctest 用 <code>CHECK_THROWS_AS</code> 验证抛出）。</p>
 <h2>延伸阅读</h2>
 <ul>
-<li><a href="https://en.cppreference.com/w/cpp/memory">C++ 官方文档</a></li>
+<li><a href="https://en.cppreference.com/w/cpp/memory">cppreference 语言参考</a></li>
 <li>本节引入标准：cpp98</li>
-<li>上一节：unique_ptr / shared_ptr / weak_ptr（）</li>
-<li>下一节：三/五/零法则（）</li>
+<li>上一节：unique_ptr / shared_ptr / weak_ptr</li>
+<li>下一节：三/五/零法则</li>
 </ul>
 </article>
 </body>

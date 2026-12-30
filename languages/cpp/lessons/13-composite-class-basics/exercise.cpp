@@ -4,10 +4,10 @@ class Counter {
 public:
     Counter() : count_(0) {}      // 构造函数：成员初始化列表
     void increment() {
-        // TODO: 自增 count_
+        // TODO
     }
     int value() const {
-        // TODO: 返回 count_
+        // TODO
         return 0;  // 占位
     }
 private:

@@ -6,3 +6,4 @@ prerequisites = ["cs/errors/custom-exceptions"]
 introduced = "cs6"
 tags = ["using", "IDisposable", "dispose"]
 objective = "用 using 自动释放资源。"
+task = "在受控作用域内读取资源的 Tag，保证退出时释放资源。"

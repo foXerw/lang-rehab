@@ -6,3 +6,4 @@ prerequisites = ["cpp/concurrency/thread"]
 introduced = "cpp11"
 tags = ["async", "future", "promise", "cpp11"]
 objective = "用 std::async 异步执行任务，用 future 获取结果。"
+task = "异步计算输入的两倍，返回一个可读取结果的 future。"

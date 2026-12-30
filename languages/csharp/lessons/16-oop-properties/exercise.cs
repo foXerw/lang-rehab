@@ -6,6 +6,7 @@ public class ClampedInt
     public int Value
     {
         get => _value;
-        set => _value = value >= 0 ? value : 0;
+        // TODO
+        set => _value = value;
     }
 }

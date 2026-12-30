@@ -6,3 +6,4 @@ prerequisites = ["cpp/modern/modules"]
 introduced = "cpp20"
 tags = ["rewrite", "ranges", "concepts", "synthesis", "cpp20"]
 objective = "综合用 concepts + ranges 写现代、类型安全、声明式代码。"
+task = "用范围筛选并累加正数，空范围或没有正数时返回 0。"

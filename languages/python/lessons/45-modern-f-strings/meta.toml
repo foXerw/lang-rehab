@@ -6,3 +6,4 @@ prerequisites = ["py/concurrency/concurrent-futures"]
 introduced = "py3.6"
 tags = ["f-string", "format"]
 objective = "f-string 格式化。"
+task = "把姓名与年龄格式化成 Ada is 36 years old 这样的句子。"

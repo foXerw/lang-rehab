@@ -6,3 +6,4 @@ prerequisites = ["js/async/promise-all"]
 introduced = "es2015"
 tags = ["setTimeout", "delay"]
 objective = "用 setTimeout。"
+task = "创建一个等待给定毫秒数后才兑现的 Promise。"

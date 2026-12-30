@@ -10,7 +10,7 @@ public static class Exercise
 {
     public static string UseResource()
     {
-        // TODO: using var r = new FakeResource(); return r.Tag;
+        // TODO
         return "";
     }
 }

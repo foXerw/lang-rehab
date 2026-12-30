@@ -8,12 +8,13 @@
 </head>
 <body>
 <nav class="top"><div class="wrap">
-  <strong>lang-rehab · C++</strong>
+  <a href="../index.html#home/cpp"><strong>LangRehab · C++</strong></a>
   <a href="../cpp.html">← 返回特性目录</a>
 </div></nav>
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-cpp98">cpp98</span></p>
   <h1>未定义行为 (UB) 与常见坑</h1>
+  <aside class="practice"><p>安全读取数组下标 n/2 的值。空指针或长度非正时返回 0。</p><a href="../index.html#practice/cpp/56-advanced-ub">进入练习 →</a></aside>
   <h2>学习目标</h2>
 <ul>
 <li>识别 C++ 中最常见的<strong>未定义行为（UB）</strong>。</li>
@@ -70,15 +71,15 @@
 </ul>
 <h2>动手</h2>
 <p>打开 <code>exercise.cpp</code>，按 <code>// TODO</code> 补完 <code>safe_middle</code>（加空指针/越界保护），然后：</p>
-<pre><code class="language-bash">track run --lang cpp 56-advanced-ub
+<pre><code class="language-bash">python rehab.py run --lang cpp 56-advanced-ub
 </code></pre>
-<p>测试变绿即掌握。</p>
+<p>通过后，合上示例，试着解释一条断言为什么成立。下次复习时再从骨架写一遍。</p>
 <h2>延伸阅读</h2>
 <ul>
-<li><a href="https://en.cppreference.com/w/cpp/language">C++ 官方文档</a></li>
+<li><a href="https://en.cppreference.com/w/cpp/language">cppreference 语言参考</a></li>
 <li>本节引入标准：cpp98</li>
-<li>上一节：type traits（）</li>
-<li>下一节：工具链: CMake/clang-tidy/sanitizers/gdb（）</li>
+<li>上一节：type traits</li>
+<li>下一节：工具链: CMake/clang-tidy/sanitizers/gdb</li>
 </ul>
 </article>
 </body>

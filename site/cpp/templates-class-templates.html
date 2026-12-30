@@ -8,12 +8,13 @@
 </head>
 <body>
 <nav class="top"><div class="wrap">
-  <strong>lang-rehab · C++</strong>
+  <a href="../index.html#home/cpp"><strong>LangRehab · C++</strong></a>
   <a href="../cpp.html">← 返回特性目录</a>
 </div></nav>
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-cpp98">cpp98</span></p>
   <h1>类模板</h1>
+  <aside class="practice"><p>补完泛型容器的读取方法，支持整数和字符串。</p><a href="../index.html#practice/cpp/32-templates-class-templates">进入练习 →</a></aside>
   <h2>学习目标</h2>
 <ul>
 <li>用 <code>template &lt;typename T&gt; class C</code> 把类的"元素类型"参数化。</li>
@@ -44,15 +45,15 @@ bi.get();                   // 42
 </ul>
 <h2>动手</h2>
 <p>打开 <code>exercise.cpp</code>，按 <code>// TODO</code> 让 <code>get()</code> 返回存储的值，然后：</p>
-<pre><code class="language-bash">track run --lang cpp 32-templates-class-templates
+<pre><code class="language-bash">python rehab.py run --lang cpp 32-templates-class-templates
 </code></pre>
 <p>测试变绿即掌握（<code>Box&lt;int&gt;</code> 与 <code>Box&lt;std::string&gt;</code> 都能存取）。</p>
 <h2>延伸阅读</h2>
 <ul>
-<li><a href="https://en.cppreference.com/w/cpp/language/templates">C++ 官方文档</a></li>
+<li><a href="https://en.cppreference.com/w/cpp/language/templates">cppreference 语言参考</a></li>
 <li>本节引入标准：cpp98</li>
-<li>上一节：函数模板（）</li>
-<li>下一节：特化与偏特化（）</li>
+<li>上一节：函数模板</li>
+<li>下一节：特化与偏特化</li>
 </ul>
 </article>
 </body>

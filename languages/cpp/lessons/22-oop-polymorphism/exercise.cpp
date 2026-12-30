@@ -10,7 +10,7 @@ public:
 class Dog : public Animal {
 public:
     std::string speak() const override {                  // override（C++11）：显式标注改写
-        // TODO: 返回 "Woof"
+        // TODO
         return "";   // 占位
     }
 };
@@ -18,7 +18,7 @@ public:
 class Cat : public Animal {
 public:
     std::string speak() const override {
-        // TODO: 返回 "Meow"
+        // TODO
         return "";   // 占位
     }
 };

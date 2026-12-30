@@ -6,3 +6,4 @@ prerequisites = ["cs/linq/deferred"]
 introduced = "cs6"
 tags = ["from", "select", "where", "query"]
 objective = "用 LINQ 查询表达式（from...select）。"
+task = "用查询表达式筛选大于 2 的整数，再计算各自的平方。"

@@ -8,12 +8,13 @@
 </head>
 <body>
 <nav class="top"><div class="wrap">
-  <strong>lang-rehab · C++</strong>
+  <a href="../index.html#home/cpp"><strong>LangRehab · C++</strong></a>
   <a href="../cpp.html">← 返回特性目录</a>
 </div></nav>
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-cpp17">cpp17</span></p>
   <h1>结构化绑定</h1>
+  <aside class="practice"><p>保留原状态码，负数搭配 error，其余搭配 ok。用结构化绑定检查结果。</p><a href="../index.html#practice/cpp/15-composite-structured-bindings">进入练习 →</a></aside>
   <h2>学习目标</h2>
 <ul>
 <li>用结构化绑定（C++17）<strong>一次解构</strong> struct / pair / tuple / 数组到多个变量。</li>
@@ -40,14 +41,14 @@ auto [i, d] = p;          // i==1, d==2.0
 </ul>
 <h2>动手</h2>
 <p>打开 <code>exercise.cpp</code>，按 <code>// TODO</code> 补完 <code>make_result</code>（按 code 正负返回不同 Result），然后：</p>
-<pre><code class="language-bash">track run --lang cpp 15-composite-structured-bindings
+<pre><code class="language-bash">python rehab.py run --lang cpp 15-composite-structured-bindings
 </code></pre>
-<p>测试变绿即掌握。（测试本身演示了结构化绑定：<code>auto [code, msg] = make_result(42);</code>。）</p>
+<p>通过后，合上示例，试着解释一条断言为什么成立。下次复习时再从骨架写一遍。（测试本身演示了结构化绑定：<code>auto [code, msg] = make_result(42);</code>。）</p>
 <h2>延伸阅读</h2>
 <ul>
-<li><a href="https://en.cppreference.com/w/cpp/language/classes">C++ 官方文档</a></li>
+<li><a href="https://en.cppreference.com/w/cpp/language/classes">cppreference 语言参考</a></li>
 <li>本节引入标准：cpp17</li>
-<li>上一节：enum / enum class（）</li>
+<li>上一节：enum / enum class</li>
 </ul>
 </article>
 </body>

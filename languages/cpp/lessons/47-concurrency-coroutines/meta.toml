@@ -6,3 +6,4 @@ prerequisites = ["cpp/concurrency/async-future"]
 introduced = "cpp20"
 tags = ["coroutine", "co-return", "co-await", "cpp20"]
 objective = "用 C++20 协程（co_return / co_await）写可暂停恢复的函数。"
+task = "让协程返回输入的两倍，保留已有的 Task 和帧管理逻辑。"

@@ -6,3 +6,4 @@ prerequisites = ["cs/collections/ienumerable"]
 introduced = "cs6"
 tags = ["class", "constructor", "property"]
 objective = "用 class 定义类型、构造函数、属性。"
+task = "读取实例姓名并生成形如 Hello, Ada! 的问候语。"

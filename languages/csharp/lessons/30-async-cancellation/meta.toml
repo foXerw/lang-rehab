@@ -6,3 +6,4 @@ prerequisites = ["cs/async/whenall"]
 introduced = "cs6"
 tags = ["CancellationToken", "cancel"]
 objective = "用 CancellationToken 取消异步操作。"
+task = "识别取消请求，已取消时返回 true，正常完成时返回 false。"

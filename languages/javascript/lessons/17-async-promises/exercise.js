@@ -1,5 +1,5 @@
 function resolveValue(v) {
     // TODO
-    return Promise.resolve(v);
+    return Promise.resolve();
 }
 module.exports = { resolveValue };

@@ -7,7 +7,7 @@ public static class Exercise
 {
     public static string Describe(AnimalP a)
     {
-        // TODO: return a.Speak();
+        // TODO
         return "";
     }
 }

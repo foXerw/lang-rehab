@@ -6,3 +6,4 @@ prerequisites = ["py/oop/class-basics"]
 introduced = "py3.6"
 tags = ["inheritance", "super"]
 objective = "用继承表达 IS-A。"
+task = "让 Dog 覆盖父类的发声行为并返回 Woof，父类保持原样。"

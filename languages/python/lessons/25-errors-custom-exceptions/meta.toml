@@ -6,3 +6,4 @@ prerequisites = ["py/errors/try-except"]
 introduced = "py3.6"
 tags = ["exception", "raise"]
 objective = "定义自己的异常类。"
+task = "负年龄抛出 InvalidAgeError，其他年龄原样返回。"

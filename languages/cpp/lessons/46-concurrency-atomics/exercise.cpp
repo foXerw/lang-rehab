@@ -3,6 +3,6 @@
 
 // 原子地给 *counter 加上 delta，返回加之前的旧值。
 int atomic_add(std::atomic<int>* counter, int delta) {
-    // TODO: return counter->fetch_add(delta);
+    // TODO
     return 0;   // 占位
 }

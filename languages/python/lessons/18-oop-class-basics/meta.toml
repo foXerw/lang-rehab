@@ -6,3 +6,4 @@ prerequisites = ["py/funcs/generators"]
 introduced = "py3.6"
 tags = ["class", "init", "self"]
 objective = "用 class 定义类、__init__、实例方法。"
+task = "在实例方法里读取姓名，返回形如 Hello, Ada! 的问候语。"

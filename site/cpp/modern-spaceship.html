@@ -8,12 +8,13 @@
 </head>
 <body>
 <nav class="top"><div class="wrap">
-  <strong>lang-rehab · C++</strong>
+  <a href="../index.html#home/cpp"><strong>LangRehab · C++</strong></a>
   <a href="../cpp.html">← 返回特性目录</a>
 </div></nav>
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-cpp20">cpp20</span></p>
   <h1>三路比较 &lt;=&gt;</h1>
+  <aside class="practice"><p>用版本号的默认比较规则判断第一个版本是否更新，相等时返回 false。</p><a href="../index.html#practice/cpp/49-modern-spaceship">进入练习 →</a></aside>
   <h2>学习目标</h2>
 <ul>
 <li>用 <code>operator&lt;=&gt;</code>（spaceship 运算符）一次性为类型生成全部比较（<code>&lt;</code> <code>&lt;=</code> <code>&gt;</code> <code>&gt;=</code> <code>==</code> <code>!=</code>）。</li>
@@ -46,15 +47,15 @@ v1 == v2;   // false（自动生成）
 </ul>
 <h2>动手</h2>
 <p>打开 <code>exercise.cpp</code>，按 <code>// TODO</code> 让 <code>is_newer</code> 用 <code>a &gt; b</code>（由 <code>&lt;=&gt;</code> 自动生成），然后：</p>
-<pre><code class="language-bash">track run --lang cpp 49-modern-spaceship
+<pre><code class="language-bash">python rehab.py run --lang cpp 49-modern-spaceship
 </code></pre>
-<p>测试变绿即掌握。</p>
+<p>通过后，合上示例，试着解释一条断言为什么成立。下次复习时再从骨架写一遍。</p>
 <h2>延伸阅读</h2>
 <ul>
-<li><a href="https://en.cppreference.com/w/cpp/language/cpp23">C++ 官方文档</a></li>
+<li><a href="https://en.cppreference.com/w/cpp/language/cpp23">cppreference 语言参考</a></li>
 <li>本节引入标准：cpp20</li>
-<li>上一节：constexpr/consteval/constinit（）</li>
-<li>下一节：modules（）</li>
+<li>上一节：constexpr/consteval/constinit</li>
+<li>下一节：modules</li>
 </ul>
 </article>
 </body>

@@ -6,3 +6,4 @@ prerequisites = ["cpp/templates/function-templates"]
 introduced = "cpp98"
 tags = ["ub", "undefined-behavior", "pitfalls", "safety"]
 objective = "识别并避免未定义行为：越界、空指针、溢出、悬空。"
+task = "安全读取数组下标 n/2 的值。空指针或长度非正时返回 0。"

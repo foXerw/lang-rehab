@@ -2,7 +2,7 @@
 #include <string>
 
 int add(int a, int b) {
-    // TODO: 返回 a + b
+    // TODO
     return 0;
 }
 
@@ -13,6 +13,6 @@ void triple(int& x) {
 
 // 默认参数在声明处给出（这里即定义处）。
 std::string greet(const std::string& name, const std::string& greeting = "Hello") {
-    // TODO: 返回 "<greeting>, <name>"
+    // TODO
     return "";
 }

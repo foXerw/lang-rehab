@@ -8,12 +8,13 @@
 </head>
 <body>
 <nav class="top"><div class="wrap">
-  <strong>lang-rehab · C++</strong>
+  <a href="../index.html#home/cpp"><strong>LangRehab · C++</strong></a>
   <a href="../cpp.html">← 返回特性目录</a>
 </div></nav>
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-cpp98">cpp98</span></p>
   <h1>动态内存 new/delete</h1>
+  <aside class="practice"><p>分别分配一个整数和一段填满指定值的数组，把释放责任交给调用者。</p><a href="../index.html#practice/cpp/10-memory-new-delete">进入练习 →</a></aside>
   <h2>学习目标</h2>
 <ul>
 <li>用 <code>new</code> / <code>delete</code> 在堆上分配与释放单个对象。</li>
@@ -40,15 +41,15 @@ delete[] a;             // 数组用 delete[]
 </ul>
 <h2>动手</h2>
 <p>打开 <code>exercise.cpp</code>，按 <code>// TODO</code> 补完 <code>make_int</code>（<code>new int(v)</code>）和 <code>make_array</code>（<code>new int[n]</code> 填充），然后：</p>
-<pre><code class="language-bash">track run --lang cpp 10-memory-new-delete
+<pre><code class="language-bash">python rehab.py run --lang cpp 10-memory-new-delete
 </code></pre>
-<p>测试变绿即掌握。</p>
+<p>通过后，合上示例，试着解释一条断言为什么成立。下次复习时再从骨架写一遍。</p>
 <h2>延伸阅读</h2>
 <ul>
-<li><a href="https://en.cppreference.com/w/cpp/memory">C++ 官方文档</a></li>
+<li><a href="https://en.cppreference.com/w/cpp/memory">cppreference 语言参考</a></li>
 <li>本节引入标准：cpp98</li>
-<li>上一节：const 与 constexpr（）</li>
-<li>下一节：string 与 string_view（）</li>
+<li>上一节：const 与 constexpr</li>
+<li>下一节：string 与 string_view</li>
 </ul>
 </article>
 </body>

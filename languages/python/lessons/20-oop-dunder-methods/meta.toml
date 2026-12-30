@@ -6,3 +6,4 @@ prerequisites = ["py/oop/class-basics"]
 introduced = "py3.6"
 tags = ["dunder", "str", "len"]
 objective = "用 __str__/__len__ 自定义行为。"
+task = "让 len 和 str 都能用于栈，字符串格式为 Stack(元素个数)。"

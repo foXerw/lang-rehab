@@ -6,3 +6,4 @@ prerequisites = ["rs/functional/zip"]
 introduced = "rs2015"
 tags = ["panic", "unwrap", "expect"]
 objective = "理解 panic 与 Result 的使用场景。"
+task = "安全读取给定下标，越界时返回 0。"

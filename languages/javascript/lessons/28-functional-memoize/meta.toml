@@ -6,3 +6,4 @@ prerequisites = ["js/functional/currying"]
 introduced = "es2015"
 tags = ["memoize", "cache"]
 objective = "用闭包记忆化。"
+task = "缓存单参数函数的计算结果。同一参数重复调用时只执行一次原函数。"

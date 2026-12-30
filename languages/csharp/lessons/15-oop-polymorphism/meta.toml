@@ -6,3 +6,4 @@ prerequisites = ["cs/oop/interface"]
 introduced = "cs6"
 tags = ["polymorphism", "virtual"]
 objective = "通过基类引用实现运行时多态。"
+task = "通过基类参数调用虚方法，按实例实际类型得到不同的声音。"

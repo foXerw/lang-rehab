@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+from tempfile import NamedTemporaryFile
 from pathlib import Path
 
 from track.graph import recommended_order
@@ -33,7 +34,13 @@ class ProgressStore:
         return {lid for lid in self.data if self.is_done(lid)}
 
     def save(self) -> None:
-        self.path.write_text(json.dumps(self.data, indent=2, ensure_ascii=False), encoding="utf-8")
+        payload = json.dumps(self.data, indent=2, ensure_ascii=False)
+        with NamedTemporaryFile("w", dir=self.path.parent, encoding="utf-8", delete=False) as tmp:
+            tmp.write(payload)
+        try:
+            Path(tmp.name).replace(self.path)
+        finally:
+            Path(tmp.name).unlink(missing_ok=True)
 
 
 def _bar(done: int, total: int, width: int = 14) -> str:

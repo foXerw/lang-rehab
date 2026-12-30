@@ -6,3 +6,4 @@ prerequisites = ["rs/enum/option"]
 introduced = "rs2015"
 tags = ["Result", "?"]
 objective = "用 Result 处理错误。"
+task = "解析严格为正的整数，非正数和格式错误都要返回错误。"

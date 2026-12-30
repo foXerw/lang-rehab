@@ -6,3 +6,4 @@ prerequisites = ["py/oop/dunder-methods"]
 introduced = "py3.6"
 tags = ["property", "getter"]
 objective = "用 @property 定义计算属性。"
+task = "把摄氏温度转换为可直接读取的华氏温度属性。"

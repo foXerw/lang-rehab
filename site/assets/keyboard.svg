@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 264" fill="none">
+<defs>
+  <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#b2a4f5"/></pattern>
+  <radialGradient id="fade"><stop offset=".55" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+  <mask id="edge"><ellipse cx="255" cy="134" rx="243" ry="158" fill="url(#fade)"/></mask>
+  <g id="cap" stroke-linejoin="round" stroke="#272441" stroke-width="2.8">
+    <path d="M-64 1l-3 31q0 7 7 10l52 26q8 4 16 0l52-26q7-3 7-10L64 1Z" fill="var(--front,#aca4e9)"/>
+    <path d="M0 69q4 1 8-1l52-26q7-3 7-10L64 1 0 29Z" stroke="none" fill="currentColor"/>
+    <path fill="none" d="M0 69V31M0 69q4 1 8-1l52-26q7-3 7-10L64 1"/>
+    <path d="M-59-6l49-24q10-5 20 0L59-6q11 6 0 12L10 30q-10 5-20 0L-59 6q-11-6 0-12Z" fill="inherit"/>
+    <path d="M-56-3l47-23q9-4 18 0L56-3" stroke="#fff" stroke-width="3" opacity=".58" stroke-linecap="round"/>
+    <path d="M-59 13l-1 18q0 4 5 6" stroke="white" stroke-width="3" stroke-linecap="round" opacity=".42"/>
+  </g>
+  <path id="star" d="M0-17C2-5 4-2 15 0 4 2 2 5 0 17-2 5-4 2-15 0-4-2-2-5 0-17Z" stroke="#272441" stroke-width="2.2" stroke-linejoin="round"/>
+</defs>
+<path fill="url(#dots)" mask="url(#edge)" d="M0 0h480v264H0z"/>
+<path d="M44 131q-17 9 2 19l202 101q19 10 38 1l166-83q16-8-2-17L240 48q-11-5-23 0Z" fill="#cfc6ff"/>
+<path d="m33 166 151 75m149 0 97-48M336 43l44 22" stroke="#ad9cfa" stroke-width="2.2" stroke-linecap="round"/>
+<g fill="#fcfbff" color="#8982c7">
+ <g transform="translate(193 49)">
+  <use href="#cap"/>
+  <path d="M-23 4q11 5 17-2 5-5 11-3-5-4 1-7t13-1M23-4q-11-5-17 2-5 5-11 3 5 4-1 7t-13 1" stroke="#35304d" stroke-width="4" fill="none" stroke-linecap="round"/>
+ </g>
+ <g transform="translate(266 85)">
+  <use href="#cap"/>
+  <path d="m-18-1 22-11m-8 24 22-11M-17-7l34 14M-20 1l24 10M-4-11 20-1" stroke="#343051" stroke-width="4" stroke-linecap="round"/>
+ </g>
+ <g transform="translate(339 121)" fill="#947bff" color="#5135c0" style="--front:#7558ef">
+  <use href="#cap"/>
+  <path d="m-15 6 26-13m-17-3 20 2 3 11" stroke="white" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+ </g>
+ <g transform="translate(412 157)">
+  <use href="#cap"/>
+  <path d="m-15-7 30 14m0-14L-15 7M-20 0h40M0-11v22" stroke="#373351" stroke-width="4" stroke-linecap="round"/>
+ </g>
+ <g transform="translate(118 86)" fill="#8668ff" style="--front:#694bea" color="#4931b4">
+  <use href="#cap"/>
+  <path d="m-8-11-20 2 4 10M8 11l20-2-4-10M-6 11 6-11" stroke="white" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+ </g>
+ <g transform="translate(191 122)">
+  <use href="#cap"/>
+  <path d="m-13 7 25-13" stroke="#362f58" stroke-width="5" stroke-linecap="round"/>
+ </g>
+</g>
+<g transform="translate(264 158)" stroke="#272441" stroke-width="2.8" stroke-linejoin="round">
+ <path d="M-64 1l-3 31q0 7 7 10l125 62q8 4 16 0l52-26q7-3 7-10l-3-31Z" fill="#a5d842"/>
+ <path d="M73 106q4 0 8-2l52-26q7-3 7-10l-3-31-64 27Z" fill="#76ac36"/>
+ <path d="M-59-6l49-24q10-5 20 0l122 60q11 6 0 12L83 66q-10 5-20 0L-59 6q-11-6 0-12Z" fill="#d1fa6c"/>
+ <path d="M-56-3l47-23q9-4 18 0l118 58M-59 13l-1 18q0 4 5 6" stroke="#f6ffcb" stroke-width="3.4" stroke-linecap="round"/>
+ <path d="M-13-7h28m-28 0 3 15M-13-7l36 18 22-11" stroke-width="4.5" stroke-linecap="round"/>
+ <text transform="matrix(.87 .43 -.87 .43 24 24)" font-size="29" font-weight="bold" font-family="Arial,sans-serif" stroke="none" fill="#282442">Enter</text>
+</g>
+<use href="#star" transform="translate(65 40)" fill="#d4ff73"/>
+<use href="#star" transform="translate(399 65) scale(.85)" fill="#a394ff"/>
+<use href="#star" transform="translate(86 212) scale(.72)" fill="white"/>
+<g stroke="#443982" stroke-width="2.5" stroke-linecap="round">
+ <path d="m39 69 9 5m-19 9 14 3m242-51 6-14m6 20 14-9M164 210v11m-5-5h10"/>
+ <circle cx="350" cy="79" r="4" fill="#d8fc7a"/><circle cx="39" cy="196" r="4" fill="#9983ff"/>
+</g>
+</svg>

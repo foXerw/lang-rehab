@@ -9,6 +9,11 @@ struct Pair {
     Pair(A a, B b) : first(a), second(b) {}
 };
 
+double get_second() {
+    Pair p(1, 2.5);
+    return p.second;
+}
+
 int main() {
     Pair p(1, 2.5);                 // CTAD：推导为 Pair<int,double>，无需写 <int,double>
     std::cout << p.first << " " << p.second << "\n";   // 1 2.5

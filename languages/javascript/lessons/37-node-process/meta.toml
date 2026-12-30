@@ -6,3 +6,4 @@ prerequisites = ["js/node/path"]
 introduced = "es2015"
 tags = ["process", "env"]
 objective = "理解 process。"
+task = "读取当前 Node.js 的版本字符串。"

@@ -15,6 +15,6 @@
 #include <string>
 
 std::optional<std::string> greet(bool ok) {
-    // TODO: if (ok) return "hello"; return std::nullopt;
+    // TODO
     return std::nullopt;   // 占位
 }

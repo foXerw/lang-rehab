@@ -6,3 +6,4 @@ prerequisites = ["cs/collections/dictionary"]
 introduced = "cs6"
 tags = ["LINQ", "Where", "Select"]
 objective = "用 LINQ 过滤与投影。"
+task = "先过滤掉非正数，再将保留的每个元素翻倍。"

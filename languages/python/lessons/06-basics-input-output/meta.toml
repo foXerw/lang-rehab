@@ -6,3 +6,4 @@ prerequisites = ["py/basics/functions"]
 introduced = "py3.6"
 tags = ["print", "input", "file", "formatting"]
 objective = "用 print 格式化输出、读写文件。"
+task = "将摄氏温度格式化成摄氏和华氏对照文本，再按空白分隔统计单词。"

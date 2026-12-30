@@ -11,7 +11,7 @@ class C : virtual public A {};
 class D : public B, public C {         // 多继承
 public:
     int from_a() const {
-        // TODO: 返回 A::value()（虚继承下 D 只有一个 A 子对象，调用无二义）
+        // TODO
         return 0;   // 占位
     }
 };

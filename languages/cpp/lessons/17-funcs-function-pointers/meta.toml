@@ -6,3 +6,4 @@ prerequisites = ["cpp/funcs/overloading"]
 introduced = "cpp98"
 tags = ["function-pointer", "std-function", "callback"]
 objective = "用函数指针（与 std::function）把函数当值传递，实现回调。"
+task = "把给定整数交给传入的可调用对象，返回调用结果。"

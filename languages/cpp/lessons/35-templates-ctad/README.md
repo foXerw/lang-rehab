@@ -30,13 +30,13 @@ Pair q(std::string("x"), 3);    // CTAD → Pair<std::string,int>
 打开 `exercise.cpp`，按 `// TODO` 用 CTAD 写 `Pair p(1, 2.5);` 并返回 `p.second`，然后：
 
 ```bash
-track run --lang cpp 35-templates-ctad
+python rehab.py run --lang cpp 35-templates-ctad
 ```
 
 测试变绿即掌握（`Pair p(1, 2.5)` 无需手写模板参数）。
 
 ## 延伸阅读
-- [C++ 官方文档](https://en.cppreference.com/w/cpp/language/templates)
+- [cppreference 语言参考](https://en.cppreference.com/w/cpp/language/templates)
 - 本节引入标准：cpp17
-- 上一节：可变参数模板（）
-- 下一节：concepts 与约束（）
+- 上一节：可变参数模板
+- 下一节：concepts 与约束

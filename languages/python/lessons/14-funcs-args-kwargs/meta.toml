@@ -6,3 +6,4 @@ prerequisites = ["py/funcs/lambda"]
 introduced = "py3.6"
 tags = ["args", "kwargs", "variadic"]
 objective = "用 *args/**kwargs 接收可变参数。"
+task = "统计位置参数和关键字参数总数，允许不传参数。"

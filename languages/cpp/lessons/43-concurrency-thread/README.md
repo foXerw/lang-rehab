@@ -37,12 +37,12 @@ t2.join();
 打开 `exercise.cpp`，按 `// TODO` 在新线程中设值并 join，然后：
 
 ```bash
-track run --lang cpp 43-concurrency-thread
+python rehab.py run --lang cpp 43-concurrency-thread
 ```
 
-测试变绿即掌握。
+通过后，合上示例，试着解释一条断言为什么成立。下次复习时再从骨架写一遍。
 
 ## 延伸阅读
-- [C++ 官方文档](https://en.cppreference.com/w/cpp/thread)
+- [cppreference 语言参考](https://en.cppreference.com/w/cpp/thread)
 - 本节引入标准：cpp11
-- 下一节：mutex / lock_guard / lock（）
+- 下一节：mutex / lock_guard / lock

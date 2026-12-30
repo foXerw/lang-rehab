@@ -6,7 +6,7 @@ public class Greeter
     public Greeter(string name) => Name = name;
     public string Greet()
     {
-        // TODO: return $"Hello, {Name}!";
+        // TODO
         return "";
     }
 }

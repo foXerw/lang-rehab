@@ -6,3 +6,4 @@ prerequisites = ["rs/async/await"]
 introduced = "rs2015"
 tags = ["mod", "pub", "use"]
 objective = "理解模块与可见性。"
+task = "取出当前 exercise 模块的完整路径，避免硬编码包名。"

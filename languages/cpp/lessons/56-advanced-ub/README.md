@@ -31,13 +31,13 @@
 打开 `exercise.cpp`，按 `// TODO` 补完 `safe_middle`（加空指针/越界保护），然后：
 
 ```bash
-track run --lang cpp 56-advanced-ub
+python rehab.py run --lang cpp 56-advanced-ub
 ```
 
-测试变绿即掌握。
+通过后，合上示例，试着解释一条断言为什么成立。下次复习时再从骨架写一遍。
 
 ## 延伸阅读
-- [C++ 官方文档](https://en.cppreference.com/w/cpp/language)
+- [cppreference 语言参考](https://en.cppreference.com/w/cpp/language)
 - 本节引入标准：cpp98
-- 上一节：type traits（）
-- 下一节：工具链: CMake/clang-tidy/sanitizers/gdb（）
+- 上一节：type traits
+- 下一节：工具链: CMake/clang-tidy/sanitizers/gdb

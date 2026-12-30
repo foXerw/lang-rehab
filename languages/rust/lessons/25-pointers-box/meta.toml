@@ -6,3 +6,4 @@ prerequisites = ["rs/traits/dyn"]
 introduced = "rs2015"
 tags = ["Box", "heap"]
 objective = "用 Box 在堆上分配。"
+task = "把整数放到堆上并交回拥有所有权的指针。"

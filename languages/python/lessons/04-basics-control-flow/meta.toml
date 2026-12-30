@@ -6,3 +6,4 @@ prerequisites = ["py/basics/strings"]
 introduced = "py3.6"
 tags = ["if", "for", "while", "range", "break"]
 objective = "用分支与循环控制程序流程。"
+task = "为 3 和 5 的倍数返回 Fizz、Buzz 或 FizzBuzz，其余返回数字文本。再对范围内的偶数求和。"

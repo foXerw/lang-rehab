@@ -6,3 +6,4 @@ prerequisites = ["js/eng/testing"]
 introduced = "es2015"
 tags = ["try", "catch", "throw"]
 objective = "用 try/catch。"
+task = "正常返回除法结果，分母为零时返回 null。"

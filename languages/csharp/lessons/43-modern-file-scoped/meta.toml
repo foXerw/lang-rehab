@@ -6,3 +6,4 @@ prerequisites = ["cs/modern/global-usings"]
 introduced = "cs10"
 tags = ["namespace", "file-scoped"]
 objective = "用 file-scoped namespace 简化缩进。"
+task = "读取当前本地年份，不要写死年份。"

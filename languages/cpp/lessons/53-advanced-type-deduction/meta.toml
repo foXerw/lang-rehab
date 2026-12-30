@@ -6,3 +6,4 @@ prerequisites = ["cpp/templates/function-templates"]
 introduced = "cpp11"
 tags = ["decltype", "auto", "type-deduction", "cpp11"]
 objective = "用 decltype 和尾置返回类型精确推导表达式类型。"
+task = "支持两种不同的数值类型相加，保留混合运算的精度。"

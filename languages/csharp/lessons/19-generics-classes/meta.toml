@@ -6,3 +6,4 @@ prerequisites = ["cs/generics/methods"]
 introduced = "cs6"
 tags = ["generic-class", "Box<T>"]
 objective = "用泛型类参数化容器类型。"
+task = "从泛型容器读取并返回保存的值。"

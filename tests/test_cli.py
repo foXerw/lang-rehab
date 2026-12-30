@@ -19,8 +19,8 @@ def test_next_picks_first_unlocked(fixtures_repo, monkeypatch, capsys):
     assert "01-one" in capsys.readouterr().out
 
 
-def test_run_reports_result(fixtures_repo, monkeypatch, capsys):
-    monkeypatch.chdir(fixtures_repo)
+def test_run_reports_result(fixtures_repo, monkeypatch, capsys, tmp_path):
+    monkeypatch.chdir(shutil.copytree(fixtures_repo, tmp_path / "repo"))
     rc = main(["run", "--lang", "fake", "01-one"])
     out = capsys.readouterr().out
     assert rc == 0

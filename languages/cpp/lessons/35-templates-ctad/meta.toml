@@ -6,3 +6,4 @@ prerequisites = ["cpp/templates/class-templates"]
 introduced = "cpp17"
 tags = ["ctad", "deduction", "cpp17"]
 objective = "用 CTAD 省去手写类模板参数，从构造实参自动推导。"
+task = "用整数 1 和浮点数 2.5 构造 Pair，让编译器推导类型并取第二项。"

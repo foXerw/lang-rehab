@@ -6,3 +6,4 @@ prerequisites = ["rs/advanced/iter"]
 introduced = "rs2015"
 tags = ["split", "join", "replace"]
 objective = "掌握字符串操作方法。"
+task = "提取各个单词的首字符并按顺序拼接。"

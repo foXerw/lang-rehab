@@ -28,11 +28,11 @@ int main() {
 ## 动手
 打开 `exercise.cpp`，按 `// TODO` 提示完成 `meaning_of_life()`，然后：
 ```bash
-track run --lang cpp 01-basics-hello
+python rehab.py run --lang cpp 01-basics-hello
 ```
-测试变绿即掌握。
+通过后，合上示例，试着解释一条断言为什么成立。下次复习时再从骨架写一遍。
 
 ## 延伸阅读
-- [C++ 官方文档](https://en.cppreference.com/w/cpp/language/basic)
+- [cppreference 语言参考](https://en.cppreference.com/w/cpp/language/basic)
 - 本节引入标准：cpp98
-- 下一节：基本类型与 auto（）
+- 下一节：基本类型与 auto

@@ -6,3 +6,4 @@ prerequisites = ["py/datastruct/set"]
 introduced = "py3.6"
 tags = ["comprehension", "list", "dict"]
 objective = "用推导式简洁地创建列表/字典。"
+task = "生成从 0 到 n 之前的平方列表，再统计字符串中每个字符出现的次数。"

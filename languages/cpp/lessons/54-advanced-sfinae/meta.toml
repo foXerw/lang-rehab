@@ -6,3 +6,4 @@ prerequisites = ["cpp/advanced/type-deduction"]
 introduced = "cpp17"
 tags = ["sfinae", "if-constexpr", "enable_if", "cpp17"]
 objective = "用 if constexpr 在编译期按类型分支，替代 SFINAE。"
+task = "在编译期区分整数和其他类型，分别返回 integral 与 other。"

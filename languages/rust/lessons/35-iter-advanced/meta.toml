@@ -6,3 +6,4 @@ prerequisites = ["rs/advanced/default"]
 introduced = "rs2015"
 tags = ["enumerate", "zip", "take"]
 objective = "用 enumerate/zip/take 等。"
+task = "只保留偶数，返回它们在原切片中的下标和值。"

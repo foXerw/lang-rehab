@@ -12,6 +12,6 @@
 // 本课用普通编译演示函数本身（模块构建需 CMake 模块支持）。
 
 int square(int x) {
-    // TODO: 返回 x * x
+    // TODO
     return 0;   // 占位
 }

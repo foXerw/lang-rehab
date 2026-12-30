@@ -56,12 +56,12 @@ show("hi");   // 调 string 版
 ## 动手
 打开 `exercise.cpp`，按 `// TODO` 补完 `add` / `triple` / `greet` 三个函数（不要改签名，含默认参数），然后：
 ```bash
-track run --lang cpp 04-basics-functions
+python rehab.py run --lang cpp 04-basics-functions
 ```
-测试变绿即掌握。
+通过后，合上示例，试着解释一条断言为什么成立。下次复习时再从骨架写一遍。
 
 ## 延伸阅读
-- [C++ 官方文档](https://en.cppreference.com/w/cpp/language/basic)
+- [cppreference 语言参考](https://en.cppreference.com/w/cpp/language/basic)
 - 本节引入标准：cpp98
-- 上一节：控制流 if/for/while/range-for（）
-- 下一节：作用域与生命周期（）
+- 上一节：控制流 if/for/while/range-for
+- 下一节：作用域与生命周期

@@ -6,3 +6,4 @@ prerequisites = ["cpp/memory/references"]
 introduced = "cpp11"
 tags = ["const", "constexpr", "const-correctness"]
 objective = "用 const 保护不该改的数据，用 constexpr 做编译期计算。"
+task = "让平方函数能在编译期求值，并对只读区间 [first, last) 求和。"

@@ -6,3 +6,4 @@ prerequisites = ["js/basics/control-flow"]
 introduced = "es2015"
 tags = ["function", "rest", "return"]
 objective = "定义函数、理解参数。"
+task = "累加任意数量的实参，未传参数时返回 0。"

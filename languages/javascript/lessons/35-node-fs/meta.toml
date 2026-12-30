@@ -6,3 +6,4 @@ prerequisites = ["js/modern/flat"]
 introduced = "es2015"
 tags = ["fs", "existsSync"]
 objective = "用 fs 模块。"
+task = "判断本机路径是否存在，同时验证存在和不存在的文件。"

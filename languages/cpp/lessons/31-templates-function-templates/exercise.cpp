@@ -4,6 +4,6 @@
 // 返回两个值中的较大者（适用于任何支持 < 的类型 T）。
 template <typename T>
 T max_of(const T& a, const T& b) {
-    // TODO: return a < b ? b : a;
+    // TODO
     return T{};   // 占位
 }

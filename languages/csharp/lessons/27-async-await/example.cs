@@ -1,6 +1,6 @@
 namespace _27_async_await;
 
-public static class Example
+public static class Exercise
 {
     public static async Task<int> DoubleAsync(int n)
     {

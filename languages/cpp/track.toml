@@ -1,6 +1,16 @@
 name = "C++"
 std_default = "c++20"
 configure_cmd = "cmake -S . -B build"
-build_cmd = "cmake --build build --config Release"
-test_cmd = "ctest --test-dir build -C Release -R ^{lesson_dir}$ --output-on-failure"
-lesson_glob = "lessons/*/"
+configure_on_change = true
+configure_marker = "build/CTestTestfile.cmake"
+build_cmd = "cmake --build build --config Release --target {lesson_dir}_test"
+test_cmd = "ctest --test-dir build -C Release --no-tests=error -R ^{lesson_dir}$ --output-on-failure"
+files = ["CMakeLists.txt", "third_party/doctest/doctest.h"]
+requires = ["cmake", "ctest"]
+diagnostic = [
+  "cpp/basics/control-flow",
+  "cpp/memory/references",
+  "cpp/funcs/lambda",
+  "cpp/resource/smart-pointers",
+  "cpp/stdlib/algorithms",
+]

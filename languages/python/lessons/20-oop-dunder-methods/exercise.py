@@ -5,5 +5,5 @@ class Stack:
         # TODO
         return 0
     def __str__(self):
-        # TODO: return f'Stack({len(self._items)})'
+        # TODO
         return ''

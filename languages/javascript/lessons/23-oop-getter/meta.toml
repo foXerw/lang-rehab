@@ -6,3 +6,4 @@ prerequisites = ["js/oop/extends"]
 introduced = "es2015"
 tags = ["get", "set"]
 objective = "用 get/set。"
+task = "让温度对象通过属性读取华氏温度，0 摄氏度对应 32 华氏度。"

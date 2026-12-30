@@ -35,12 +35,12 @@ t.get();    // 42
 打开 `exercise.cpp`，按 `// TODO` 让 `double_task` 用 `co_return v * 2`，然后：
 
 ```bash
-track run --lang cpp 47-concurrency-coroutines
+python rehab.py run --lang cpp 47-concurrency-coroutines
 ```
 
 测试变绿即掌握（`Task` 已给定，只写协程体）。
 
 ## 延伸阅读
-- [C++ 官方文档](https://en.cppreference.com/w/cpp/thread)
+- [cppreference 语言参考](https://en.cppreference.com/w/cpp/thread)
 - 本节引入标准：cpp20
-- 上一节：原子操作与内存序（）
+- 上一节：原子操作与内存序

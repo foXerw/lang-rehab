@@ -3,12 +3,12 @@
 
 // 返回 "positive" / "negative" / "zero"。
 std::string sign_label(int n) {
-    // TODO: 用 if/else 判断 n 的正负
+    // TODO
     return "";  // 占位
 }
 
 // 返回 1+2+...+n；n<=0 时返回 0。
 int sum_to(int n) {
-    // TODO: 用循环累加
+    // TODO
     return 0;  // 占位
 }

@@ -6,3 +6,4 @@ prerequisites = ["cpp/composite/class-basics"]
 introduced = "cpp98"
 tags = ["raii", "destructor", "scope", "resource"]
 objective = "用 RAII 把资源绑在对象生命期上，靠作用域自动释放。"
+task = "对象创建时增加存活数，离开作用域时减少。用嵌套作用域验证。"

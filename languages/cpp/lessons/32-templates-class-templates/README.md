@@ -36,13 +36,13 @@ bi.get();                   // 42
 打开 `exercise.cpp`，按 `// TODO` 让 `get()` 返回存储的值，然后：
 
 ```bash
-track run --lang cpp 32-templates-class-templates
+python rehab.py run --lang cpp 32-templates-class-templates
 ```
 
 测试变绿即掌握（`Box<int>` 与 `Box<std::string>` 都能存取）。
 
 ## 延伸阅读
-- [C++ 官方文档](https://en.cppreference.com/w/cpp/language/templates)
+- [cppreference 语言参考](https://en.cppreference.com/w/cpp/language/templates)
 - 本节引入标准：cpp98
-- 上一节：函数模板（）
-- 下一节：特化与偏特化（）
+- 上一节：函数模板
+- 下一节：特化与偏特化

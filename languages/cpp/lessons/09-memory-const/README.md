@@ -40,13 +40,13 @@ constexpr int s = square(5);   // 编译期算出 25
 打开 `exercise.cpp`，按 `// TODO` 补完 `square`（返回 `x*x`）和 `sum_range`（用 `const int*` 只读遍历），然后：
 
 ```bash
-track run --lang cpp 09-memory-const
+python rehab.py run --lang cpp 09-memory-const
 ```
 
-测试变绿即掌握。
+通过后，合上示例，试着解释一条断言为什么成立。下次复习时再从骨架写一遍。
 
 ## 延伸阅读
-- [C++ 官方文档](https://en.cppreference.com/w/cpp/memory)
+- [cppreference 语言参考](https://en.cppreference.com/w/cpp/memory)
 - 本节引入标准：cpp11
-- 上一节：引用 (lvalue ref)（）
-- 下一节：动态内存 new/delete（）
+- 上一节：引用 (lvalue ref)
+- 下一节：动态内存 new/delete

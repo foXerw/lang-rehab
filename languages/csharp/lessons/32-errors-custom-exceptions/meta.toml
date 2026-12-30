@@ -6,3 +6,4 @@ prerequisites = ["cs/errors/try-catch"]
 introduced = "cs6"
 tags = ["Exception", "throw", "custom"]
 objective = "定义自己的异常类型。"
+task = "拒绝负年龄并抛出 ArgumentException，非负值不抛异常。"

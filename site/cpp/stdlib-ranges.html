@@ -8,12 +8,13 @@
 </head>
 <body>
 <nav class="top"><div class="wrap">
-  <strong>lang-rehab · C++</strong>
+  <a href="../index.html#home/cpp"><strong>LangRehab · C++</strong></a>
   <a href="../cpp.html">← 返回特性目录</a>
 </div></nav>
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-cpp20">cpp20</span></p>
   <h1>ranges</h1>
+  <aside class="practice"><p>用范围视图筛选偶数，返回元素个数。</p><a href="../index.html#practice/cpp/40-stdlib-ranges">进入练习 →</a></aside>
   <h2>学习目标</h2>
 <ul>
 <li>用 C++20 <strong>ranges 视图</strong>（<code>views::filter</code>、<code>views::transform</code>）惰性地过滤/变换序列。</li>
@@ -46,15 +47,15 @@ for (int x : v | std::views::filter(is_even)
 </ul>
 <h2>动手</h2>
 <p>打开 <code>exercise.cpp</code>，按 <code>// TODO</code> 用 <code>v | std::views::filter(...)</code> 遍历偶数并计数，然后：</p>
-<pre><code class="language-bash">track run --lang cpp 40-stdlib-ranges
+<pre><code class="language-bash">python rehab.py run --lang cpp 40-stdlib-ranges
 </code></pre>
-<p>测试变绿即掌握。</p>
+<p>通过后，合上示例，试着解释一条断言为什么成立。下次复习时再从骨架写一遍。</p>
 <h2>延伸阅读</h2>
 <ul>
-<li><a href="https://en.cppreference.com/w/cpp/algorithm">C++ 官方文档</a></li>
+<li><a href="https://en.cppreference.com/w/cpp/algorithm">cppreference 语言参考</a></li>
 <li>本节引入标准：cpp20</li>
-<li>上一节：<algorithm>（）</li>
-<li>下一节：optional/variant/any/tuple（）</li>
+<li>上一节：<algorithm></li>
+<li>下一节：optional/variant/any/tuple</li>
 </ul>
 </article>
 </body>

@@ -8,12 +8,13 @@
 </head>
 <body>
 <nav class="top"><div class="wrap">
-  <strong>lang-rehab · C++</strong>
+  <a href="../index.html#home/cpp"><strong>LangRehab · C++</strong></a>
   <a href="../cpp.html">← 返回特性目录</a>
 </div></nav>
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-cpp20">cpp20</span></p>
   <h1>用 concept/ranges/模块综合重写一例</h1>
+  <aside class="practice"><p>用范围筛选并累加正数，空范围或没有正数时返回 0。</p><a href="../index.html#practice/cpp/51-modern-rewrite">进入练习 →</a></aside>
   <h2>学习目标</h2>
 <ul>
 <li>综合运用 concepts（约束）+ ranges（视图/管道）+ <code>ranges::sort</code> 写现代 C++。</li>
@@ -44,15 +45,15 @@ std::ranges::sort(v);   // 不用 v.begin(), v.end()
 </ul>
 <h2>动手</h2>
 <p>打开 <code>exercise.cpp</code>，按 <code>// TODO</code> 用 <code>r | views::filter(...)</code> 过滤正数并求和，然后：</p>
-<pre><code class="language-bash">track run --lang cpp 51-modern-rewrite
+<pre><code class="language-bash">python rehab.py run --lang cpp 51-modern-rewrite
 </code></pre>
-<p>测试变绿即掌握。</p>
+<p>通过后，合上示例，试着解释一条断言为什么成立。下次复习时再从骨架写一遍。</p>
 <h2>延伸阅读</h2>
 <ul>
-<li><a href="https://en.cppreference.com/w/cpp/language/cpp23">C++ 官方文档</a></li>
+<li><a href="https://en.cppreference.com/w/cpp/language/cpp23">cppreference 语言参考</a></li>
 <li>本节引入标准：cpp20</li>
-<li>上一节：modules（）</li>
-<li>下一节：C++23 亮点 (expected/print/deducing this)（）</li>
+<li>上一节：modules</li>
+<li>下一节：C++23 亮点 (expected/print/deducing this)</li>
 </ul>
 </article>
 </body>

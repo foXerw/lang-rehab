@@ -11,7 +11,7 @@ public static class Exercise
 {
     public static double PointDistance(Point2D a, Point2D b)
     {
-        // TODO: return Math.Sqrt(Math.Pow(a.X-b.X,2)+Math.Pow(a.Y-b.Y,2));
+        // TODO
         return 0;
     }
 }

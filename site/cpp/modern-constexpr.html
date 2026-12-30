@@ -8,12 +8,13 @@
 </head>
 <body>
 <nav class="top"><div class="wrap">
-  <strong>lang-rehab · C++</strong>
+  <a href="../index.html#home/cpp"><strong>LangRehab · C++</strong></a>
   <a href="../cpp.html">← 返回特性目录</a>
 </div></nav>
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-cpp14">cpp14</span></p>
   <h1>constexpr/consteval/constinit</h1>
+  <aside class="practice"><p>实现可在编译期求值的阶乘，别漏掉 0 的阶乘。</p><a href="../index.html#practice/cpp/48-modern-constexpr">进入练习 →</a></aside>
   <h2>学习目标</h2>
 <ul>
 <li>用 <code>constexpr</code> 函数在<strong>编译期</strong>计算（C++14 起允许循环、局部变量）。</li>
@@ -45,14 +46,14 @@ square(5);     // OK（5 是常量）
 </ul>
 <h2>动手</h2>
 <p>打开 <code>exercise.cpp</code>，按 <code>// TODO</code> 用循环实现 <code>factorial</code>（<code>constexpr</code> 标注让它编译期可用），然后：</p>
-<pre><code class="language-bash">track run --lang cpp 48-modern-constexpr
+<pre><code class="language-bash">python rehab.py run --lang cpp 48-modern-constexpr
 </code></pre>
 <p>测试变绿即掌握（<code>constexpr int f5 = factorial(5)</code> 在编译期求值）。</p>
 <h2>延伸阅读</h2>
 <ul>
-<li><a href="https://en.cppreference.com/w/cpp/language/cpp23">C++ 官方文档</a></li>
+<li><a href="https://en.cppreference.com/w/cpp/language/cpp23">cppreference 语言参考</a></li>
 <li>本节引入标准：cpp14</li>
-<li>下一节：三路比较 &lt;=&gt;（）</li>
+<li>下一节：三路比较 &lt;=&gt;</li>
 </ul>
 </article>
 </body>

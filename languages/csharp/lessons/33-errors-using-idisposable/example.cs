@@ -1,5 +1,12 @@
 namespace _33_errors_using_idisposable;
-public static class ExUse
+
+public class FakeResource : IDisposable
+{
+    public string Tag => "active";
+    public void Dispose() { }
+}
+
+public static class Exercise
 {
     public static string UseResource()
     {

@@ -6,3 +6,4 @@ prerequisites = ["py/basics/control-flow"]
 introduced = "py3.6"
 tags = ["def", "default-args", "return", "kwargs"]
 objective = "定义函数，用默认参数与关键字参数。"
+task = "计算幂，省略指数时求平方。再实现除法，除数为零时返回 None。"

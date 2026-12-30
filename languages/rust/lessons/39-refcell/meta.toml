@@ -6,3 +6,4 @@ prerequisites = ["rs/advanced/lifetimes"]
 introduced = "rs2015"
 tags = ["RefCell", "borrow_mut"]
 objective = "用 RefCell 做内部可变性。"
+task = "通过共享引用修改 RefCell 内部的整数，让它增加 1。"

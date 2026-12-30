@@ -6,3 +6,4 @@ prerequisites = ["cpp/basics/functions"]
 introduced = "cpp98"
 tags = ["scope", "lifetime", "static", "raii"]
 objective = "理解块作用域、static 局部与对象生命周期，为 RAII 打基础。"
+task = "实现从 1 开始的连续编号，每次调用都要记住上一次的值。"

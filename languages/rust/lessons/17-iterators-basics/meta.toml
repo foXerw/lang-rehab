@@ -6,3 +6,4 @@ prerequisites = ["rs/collections/hashmap"]
 introduced = "rs2015"
 tags = ["iter", "map", "filter"]
 objective = "用迭代器方法链。"
+task = "用迭代器只累加偶数。"

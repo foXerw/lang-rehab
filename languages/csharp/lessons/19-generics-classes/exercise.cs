@@ -6,7 +6,7 @@ public class Box<T>
     public Box(T value) { Value = value; }
     public T Get()
     {
-        // TODO: return Value;
+        // TODO
         return default!;
     }
 }

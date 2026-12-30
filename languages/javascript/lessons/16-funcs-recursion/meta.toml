@@ -6,3 +6,4 @@ prerequisites = ["js/funcs/reduce"]
 introduced = "es2015"
 tags = ["recursion", "factorial"]
 objective = "用递归。"
+task = "递归计算阶乘，注意 0 的阶乘是 1。"

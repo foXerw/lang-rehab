@@ -6,3 +6,4 @@ prerequisites = ["js/modules/commonjs"]
 introduced = "es2015"
 tags = ["curry", "partial"]
 objective = "用柯里化。"
+task = "实现两次调用完成的加法，让第一次传入的数保留到下一次调用。"

@@ -38,13 +38,13 @@ v1 == v2;   // false（自动生成）
 打开 `exercise.cpp`，按 `// TODO` 让 `is_newer` 用 `a > b`（由 `<=>` 自动生成），然后：
 
 ```bash
-track run --lang cpp 49-modern-spaceship
+python rehab.py run --lang cpp 49-modern-spaceship
 ```
 
-测试变绿即掌握。
+通过后，合上示例，试着解释一条断言为什么成立。下次复习时再从骨架写一遍。
 
 ## 延伸阅读
-- [C++ 官方文档](https://en.cppreference.com/w/cpp/language/cpp23)
+- [cppreference 语言参考](https://en.cppreference.com/w/cpp/language/cpp23)
 - 本节引入标准：cpp20
-- 上一节：constexpr/consteval/constinit（）
-- 下一节：modules（）
+- 上一节：constexpr/consteval/constinit
+- 下一节：modules

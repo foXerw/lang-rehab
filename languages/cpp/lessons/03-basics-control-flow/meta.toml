@@ -6,3 +6,4 @@ prerequisites = ["cpp/basics/types"]
 introduced = "cpp11"
 tags = ["if", "for", "while", "switch", "range-for"]
 objective = "用分支与循环表达程序逻辑，避开悬空 else、漏 break 等坑。"
+task = "将整数分为 positive、negative、zero，再计算从 1 加到 n 的和。n 非正时返回 0。"

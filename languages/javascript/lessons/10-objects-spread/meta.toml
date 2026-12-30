@@ -6,3 +6,4 @@ prerequisites = ["js/objects/destructuring"]
 introduced = "es2015"
 tags = ["spread", "rest"]
 objective = "用 ... 展开收集。"
+task = "按传入顺序将若干数组拼成一个数组。"

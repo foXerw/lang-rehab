@@ -6,3 +6,4 @@ prerequisites = ["cs/types/extension-methods"]
 introduced = "cs8"
 tags = ["switch", "expression", "pattern"]
 objective = "用 switch 表达式做模式匹配。"
+task = "将整数格式化为 int:42，字符串格式化为 str:hi，其他类型返回 other。"

@@ -6,3 +6,4 @@ prerequisites = ["rs/errors/panic"]
 introduced = "rs2015"
 tags = ["associated-type", "trait"]
 objective = "用关联类型定义 trait。"
+task = "实现带关联类型的容器接口，借用首元素，空容器返回 None。"

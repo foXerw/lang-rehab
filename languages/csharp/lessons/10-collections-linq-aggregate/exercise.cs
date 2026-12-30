@@ -4,7 +4,7 @@ public static class Exercise
 {
     public static int MaxOf(List<int> nums)
     {
-        // TODO: return nums.Max();
+        // TODO
         return 0;
     }
 }

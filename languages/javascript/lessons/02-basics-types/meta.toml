@@ -6,3 +6,4 @@ prerequisites = ["js/basics/hello"]
 introduced = "es2015"
 tags = ["typeof", "number", "string"]
 objective = "理解 JS 动态类型。"
+task = "返回值的 JavaScript 类型名，区分数字、文本与布尔值。"

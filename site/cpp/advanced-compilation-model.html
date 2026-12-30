@@ -8,12 +8,13 @@
 </head>
 <body>
 <nav class="top"><div class="wrap">
-  <strong>lang-rehab · C++</strong>
+  <a href="../index.html#home/cpp"><strong>LangRehab · C++</strong></a>
   <a href="../cpp.html">← 返回特性目录</a>
 </div></nav>
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-cpp98">cpp98</span></p>
   <h1>编译模型 / ODR / 头文件</h1>
+  <aside class="practice"><p>补完可放进头文件的内联函数，使它返回 42。</p><a href="../index.html#practice/cpp/58-advanced-compilation-model">进入练习 →</a></aside>
   <h2>学习目标</h2>
 <ul>
 <li>理解 C++ 的<strong>编译模型</strong>：预处理 → 编译（翻译单元）→ 链接。</li>
@@ -50,14 +51,14 @@ int add(int, int);                              // 声明（定义在 .cpp）
 </ul>
 <h2>动手</h2>
 <p>打开 <code>exercise.cpp</code>，按 <code>// TODO</code> 让 <code>computed_value</code> 返回 42（<code>inline</code> 让它可安全放在头文件），然后：</p>
-<pre><code class="language-bash">track run --lang cpp 58-advanced-compilation-model
+<pre><code class="language-bash">python rehab.py run --lang cpp 58-advanced-compilation-model
 </code></pre>
-<p>测试变绿即掌握。<strong>恭喜——这是 58 节课程的最后一节！</strong> 🎉</p>
+<p>通过后，合上示例，试着解释一条断言为什么成立。下次复习时再从骨架写一遍。<strong>恭喜——这是 58 节课程的最后一节！</strong> 🎉</p>
 <h2>延伸阅读</h2>
 <ul>
-<li><a href="https://en.cppreference.com/w/cpp/language">C++ 官方文档</a></li>
+<li><a href="https://en.cppreference.com/w/cpp/language">cppreference 语言参考</a></li>
 <li>本节引入标准：cpp98</li>
-<li>上一节：工具链: CMake/clang-tidy/sanitizers/gdb（）</li>
+<li>上一节：工具链: CMake/clang-tidy/sanitizers/gdb</li>
 </ul>
 </article>
 </body>

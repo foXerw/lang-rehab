@@ -8,12 +8,13 @@
 </head>
 <body>
 <nav class="top"><div class="wrap">
-  <strong>lang-rehab · C++</strong>
+  <a href="../index.html#home/cpp"><strong>LangRehab · C++</strong></a>
   <a href="../cpp.html">← 返回特性目录</a>
 </div></nav>
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-cpp11">cpp11</span></p>
   <h1>类型推导深度 (decltype)</h1>
+  <aside class="practice"><p>支持两种不同的数值类型相加，保留混合运算的精度。</p><a href="../index.html#practice/cpp/53-advanced-type-deduction">进入练习 →</a></aside>
   <h2>学习目标</h2>
 <ul>
 <li>用 <code>decltype(expr)</code> 精确推导表达式的类型。</li>
@@ -43,14 +44,14 @@ add(2, 3.5);   // 返回 double（int+double）
 </ul>
 <h2>动手</h2>
 <p>打开 <code>exercise.cpp</code>，按 <code>// TODO</code> 让 <code>add</code> 返回 <code>a + b</code>（返回类型已由 <code>decltype</code> 声明），然后：</p>
-<pre><code class="language-bash">track run --lang cpp 53-advanced-type-deduction
+<pre><code class="language-bash">python rehab.py run --lang cpp 53-advanced-type-deduction
 </code></pre>
-<p>测试变绿即掌握。</p>
+<p>通过后，合上示例，试着解释一条断言为什么成立。下次复习时再从骨架写一遍。</p>
 <h2>延伸阅读</h2>
 <ul>
-<li><a href="https://en.cppreference.com/w/cpp/language">C++ 官方文档</a></li>
+<li><a href="https://en.cppreference.com/w/cpp/language">cppreference 语言参考</a></li>
 <li>本节引入标准：cpp11</li>
-<li>下一节：SFINAE 与 if constexpr（）</li>
+<li>下一节：SFINAE 与 if constexpr</li>
 </ul>
 </article>
 </body>

@@ -6,3 +6,4 @@ prerequisites = ["cs/linq/query-syntax"]
 introduced = "cs6"
 tags = ["Any", "All", "First", "Contains"]
 objective = "用 LINQ 实用方法（Any/All/First/Contains）。"
+task = "判断集合中是否至少有一个负数。"

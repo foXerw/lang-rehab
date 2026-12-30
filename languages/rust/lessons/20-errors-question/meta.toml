@@ -6,3 +6,4 @@ prerequisites = ["rs/closures/basics"]
 introduced = "rs2015"
 tags = ["?", "Result", "propagate"]
 objective = "用 ? 传播错误。"
+task = "解析整数并将其翻倍，解析失败时传播错误。"

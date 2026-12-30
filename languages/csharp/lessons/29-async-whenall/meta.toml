@@ -6,3 +6,4 @@ prerequisites = ["cs/async/task"]
 introduced = "cs6"
 tags = ["WhenAll", "parallel"]
 objective = "并行等待多个 Task。"
+task = "等待两个结果为 10 和 20 的任务并返回总和。"

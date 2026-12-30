@@ -8,12 +8,13 @@
 </head>
 <body>
 <nav class="top"><div class="wrap">
-  <strong>lang-rehab · C++</strong>
+  <a href="../index.html#home/cpp"><strong>LangRehab · C++</strong></a>
   <a href="../cpp.html">← 返回特性目录</a>
 </div></nav>
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-cpp20">cpp20</span></p>
   <h1>协程 coroutines</h1>
+  <aside class="practice"><p>让协程返回输入的两倍，保留已有的 Task 和帧管理逻辑。</p><a href="../index.html#practice/cpp/47-concurrency-coroutines">进入练习 →</a></aside>
   <h2>学习目标</h2>
 <ul>
 <li>理解 C++20 <strong>协程</strong>：可暂停、可恢复的函数。</li>
@@ -43,14 +44,14 @@ t.get();    // 42
 </ul>
 <h2>动手</h2>
 <p>打开 <code>exercise.cpp</code>，按 <code>// TODO</code> 让 <code>double_task</code> 用 <code>co_return v * 2</code>，然后：</p>
-<pre><code class="language-bash">track run --lang cpp 47-concurrency-coroutines
+<pre><code class="language-bash">python rehab.py run --lang cpp 47-concurrency-coroutines
 </code></pre>
 <p>测试变绿即掌握（<code>Task</code> 已给定，只写协程体）。</p>
 <h2>延伸阅读</h2>
 <ul>
-<li><a href="https://en.cppreference.com/w/cpp/thread">C++ 官方文档</a></li>
+<li><a href="https://en.cppreference.com/w/cpp/thread">cppreference 语言参考</a></li>
 <li>本节引入标准：cpp20</li>
-<li>上一节：原子操作与内存序（）</li>
+<li>上一节：原子操作与内存序</li>
 </ul>
 </article>
 </body>

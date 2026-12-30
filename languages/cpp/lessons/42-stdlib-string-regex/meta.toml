@@ -6,3 +6,4 @@ prerequisites = ["cpp/memory/string-view"]
 introduced = "cpp11"
 tags = ["regex", "string", "pattern", "cpp11"]
 objective = "用 <regex> 做模式匹配、搜索与替换。"
+task = "判断字符串是否完全由十进制数字组成，空字符串不合法。"

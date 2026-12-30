@@ -5,6 +5,6 @@
 
 // 安全除法：b==0 时返回 0（避免除零 UB）。
 int safe_divide(int a, int b) {
-    // TODO: if (b == 0) return 0; return a / b;
+    // TODO
     return 0;   // 占位
 }

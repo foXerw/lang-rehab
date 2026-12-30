@@ -34,13 +34,13 @@ delete[] a;             // 数组用 delete[]
 打开 `exercise.cpp`，按 `// TODO` 补完 `make_int`（`new int(v)`）和 `make_array`（`new int[n]` 填充），然后：
 
 ```bash
-track run --lang cpp 10-memory-new-delete
+python rehab.py run --lang cpp 10-memory-new-delete
 ```
 
-测试变绿即掌握。
+通过后，合上示例，试着解释一条断言为什么成立。下次复习时再从骨架写一遍。
 
 ## 延伸阅读
-- [C++ 官方文档](https://en.cppreference.com/w/cpp/memory)
+- [cppreference 语言参考](https://en.cppreference.com/w/cpp/memory)
 - 本节引入标准：cpp98
-- 上一节：const 与 constexpr（）
-- 下一节：string 与 string_view（）
+- 上一节：const 与 constexpr
+- 下一节：string 与 string_view

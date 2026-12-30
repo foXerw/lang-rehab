@@ -38,13 +38,13 @@ for (int x : v | std::views::filter(is_even)
 打开 `exercise.cpp`，按 `// TODO` 用 `v | std::views::filter(...)` 遍历偶数并计数，然后：
 
 ```bash
-track run --lang cpp 40-stdlib-ranges
+python rehab.py run --lang cpp 40-stdlib-ranges
 ```
 
-测试变绿即掌握。
+通过后，合上示例，试着解释一条断言为什么成立。下次复习时再从骨架写一遍。
 
 ## 延伸阅读
-- [C++ 官方文档](https://en.cppreference.com/w/cpp/algorithm)
+- [cppreference 语言参考](https://en.cppreference.com/w/cpp/algorithm)
 - 本节引入标准：cpp20
-- 上一节：<algorithm>（）
-- 下一节：optional/variant/any/tuple（）
+- 上一节：<algorithm>
+- 下一节：optional/variant/any/tuple

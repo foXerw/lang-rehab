@@ -1,6 +1,6 @@
 namespace _21_generics_events;
-public class ExPub
+public class Publisher
 {
-    public event Action<string>? OnMsg;
-    public void Fire(string m) => OnMsg?.Invoke(m);
+    public event Action<string>? OnMessage;
+    public void Trigger(string m) => OnMessage?.Invoke(m);
 }

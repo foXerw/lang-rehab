@@ -6,3 +6,4 @@ prerequisites = ["js/functional/compose"]
 introduced = "es2015"
 tags = ["Set", "unique"]
 objective = "用 Set 去重。"
+task = "数组去重，保留元素第一次出现的顺序。"

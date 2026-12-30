@@ -6,3 +6,4 @@ prerequisites = ["cs/oop/records"]
 introduced = "cs6"
 tags = ["generic", "where", "T"]
 objective = "用泛型方法写类型安全的通用代码。"
+task = "实现泛型比较，取两个可比较值中较大的一个。"

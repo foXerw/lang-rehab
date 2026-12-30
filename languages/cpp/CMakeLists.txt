@@ -10,6 +10,9 @@ add_library(doctest INTERFACE)
 target_include_directories(doctest INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/third_party/doctest)
 
 enable_testing()
+if(MSVC)
+    add_compile_options(/utf-8)
+endif()
 
 # Warning flags for GCC/Clang only; MSVC ignores (tolerant).
 set(LR_WARN $<$<CXX_COMPILER_ID:GNU,Clang>:-Wall;-Wextra;-Wpedantic>)
@@ -26,6 +29,7 @@ foreach(dir ${LR_LESSON_DIRS})
         target_link_libraries(${name}_test PRIVATE doctest)
         target_compile_options(${name}_test PRIVATE ${LR_WARN})
         add_test(NAME ${name} COMMAND ${name}_test)
+        set_tests_properties(${name} PROPERTIES TIMEOUT 15)
     endif()
     if(EXISTS ${src}/example.cpp)
         add_executable(${name}_example ${src}/example.cpp)

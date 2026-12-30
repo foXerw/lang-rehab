@@ -63,7 +63,14 @@ def generate_for_language(lang: Language, index_path: Path, site_root: Path) -> 
             body = _render_markdown(text)
         else:
             body = _stub_html(lang.key)
-        page = render_detail(template, entry, body, lang)
+        practice = ""
+        if lesson:
+            url = f"../index.html#practice/{lang.key}/{lesson.dir}"
+            practice = (
+                f'<aside class="practice"><p>{html.escape(lesson.task or lesson.objective)}</p>'
+                f'<a href="{html.escape(url)}">进入练习 →</a></aside>'
+            )
+        page = render_detail(template.replace("{practice}", practice), entry, body, lang)
         out = out_dir / f"{slug}.html"
         out.write_text(page, encoding="utf-8")
         written.append(out)

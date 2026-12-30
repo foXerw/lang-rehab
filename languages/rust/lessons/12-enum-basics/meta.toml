@@ -6,3 +6,4 @@ prerequisites = ["rs/struct/basics"]
 introduced = "rs2015"
 tags = ["enum", "match"]
 objective = "用 enum 定义取值集合。"
+task = "匹配圆和矩形两种形状并分别计算面积。"

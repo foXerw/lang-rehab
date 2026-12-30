@@ -6,3 +6,4 @@ prerequisites = ["cpp/concurrency/thread"]
 introduced = "cpp11"
 tags = ["atomic", "fetch-add", "memory-order", "cpp11"]
 objective = "用 std::atomic 做无锁原子操作，理解 fetch_add/load/store。"
+task = "原子地增加计数器，并返回增加之前的值。"

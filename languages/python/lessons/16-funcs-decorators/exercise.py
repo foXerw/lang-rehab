@@ -2,5 +2,5 @@
 
 def shout(func):
     """装饰器：把 func 返回值转大写。"""
-    # TODO: 定义 wrapper(*args, **kwargs)，调用 func 后 .upper() 返回
+    # TODO
     return func

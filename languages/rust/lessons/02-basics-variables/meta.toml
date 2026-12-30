@@ -6,3 +6,4 @@ prerequisites = ["rs/basics/hello"]
 introduced = "rs2015"
 tags = ["let", "mut", "i32"]
 objective = "理解 let/mut 与类型推导。"
+task = "求两个 i32 的和，检查负数相加。"

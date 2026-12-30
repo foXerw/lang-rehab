@@ -39,13 +39,13 @@ try {
 打开 `exercise.cpp`，按 `// TODO` 让 `double_or_throw` 在 `n<0` 时抛 `std::invalid_argument`，然后：
 
 ```bash
-track run --lang cpp 29-resource-exceptions
+python rehab.py run --lang cpp 29-resource-exceptions
 ```
 
 测试变绿即掌握（doctest 用 `CHECK_THROWS_AS` 验证抛出）。
 
 ## 延伸阅读
-- [C++ 官方文档](https://en.cppreference.com/w/cpp/memory)
+- [cppreference 语言参考](https://en.cppreference.com/w/cpp/memory)
 - 本节引入标准：cpp98
-- 上一节：unique_ptr / shared_ptr / weak_ptr（）
-- 下一节：三/五/零法则（）
+- 上一节：unique_ptr / shared_ptr / weak_ptr
+- 下一节：三/五/零法则

@@ -4,6 +4,6 @@
 // 用 std::is_same_v 判断 T 是否为 int。
 template <typename T>
 bool is_int() {
-    // TODO: return std::is_same_v<T, int>;
+    // TODO
     return false;   // 占位
 }

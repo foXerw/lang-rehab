@@ -1,6 +1,6 @@
 namespace _32_errors_custom_exceptions;
 
-public static class Example
+public static class Exercise
 {
     public static void ValidateAge(int age)
     {

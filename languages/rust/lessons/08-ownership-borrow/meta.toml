@@ -6,3 +6,4 @@ prerequisites = ["rs/ownership/move"]
 introduced = "rs2015"
 tags = ["borrow", "ref"]
 objective = "用 & 和 &mut 借用。"
+task = "借用文本并计算第一个单词的字节长度，只有空白时返回 0。"

@@ -3,6 +3,5 @@
 
 // 在新线程中把 *out 设为 v，然后 join（等待线程完成）。
 void set_in_thread(int* out, int v) {
-    // TODO: std::thread t([out, v]() { *out = v; });
-    //       t.join();
+    // TODO
 }

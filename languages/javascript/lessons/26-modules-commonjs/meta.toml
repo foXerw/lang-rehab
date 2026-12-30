@@ -6,3 +6,4 @@ prerequisites = ["js/modules/scope"]
 introduced = "es2015"
 tags = ["require", "exports"]
 objective = "理解 require。"
+task = "判断输入是否为非空、非数组的对象，通过 CommonJS 导出函数。"

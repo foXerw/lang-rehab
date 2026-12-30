@@ -6,3 +6,4 @@ prerequisites = ["js/async/promises"]
 introduced = "es2017"
 tags = ["async", "await"]
 objective = "用 async/await。"
+task = "用异步函数返回输入的两倍。"

@@ -1,3 +1,3 @@
 def square(n):
-    # TODO: return n * n
+    # TODO
     return 0

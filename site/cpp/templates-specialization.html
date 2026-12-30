@@ -8,12 +8,13 @@
 </head>
 <body>
 <nav class="top"><div class="wrap">
-  <strong>lang-rehab · C++</strong>
+  <a href="../index.html#home/cpp"><strong>LangRehab · C++</strong></a>
   <a href="../cpp.html">← 返回特性目录</a>
 </div></nav>
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-cpp98">cpp98</span></p>
   <h1>特化与偏特化</h1>
+  <aside class="practice"><p>为 int 与 double 的特化返回各自的类型名。</p><a href="../index.html#practice/cpp/33-templates-specialization">进入练习 →</a></aside>
   <h2>学习目标</h2>
 <ul>
 <li>用<strong>全特化</strong>为某个具体类型定制模板行为。</li>
@@ -42,15 +43,15 @@ struct TypeName&lt;T*&gt; { static std::string name() { return &quot;pointer&quo
 </ul>
 <h2>动手</h2>
 <p>打开 <code>exercise.cpp</code>，按 <code>// TODO</code> 让 <code>int</code>/<code>double</code> 的全特化 <code>name()</code> 返回对应字符串，然后：</p>
-<pre><code class="language-bash">track run --lang cpp 33-templates-specialization
+<pre><code class="language-bash">python rehab.py run --lang cpp 33-templates-specialization
 </code></pre>
 <p>测试变绿即掌握（特化类型走特化、未特化类型走主模板）。</p>
 <h2>延伸阅读</h2>
 <ul>
-<li><a href="https://en.cppreference.com/w/cpp/language/templates">C++ 官方文档</a></li>
+<li><a href="https://en.cppreference.com/w/cpp/language/templates">cppreference 语言参考</a></li>
 <li>本节引入标准：cpp98</li>
-<li>上一节：类模板（）</li>
-<li>下一节：可变参数模板（）</li>
+<li>上一节：类模板</li>
+<li>下一节：可变参数模板</li>
 </ul>
 </article>
 </body>

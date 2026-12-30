@@ -6,3 +6,4 @@ prerequisites = ["py/funcs/decorators"]
 introduced = "py3.6"
 tags = ["generator", "yield", "lazy"]
 objective = "用 yield 写惰性生成器。"
+task = "按需生成小于 n 的非负偶数，不能一次性构造整个列表。"

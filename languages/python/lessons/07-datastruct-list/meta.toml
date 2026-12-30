@@ -6,3 +6,4 @@ prerequisites = ["py/basics/input-output"]
 introduced = "py3.6"
 tags = ["list", "append", "slice", "sort"]
 objective = "掌握 list 的增删查、切片与排序。"
+task = "只累加正数，并按原顺序取出所有偶数。检查空列表。"

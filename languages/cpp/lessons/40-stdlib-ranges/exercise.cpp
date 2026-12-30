@@ -4,6 +4,6 @@
 
 // 用 views::filter 选出偶数，返回个数。
 int count_evens(const std::vector<int>& v) {
-    // TODO: 遍历 v | views::filter(偶数谓词)，计数
+    // TODO
     return 0;   // 占位
 }

@@ -6,3 +6,4 @@ prerequisites = ["cs/generics/delegates"]
 introduced = "cs6"
 tags = ["event", "EventHandler", "publish"]
 objective = "用 event 实现发布-订阅。"
+task = "触发消息事件，将文本交给订阅者。无人订阅时安全返回。"

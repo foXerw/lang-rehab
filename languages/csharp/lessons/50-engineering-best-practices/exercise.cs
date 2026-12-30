@@ -4,7 +4,7 @@ public static class Exercise
 {
     public static string PascalCase(string input)
     {
-        // TODO: capitalize first letter
+        // TODO
         return input;
     }
 }

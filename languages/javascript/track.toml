@@ -1,4 +1,12 @@
 name = "JavaScript"
 std_default = "ES2024"
 test_cmd = "node lessons/{lesson_dir}/test.js"
-lesson_glob = "lessons/*/"
+pass_marker = "PASS"
+requires = ["node"]
+diagnostic = [
+  "js/basics/control-flow",
+  "js/objects/array-methods",
+  "js/funcs/closures",
+  "js/async/promise-all",
+  "js/modern/optional-chaining",
+]

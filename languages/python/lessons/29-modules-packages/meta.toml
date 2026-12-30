@@ -6,3 +6,4 @@ prerequisites = ["py/modules/import-basics"]
 introduced = "py3.6"
 tags = ["package", "__init__"]
 objective = "理解包结构。"
+task = "返回运行中模块的名称，思考它在包内导入时会如何变化。"

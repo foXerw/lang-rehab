@@ -4,7 +4,7 @@ public static class Exercise
 {
     public static int Square(int n)
     {
-        // TODO: return n * n;
+        // TODO
         return 0;
     }
 }

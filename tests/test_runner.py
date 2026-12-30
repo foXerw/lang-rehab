@@ -1,4 +1,4 @@
-import subprocess
+import sys
 from types import SimpleNamespace
 
 import pytest
@@ -42,7 +42,7 @@ def test_build_runs_configure_then_build(fixtures_repo, tmp_path, monkeypatch):
     assert r.build(lang) is True
     assert len(calls) == 2
     assert "configure_cmd" not in calls[0]  # actual command text from track.toml
-    assert calls[0].startswith("python") and calls[1].startswith("python")
+    assert calls[0][0] == calls[1][0] == sys.executable
 
 
 def test_build_skips_configure_when_build_dir_exists(fixtures_repo, tmp_path):

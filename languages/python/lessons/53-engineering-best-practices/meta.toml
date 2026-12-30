@@ -6,3 +6,4 @@ prerequisites = ["py/engineering/packaging"]
 introduced = "py3.6"
 tags = ["pep8", "mypy", "style"]
 objective = "PEP 8、类型检查、代码风格。"
+task = "只检查行首缩进，拒绝包含制表符的缩进，忽略正文中的制表符。"

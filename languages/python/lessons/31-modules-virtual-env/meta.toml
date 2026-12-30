@@ -6,3 +6,4 @@ prerequisites = ["py/modules/namespaces"]
 introduced = "py3.6"
 tags = ["venv", "pip"]
 objective = "理解虚拟环境。"
+task = "读取当前解释器的版本字符串，试着在不同虚拟环境中比较。"

@@ -5,9 +5,10 @@ from track.model import Lesson
 
 
 def recommended_order(lessons: list[Lesson]) -> list[Lesson]:
-    """Topologically sort lessons by prerequisites; tie-break by (track, order, dir)."""
+    """Topologically sort lessons by prerequisites; tie-break by (order, dir)."""
     by_id = {l.id: l for l in lessons}
-    # Validate prerequisite references.
+    if len(by_id) != len(lessons):
+        raise ValueError("duplicate lesson id")
     for lesson in lessons:
         for prereq in lesson.prerequisites:
             if prereq not in by_id:
@@ -17,7 +18,7 @@ def recommended_order(lessons: list[Lesson]) -> list[Lesson]:
     order: list[Lesson] = []
 
     def key(lesson: Lesson):
-        return (lesson.track, lesson.order, lesson.dir)
+        return (lesson.order, lesson.dir)
 
     sorted_lessons = sorted(lessons, key=key)
 

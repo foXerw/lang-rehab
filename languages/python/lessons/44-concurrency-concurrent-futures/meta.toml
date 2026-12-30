@@ -6,3 +6,4 @@ prerequisites = ["py/concurrency/asyncio"]
 introduced = "py3.6"
 tags = ["ThreadPoolExecutor"]
 objective = "用 ThreadPoolExecutor。"
+task = "在线程池中用给定参数执行任务，取回结果并释放线程池。"

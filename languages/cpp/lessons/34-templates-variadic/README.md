@@ -32,13 +32,13 @@ sum_all(1, 2, 3);   // 1 + sum_all(2,3) → 1 + 2 + sum_all(3) → 1+2+3+sum_all
 打开 `exercise.cpp`，按 `// TODO` 在递归版里返回 `first + sum_all(rest...)`，然后：
 
 ```bash
-track run --lang cpp 34-templates-variadic
+python rehab.py run --lang cpp 34-templates-variadic
 ```
 
-测试变绿即掌握。
+通过后，合上示例，试着解释一条断言为什么成立。下次复习时再从骨架写一遍。
 
 ## 延伸阅读
-- [C++ 官方文档](https://en.cppreference.com/w/cpp/language/templates)
+- [cppreference 语言参考](https://en.cppreference.com/w/cpp/language/templates)
 - 本节引入标准：cpp11
-- 上一节：特化与偏特化（）
-- 下一节：类模板参数推导 CTAD（）
+- 上一节：特化与偏特化
+- 下一节：类模板参数推导 CTAD

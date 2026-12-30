@@ -6,3 +6,4 @@ prerequisites = ["js/node/process"]
 introduced = "es2015"
 tags = ["http", "createServer"]
 objective = "用 http 建服务。"
+task = "创建可监听的 HTTP 服务器并返回它，无需真的绑定端口。"

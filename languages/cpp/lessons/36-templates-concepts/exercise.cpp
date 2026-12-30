@@ -4,6 +4,6 @@
 // 用 std::integral 约束 T 为整数类型；返回 x + x。
 template <std::integral T>
 T doubled(T x) {
-    // TODO: return x + x;
+    // TODO
     return 0;   // 占位
 }

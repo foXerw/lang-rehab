@@ -6,3 +6,4 @@ prerequisites = ["py/oop/classmethod"]
 introduced = "py3.7"
 tags = ["dataclass", "auto-init"]
 objective = "用 @dataclass 简化数据类。"
+task = "计算两个数据类实例之间的欧氏距离。"

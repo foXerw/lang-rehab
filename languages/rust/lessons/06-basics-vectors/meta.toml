@@ -6,3 +6,4 @@ prerequisites = ["rs/basics/functions"]
 introduced = "rs2015"
 tags = ["Vec", "iter"]
 objective = "用 Vec 动态数组。"
+task = "累加向量切片的元素，空切片返回 0。"

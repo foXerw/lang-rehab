@@ -6,3 +6,4 @@ prerequisites = ["py/modules/packages"]
 introduced = "py3.6"
 tags = ["namespace", "__all__"]
 objective = "理解模块命名空间。"
+task = "调用公开函数并返回其结果，保留现有的导出列表。"

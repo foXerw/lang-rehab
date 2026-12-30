@@ -42,12 +42,12 @@ f"{1 + 2}"                      # "3"
 打开 `exercise.py`，按 `# TODO` 用 f-string 补完 `greet`，然后：
 
 ```bash
-track run --lang python 01-basics-hello
+python rehab.py run --lang python 01-basics-hello
 ```
 
-测试变绿即掌握。
+通过后，合上示例，试着解释一条断言为什么成立。下次复习时再从骨架写一遍。
 
 ## 延伸阅读
 - [Python 官方文档](https://docs.python.org/3/tutorial/)
 - 本节引入标准：py3.6
-- 下一节：变量与基本类型（）
+- 下一节：变量与基本类型

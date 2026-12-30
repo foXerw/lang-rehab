@@ -3,5 +3,5 @@
 
 def greet(name):
     """返回问候语 'Hello, <name>!'"""
-    # TODO: 返回 f"Hello, {name}!"
+    # TODO
     return ""  # 占位

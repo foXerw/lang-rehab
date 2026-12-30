@@ -35,13 +35,13 @@ struct TypeName<T*> { static std::string name() { return "pointer"; } };  // 对
 打开 `exercise.cpp`，按 `// TODO` 让 `int`/`double` 的全特化 `name()` 返回对应字符串，然后：
 
 ```bash
-track run --lang cpp 33-templates-specialization
+python rehab.py run --lang cpp 33-templates-specialization
 ```
 
 测试变绿即掌握（特化类型走特化、未特化类型走主模板）。
 
 ## 延伸阅读
-- [C++ 官方文档](https://en.cppreference.com/w/cpp/language/templates)
+- [cppreference 语言参考](https://en.cppreference.com/w/cpp/language/templates)
 - 本节引入标准：cpp98
-- 上一节：类模板（）
-- 下一节：可变参数模板（）
+- 上一节：类模板
+- 下一节：可变参数模板

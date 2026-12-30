@@ -6,3 +6,4 @@ prerequisites = ["cpp/resource/raii"]
 introduced = "cpp98"
 tags = ["exceptions", "try-catch", "throw", "exception-safety"]
 objective = "用 try/catch/throw 处理错误，理解异常安全与 RAII 的关系。"
+task = "非负输入翻倍，负数抛出 std::invalid_argument。"

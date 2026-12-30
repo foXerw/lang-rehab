@@ -6,3 +6,4 @@ prerequisites = ["cpp/memory/references"]
 introduced = "cpp11"
 tags = ["move", "rvalue", "move-constructor", "cpp11"]
 objective = "用移动构造窃取资源而非深拷贝，理解 std::move 与右值。"
+task = "移动构造 Buffer，接管指针和长度，让源对象变空且能安全析构。"

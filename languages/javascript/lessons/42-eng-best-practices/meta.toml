@@ -6,3 +6,4 @@ prerequisites = ["js/eng/debugging"]
 introduced = "es2015"
 tags = ["strict", "equality"]
 objective = "JS 最佳实践。"
+task = "比较两个值是否严格相等，不要触发隐式类型转换。"

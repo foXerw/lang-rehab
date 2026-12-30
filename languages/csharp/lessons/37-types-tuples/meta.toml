@@ -6,3 +6,4 @@ prerequisites = ["cs/types/structs"]
 introduced = "cs7"
 tags = ["tuple", "ValueTuple", "deconstruct"]
 objective = "用元组返回多个值。"
+task = "用元组同时返回非空序列的最小值与最大值。"

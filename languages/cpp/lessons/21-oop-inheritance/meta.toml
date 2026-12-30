@@ -6,3 +6,4 @@ prerequisites = ["cpp/oop/encapsulation"]
 introduced = "cpp98"
 tags = ["inheritance", "derived", "protected", "oop"]
 objective = "用继承表达 IS-A 关系，复用基类的接口与实现。"
+task = "让 Dog 继承名字，发出 Woof，保留基类原有行为。"

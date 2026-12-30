@@ -6,3 +6,4 @@ prerequisites = ["py/modules/virtual-env"]
 introduced = "py3.6"
 tags = ["map", "filter"]
 objective = "用 map/filter。"
+task = "筛出严格大于零的数，保持输入顺序并返回列表。"

@@ -4,7 +4,7 @@ public static class Exercise
 {
     public static bool HasNegative(List<int> nums)
     {
-        // TODO: return nums.Any(x => x < 0);
+        // TODO
         return false;
     }
 }

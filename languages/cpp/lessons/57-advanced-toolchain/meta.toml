@@ -6,3 +6,4 @@ prerequisites = ["cpp/templates/function-templates"]
 introduced = "n/a"
 tags = ["cmake", "clang-tidy", "sanitizers", "gdb", "toolchain"]
 objective = "了解构建工具链：CMake、sanitizers、静态分析、调试器。"
+task = "实现整数除法，除数为零时返回 0，避免非法运算。"

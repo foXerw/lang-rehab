@@ -6,3 +6,4 @@ prerequisites = ["js/modern/optional-chaining"]
 introduced = "es2020"
 tags = ["nullish", "??"]
 objective = "用 ?? 默认值。"
+task = "只在输入为 null 或 undefined 时返回后备值，保留 0 和 false。"

@@ -1,6 +1,6 @@
 namespace _06_basics_arrays;
 
-public static class Example
+public static class Exercise
 {
     public static int SumArray(int[] arr)
     {

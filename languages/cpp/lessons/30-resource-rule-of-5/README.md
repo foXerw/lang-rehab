@@ -38,12 +38,12 @@ public:
 打开 `exercise.cpp`，按 `// TODO` 在移动构造里窃取 `o.p_` 并置空 `o`（让 rule of 5 完整、析构不双删），然后：
 
 ```bash
-track run --lang cpp 30-resource-rule-of-5
+python rehab.py run --lang cpp 30-resource-rule-of-5
 ```
 
-测试变绿即掌握。
+通过后，合上示例，试着解释一条断言为什么成立。下次复习时再从骨架写一遍。
 
 ## 延伸阅读
-- [C++ 官方文档](https://en.cppreference.com/w/cpp/memory)
+- [cppreference 语言参考](https://en.cppreference.com/w/cpp/memory)
 - 本节引入标准：cpp11
-- 上一节：异常与异常安全等级（）
+- 上一节：异常与异常安全等级

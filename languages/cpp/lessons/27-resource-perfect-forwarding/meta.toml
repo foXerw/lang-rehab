@@ -6,3 +6,4 @@ prerequisites = ["cpp/resource/move"]
 introduced = "cpp11"
 tags = ["perfect-forwarding", "forward", "universal-reference", "cpp11"]
 objective = "用万能引用与 std::forward 保持实参的值类别转发。"
+task = "转发参数时保留值类别，让左值和右值分别匹配到对应重载。"

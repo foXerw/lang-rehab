@@ -6,3 +6,4 @@ prerequisites = ["py/modern/py312"]
 introduced = "py3.6"
 tags = ["pytest", "fixture", "assert"]
 objective = "pytest 测试基础。"
+task = "实现加法，观察 pytest 如何报告零值和正负相抵的断言。"

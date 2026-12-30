@@ -37,12 +37,12 @@ add(2, 3.5);   // 返回 double（int+double）
 打开 `exercise.cpp`，按 `// TODO` 让 `add` 返回 `a + b`（返回类型已由 `decltype` 声明），然后：
 
 ```bash
-track run --lang cpp 53-advanced-type-deduction
+python rehab.py run --lang cpp 53-advanced-type-deduction
 ```
 
-测试变绿即掌握。
+通过后，合上示例，试着解释一条断言为什么成立。下次复习时再从骨架写一遍。
 
 ## 延伸阅读
-- [C++ 官方文档](https://en.cppreference.com/w/cpp/language)
+- [cppreference 语言参考](https://en.cppreference.com/w/cpp/language)
 - 本节引入标准：cpp11
-- 下一节：SFINAE 与 if constexpr（）
+- 下一节：SFINAE 与 if constexpr

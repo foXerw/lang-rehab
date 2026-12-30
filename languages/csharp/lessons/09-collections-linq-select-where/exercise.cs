@@ -4,7 +4,7 @@ public static class Exercise
 {
     public static List<int> DoublePositives(List<int> nums)
     {
-        // TODO: nums.Where(x=>x>0).Select(x=>x*2).ToList()
+        // TODO
         return new();
     }
 }

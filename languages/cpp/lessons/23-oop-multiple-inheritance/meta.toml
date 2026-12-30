@@ -6,3 +6,4 @@ prerequisites = ["cpp/oop/polymorphism"]
 introduced = "cpp98"
 tags = ["multiple-inheritance", "virtual-base", "diamond", "oop"]
 objective = "理解多继承与菱形结构，用虚继承合并共享基类。"
+task = "在菱形继承中访问唯一的 A 基类子对象，返回它的值。"

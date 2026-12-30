@@ -6,3 +6,4 @@ prerequisites = ["js/node/fs"]
 introduced = "es2015"
 tags = ["path", "extname"]
 objective = "用 path 模块。"
+task = "提取带点号的文件扩展名，无扩展名时返回空串。"

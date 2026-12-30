@@ -1,3 +1,3 @@
 async def async_double(n):
-    # TODO: return n * 2
+    # TODO
     return 0

@@ -6,3 +6,4 @@ prerequisites = ["rs/concurrency/channels"]
 introduced = "rs2015"
 tags = ["Mutex", "Arc", "lock"]
 objective = "用 Mutex 保护共享数据。"
+task = "用 Arc 和 Mutex 共享初值为零的计数器，在子线程递增一次，等待后读取。"

@@ -6,3 +6,4 @@ prerequisites = ["rs/advanced/copy-clone"]
 introduced = "rs2015"
 tags = ["map", "filter", "sum"]
 objective = "函数式 map/filter/reduce。"
+task = "筛出偶数，求它们的平方和。"

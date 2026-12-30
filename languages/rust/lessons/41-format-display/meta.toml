@@ -6,3 +6,4 @@ prerequisites = ["rs/advanced/deref"]
 introduced = "rs2015"
 tags = ["format", "Display", "Formatter"]
 objective = "用 format! 与 Display 格式化。"
+task = "用两位小时和两位分钟格式化时间，缺位补零。"

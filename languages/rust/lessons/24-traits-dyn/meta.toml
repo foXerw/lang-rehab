@@ -6,3 +6,4 @@ prerequisites = ["rs/traits/bounds"]
 introduced = "rs2015"
 tags = ["dyn", "Box"]
 objective = "用 dyn Trait 做动态分发。"
+task = "通过装箱的 trait 对象调用猫的 speak，使其返回 Meow。"

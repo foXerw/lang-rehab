@@ -14,7 +14,7 @@ class Dog : public Animal {                       // IS-A：Dog 是一种 Animal
 public:
     explicit Dog(std::string name) : Animal(name) {}   // 调用基类构造函数
     std::string speak() const {
-        // TODO: 返回 "Woof"
+        // TODO
         return "";   // 占位
     }
 };

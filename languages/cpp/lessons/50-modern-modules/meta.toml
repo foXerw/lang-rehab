@@ -6,3 +6,4 @@ prerequisites = ["cpp/basics/arith-operators"]
 introduced = "cpp20"
 tags = ["modules", "export", "import", "cpp20"]
 objective = "理解 C++20 模块的 export module / import 语法与优势。"
+task = "实现可供调用方使用的平方函数，在笔记中辨认对应的模块导出写法。"

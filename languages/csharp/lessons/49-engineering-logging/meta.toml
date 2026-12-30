@@ -6,3 +6,4 @@ prerequisites = ["cs/engineering/testing"]
 introduced = "cs6"
 tags = ["logging", "ILogger"]
 objective = "理解日志最佳实践。"
+task = "按 [INFO] hello 的格式组合日志级别和消息。"

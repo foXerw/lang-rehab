@@ -6,3 +6,4 @@ prerequisites = ["cs/basics/control-flow"]
 introduced = "cs6"
 tags = ["method", "params", "default"]
 objective = "定义方法、用默认参数与 out。"
+task = "返回整数的平方，检查零和负数。"

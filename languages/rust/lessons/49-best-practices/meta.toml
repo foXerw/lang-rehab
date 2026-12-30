@@ -6,3 +6,4 @@ prerequisites = ["rs/advanced/newtype"]
 introduced = "rs2015"
 tags = ["clippy", "fmt", "idiomatic"]
 objective = "Rust 代码风格与最佳实践。"
+task = "检查标识符非空、至多 20 字节且只含字母或数字。"

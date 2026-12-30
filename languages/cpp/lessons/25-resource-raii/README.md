@@ -35,12 +35,12 @@ private:
 打开 `exercise.cpp`，按 `// TODO` 在 ctor/dtor 里增/减计数，然后：
 
 ```bash
-track run --lang cpp 25-resource-raii
+python rehab.py run --lang cpp 25-resource-raii
 ```
 
 测试变绿即掌握（体会出作用域时计数自动归零）。
 
 ## 延伸阅读
-- [C++ 官方文档](https://en.cppreference.com/w/cpp/memory)
+- [cppreference 语言参考](https://en.cppreference.com/w/cpp/memory)
 - 本节引入标准：cpp98
-- 下一节：右值引用与移动语义（）
+- 下一节：右值引用与移动语义

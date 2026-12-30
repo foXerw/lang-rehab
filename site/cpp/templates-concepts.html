@@ -8,12 +8,13 @@
 </head>
 <body>
 <nav class="top"><div class="wrap">
-  <strong>lang-rehab · C++</strong>
+  <a href="../index.html#home/cpp"><strong>LangRehab · C++</strong></a>
   <a href="../cpp.html">← 返回特性目录</a>
 </div></nav>
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-cpp20">cpp20</span></p>
   <h1>concepts 与约束</h1>
+  <aside class="practice"><p>在整型约束下把输入翻倍，保持返回类型。</p><a href="../index.html#practice/cpp/36-templates-concepts">进入练习 →</a></aside>
   <h2>学习目标</h2>
 <ul>
 <li>用 <strong>concept</strong>（C++20）给模板参数加<strong>命名约束</strong>，替代晦涩的 SFINAE。</li>
@@ -46,14 +47,14 @@ T add(T a, T b) { return a + b; }
 </ul>
 <h2>动手</h2>
 <p>打开 <code>exercise.cpp</code>，按 <code>// TODO</code> 让 <code>doubled</code> 返回 <code>x + x</code>（受 <code>std::integral</code> 约束），然后：</p>
-<pre><code class="language-bash">track run --lang cpp 36-templates-concepts
+<pre><code class="language-bash">python rehab.py run --lang cpp 36-templates-concepts
 </code></pre>
 <p>测试变绿即掌握（<code>int</code>/<code>long</code> 通过；非整数类型会被 concept 拒绝）。</p>
 <h2>延伸阅读</h2>
 <ul>
-<li><a href="https://en.cppreference.com/w/cpp/language/templates">C++ 官方文档</a></li>
+<li><a href="https://en.cppreference.com/w/cpp/language/templates">cppreference 语言参考</a></li>
 <li>本节引入标准：cpp20</li>
-<li>上一节：类模板参数推导 CTAD（）</li>
+<li>上一节：类模板参数推导 CTAD</li>
 </ul>
 </article>
 </body>

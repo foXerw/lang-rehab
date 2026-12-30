@@ -6,3 +6,4 @@ prerequisites = ["js/modern/nullish"]
 introduced = "es2019"
 tags = ["flat", "flatMap"]
 objective = "用 flat。"
+task = "将二维数组展开一层，再将每个数翻倍。"

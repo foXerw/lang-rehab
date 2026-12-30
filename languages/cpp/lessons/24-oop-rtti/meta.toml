@@ -6,3 +6,4 @@ prerequisites = ["cpp/oop/polymorphism"]
 introduced = "cpp98"
 tags = ["rtti", "dynamic-cast", "typeid", "oop"]
 objective = "用 dynamic_cast 做安全的向下转型，理解 RTTI。"
+task = "尝试将基类指针转为派生类指针。成功取派生值，失败或为空时返回 0。"

@@ -5,6 +5,6 @@
 
 // 返回一个编译期常量值。
 inline int computed_value() {
-    // TODO: return 42;
+    // TODO
     return 0;   // 占位
 }

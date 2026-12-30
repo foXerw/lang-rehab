@@ -6,3 +6,4 @@ prerequisites = ["js/oop/static"]
 introduced = "es2015"
 tags = ["let", "const", "scope"]
 objective = "理解 let/const 作用域。"
+task = "在外层定义值为 1 的变量，内层用同名变量遮蔽它，最后返回外层的值。"

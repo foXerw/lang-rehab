@@ -8,12 +8,13 @@
 </head>
 <body>
 <nav class="top"><div class="wrap">
-  <strong>lang-rehab · C++</strong>
+  <a href="../index.html#home/cpp"><strong>LangRehab · C++</strong></a>
   <a href="../cpp.html">← 返回特性目录</a>
 </div></nav>
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-cpp11">cpp11</span></p>
   <h1>三/五/零法则</h1>
+  <aside class="practice"><p>移动 Owner 的资源，保证同一块内存只释放一次。</p><a href="../index.html#practice/cpp/30-resource-rule-of-5">进入练习 →</a></aside>
   <h2>学习目标</h2>
 <ul>
 <li>理解 <strong>rule of 5</strong>：管资源的类通常需要自定义析构、拷贝构造、拷贝赋值、移动构造、移动赋值。</li>
@@ -48,14 +49,14 @@ public:
 </ul>
 <h2>动手</h2>
 <p>打开 <code>exercise.cpp</code>，按 <code>// TODO</code> 在移动构造里窃取 <code>o.p_</code> 并置空 <code>o</code>（让 rule of 5 完整、析构不双删），然后：</p>
-<pre><code class="language-bash">track run --lang cpp 30-resource-rule-of-5
+<pre><code class="language-bash">python rehab.py run --lang cpp 30-resource-rule-of-5
 </code></pre>
-<p>测试变绿即掌握。</p>
+<p>通过后，合上示例，试着解释一条断言为什么成立。下次复习时再从骨架写一遍。</p>
 <h2>延伸阅读</h2>
 <ul>
-<li><a href="https://en.cppreference.com/w/cpp/memory">C++ 官方文档</a></li>
+<li><a href="https://en.cppreference.com/w/cpp/memory">cppreference 语言参考</a></li>
 <li>本节引入标准：cpp11</li>
-<li>上一节：异常与异常安全等级（）</li>
+<li>上一节：异常与异常安全等级</li>
 </ul>
 </article>
 </body>

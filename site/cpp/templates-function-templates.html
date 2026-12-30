@@ -8,12 +8,13 @@
 </head>
 <body>
 <nav class="top"><div class="wrap">
-  <strong>lang-rehab · C++</strong>
+  <a href="../index.html#home/cpp"><strong>LangRehab · C++</strong></a>
   <a href="../cpp.html">← 返回特性目录</a>
 </div></nav>
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-cpp98">cpp98</span></p>
   <h1>函数模板</h1>
+  <aside class="practice"><p>编写函数模板，给两个可比较的同类型对象取较大值。</p><a href="../index.html#practice/cpp/31-templates-function-templates">进入练习 →</a></aside>
   <h2>学习目标</h2>
 <ul>
 <li>用<strong>函数模板</strong>写一份"对任意合适类型通用"的代码。</li>
@@ -39,14 +40,14 @@ max_of(std::string(&quot;a&quot;), std::string(&quot;b&quot;));   // 生成 max_
 </ul>
 <h2>动手</h2>
 <p>打开 <code>exercise.cpp</code>，按 <code>// TODO</code> 补完 <code>max_of</code>（用 <code>&lt;</code> 比较返回较大者），然后：</p>
-<pre><code class="language-bash">track run --lang cpp 31-templates-function-templates
+<pre><code class="language-bash">python rehab.py run --lang cpp 31-templates-function-templates
 </code></pre>
 <p>测试变绿即掌握（同一模板对 int/double/string 都成立）。</p>
 <h2>延伸阅读</h2>
 <ul>
-<li><a href="https://en.cppreference.com/w/cpp/language/templates">C++ 官方文档</a></li>
+<li><a href="https://en.cppreference.com/w/cpp/language/templates">cppreference 语言参考</a></li>
 <li>本节引入标准：cpp98</li>
-<li>下一节：类模板（）</li>
+<li>下一节：类模板</li>
 </ul>
 </article>
 </body>

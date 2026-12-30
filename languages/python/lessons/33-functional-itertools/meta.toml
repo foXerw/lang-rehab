@@ -6,3 +6,4 @@ prerequisites = ["py/functional/map-filter"]
 introduced = "py3.6"
 tags = ["itertools", "islice"]
 objective = "用 itertools。"
+task = "只消费迭代对象的前五项，不足五项时全部返回。"

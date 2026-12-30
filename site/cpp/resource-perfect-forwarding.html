@@ -8,12 +8,13 @@
 </head>
 <body>
 <nav class="top"><div class="wrap">
-  <strong>lang-rehab · C++</strong>
+  <a href="../index.html#home/cpp"><strong>LangRehab · C++</strong></a>
   <a href="../cpp.html">← 返回特性目录</a>
 </div></nav>
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-cpp11">cpp11</span></p>
   <h1>完美转发 std::forward</h1>
+  <aside class="practice"><p>转发参数时保留值类别，让左值和右值分别匹配到对应重载。</p><a href="../index.html#practice/cpp/27-resource-perfect-forwarding">进入练习 →</a></aside>
   <h2>学习目标</h2>
 <ul>
 <li>用<strong>万能引用</strong> <code>T&amp;&amp;</code>（模板推导时）接收任意实参。</li>
@@ -43,15 +44,15 @@ forward_to_target(42);    // 右值 → target(int&amp;&amp;)
 </ul>
 <h2>动手</h2>
 <p>打开 <code>exercise.cpp</code>，按 <code>// TODO</code> 用 <code>std::forward&lt;T&gt;(arg)</code> 转发，然后：</p>
-<pre><code class="language-bash">track run --lang cpp 27-resource-perfect-forwarding
+<pre><code class="language-bash">python rehab.py run --lang cpp 27-resource-perfect-forwarding
 </code></pre>
 <p>测试变绿即掌握（左值实参转发到左值重载、右值实参到右值重载）。</p>
 <h2>延伸阅读</h2>
 <ul>
-<li><a href="https://en.cppreference.com/w/cpp/memory">C++ 官方文档</a></li>
+<li><a href="https://en.cppreference.com/w/cpp/memory">cppreference 语言参考</a></li>
 <li>本节引入标准：cpp11</li>
-<li>上一节：右值引用与移动语义（）</li>
-<li>下一节：unique_ptr / shared_ptr / weak_ptr（）</li>
+<li>上一节：右值引用与移动语义</li>
+<li>下一节：unique_ptr / shared_ptr / weak_ptr</li>
 </ul>
 </article>
 </body>

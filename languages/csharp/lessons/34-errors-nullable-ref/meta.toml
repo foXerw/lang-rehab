@@ -6,3 +6,4 @@ prerequisites = ["cs/errors/using-idisposable"]
 introduced = "cs8"
 tags = ["nullable", "?", "warning"]
 objective = "理解可空引用类型与 null 安全。"
+task = "将合法文本解析为整数，无法解析时返回 null。"

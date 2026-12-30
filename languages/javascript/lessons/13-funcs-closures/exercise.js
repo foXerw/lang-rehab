@@ -1,2 +1,5 @@
-function makeCounter() { let n = 0; return () => ++n; }
+function makeCounter() {
+    // TODO
+    return () => 0;
+}
 module.exports = { makeCounter };

@@ -6,3 +6,4 @@ prerequisites = ["rs/errors/question"]
 introduced = "rs2015"
 tags = ["generic", "PartialOrd"]
 objective = "用泛型写通用代码。"
+task = "为支持偏序比较的类型实现取较大值的泛型函数。"

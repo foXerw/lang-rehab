@@ -3,7 +3,7 @@
 
 // 在堆上分配一个 int，初值为 v，返回其指针。
 int* make_int(int v) {
-    // TODO: return new int(v);
+    // TODO
     return nullptr;  // 占位
 }
 

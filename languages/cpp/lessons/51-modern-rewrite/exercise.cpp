@@ -6,6 +6,6 @@
 // 综合现代 C++：用 std::ranges::range 约束 + views::filter 过滤正数并求和。
 template <std::ranges::range R>
 int sum_positives(const R& r) {
-    // TODO: 用 r | views::filter(正数谓词) 遍历并累加
+    // TODO
     return 0;   // 占位
 }

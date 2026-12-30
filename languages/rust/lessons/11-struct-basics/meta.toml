@@ -6,3 +6,4 @@ prerequisites = ["rs/ownership/lifetimes"]
 introduced = "rs2015"
 tags = ["struct", "impl"]
 objective = "用 struct 定义自定义类型。"
+task = "根据两个点的借用计算欧氏距离。"

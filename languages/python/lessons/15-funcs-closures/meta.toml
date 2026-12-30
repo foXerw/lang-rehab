@@ -6,3 +6,4 @@ prerequisites = ["py/funcs/args-kwargs"]
 introduced = "py3.6"
 tags = ["closure", "scope", "LEGB"]
 objective = "理解闭包：函数捕获外部变量。"
+task = "返回一个记住增量的加法函数，确保不同实例互不影响。"

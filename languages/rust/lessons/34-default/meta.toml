@@ -6,3 +6,4 @@ prerequisites = ["rs/advanced/from-into"]
 introduced = "rs2015"
 tags = ["Default", "derive"]
 objective = "实现 Default trait。"
+task = "通过 Default 构造空名称、端口为零的配置。"

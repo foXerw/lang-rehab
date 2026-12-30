@@ -8,12 +8,13 @@
 </head>
 <body>
 <nav class="top"><div class="wrap">
-  <strong>lang-rehab · C++</strong>
+  <a href="../index.html#home/cpp"><strong>LangRehab · C++</strong></a>
   <a href="../cpp.html">← 返回特性目录</a>
 </div></nav>
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-cpp98">cpp98</span></p>
   <h1>引用 (lvalue ref)</h1>
+  <aside class="practice"><p>用引用自增实参，再返回较大数的可写引用。试着通过返回值修改原变量。</p><a href="../index.html#practice/cpp/08-memory-references">进入练习 →</a></aside>
   <h2>学习目标</h2>
 <ul>
 <li>理解引用：一个已绑定变量的<strong>别名</strong>。</li>
@@ -44,15 +45,15 @@ larger(a, b) = 100;    // 给较大者 b 赋值 → b == 100
 </ul>
 <h2>动手</h2>
 <p>打开 <code>exercise.cpp</code>，按 <code>// TODO</code> 补完 <code>increment</code>（自增）和 <code>larger</code>（返回较大者引用），然后：</p>
-<pre><code class="language-bash">track run --lang cpp 08-memory-references
+<pre><code class="language-bash">python rehab.py run --lang cpp 08-memory-references
 </code></pre>
-<p>测试变绿即掌握。</p>
+<p>通过后，合上示例，试着解释一条断言为什么成立。下次复习时再从骨架写一遍。</p>
 <h2>延伸阅读</h2>
 <ul>
-<li><a href="https://en.cppreference.com/w/cpp/memory">C++ 官方文档</a></li>
+<li><a href="https://en.cppreference.com/w/cpp/memory">cppreference 语言参考</a></li>
 <li>本节引入标准：cpp98</li>
-<li>上一节：指针与数组（）</li>
-<li>下一节：const 与 constexpr（）</li>
+<li>上一节：指针与数组</li>
+<li>下一节：const 与 constexpr</li>
 </ul>
 </article>
 </body>

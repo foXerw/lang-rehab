@@ -6,3 +6,4 @@ prerequisites = ["rs/advanced/display"]
 introduced = "rs2015"
 tags = ["From", "Into", "conversion"]
 objective = "实现 From 做类型转换。"
+task = "实现由厘米到英寸的转换，2.54 厘米为 1 英寸。"

@@ -9,7 +9,7 @@ public class Rectangle : IShape
     public Rectangle(int w, int h) { Width = w; Height = h; }
     public int Area()
     {
-        // TODO: return Width * Height;
+        // TODO
         return 0;
     }
 }

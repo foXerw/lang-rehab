@@ -32,13 +32,13 @@ f.get();    // 42 —— 阻塞，直到异步任务完成并返回结果
 打开 `exercise.cpp`，按 `// TODO` 用 `std::async` 异步计算 v*2，然后：
 
 ```bash
-track run --lang cpp 45-concurrency-async-future
+python rehab.py run --lang cpp 45-concurrency-async-future
 ```
 
-测试变绿即掌握。
+通过后，合上示例，试着解释一条断言为什么成立。下次复习时再从骨架写一遍。
 
 ## 延伸阅读
-- [C++ 官方文档](https://en.cppreference.com/w/cpp/thread)
+- [cppreference 语言参考](https://en.cppreference.com/w/cpp/thread)
 - 本节引入标准：cpp11
-- 上一节：mutex / lock_guard / lock（）
-- 下一节：原子操作与内存序（）
+- 上一节：mutex / lock_guard / lock
+- 下一节：原子操作与内存序

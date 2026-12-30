@@ -6,3 +6,4 @@ prerequisites = ["cpp/resource/raii"]
 introduced = "cpp11"
 tags = ["smart-pointer", "unique-ptr", "shared-ptr", "cpp11"]
 objective = "用智能指针自动管理堆对象，告别裸 new/delete。"
+task = "返回一个独占拥有给定整数的智能指针。"

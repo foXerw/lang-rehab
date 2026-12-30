@@ -8,12 +8,13 @@
 </head>
 <body>
 <nav class="top"><div class="wrap">
-  <strong>lang-rehab · C++</strong>
+  <a href="../index.html#home/cpp"><strong>LangRehab · C++</strong></a>
   <a href="../cpp.html">← 返回特性目录</a>
 </div></nav>
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-cpp11">cpp11</span></p>
   <h1>type traits</h1>
+  <aside class="practice"><p>用类型特征判断模板参数是否恰好为 int。</p><a href="../index.html#practice/cpp/55-advanced-type-traits">进入练习 →</a></aside>
   <h2>学习目标</h2>
 <ul>
 <li>用 <code>&lt;type_traits&gt;</code> 在编译期查询类型属性（<code>is_integral</code>、<code>is_same</code>…）。</li>
@@ -42,15 +43,15 @@ std::decay_t&lt;int[5&gt;;                // int*（数组退化为指针）
 </ul>
 <h2>动手</h2>
 <p>打开 <code>exercise.cpp</code>，按 <code>// TODO</code> 用 <code>is_same_v</code> 判断 T 是否为 int，然后：</p>
-<pre><code class="language-bash">track run --lang cpp 55-advanced-type-traits
+<pre><code class="language-bash">python rehab.py run --lang cpp 55-advanced-type-traits
 </code></pre>
-<p>测试变绿即掌握。</p>
+<p>通过后，合上示例，试着解释一条断言为什么成立。下次复习时再从骨架写一遍。</p>
 <h2>延伸阅读</h2>
 <ul>
-<li><a href="https://en.cppreference.com/w/cpp/language">C++ 官方文档</a></li>
+<li><a href="https://en.cppreference.com/w/cpp/language">cppreference 语言参考</a></li>
 <li>本节引入标准：cpp11</li>
-<li>上一节：SFINAE 与 if constexpr（）</li>
-<li>下一节：未定义行为 (UB) 与常见坑（）</li>
+<li>上一节：SFINAE 与 if constexpr</li>
+<li>下一节：未定义行为 (UB) 与常见坑</li>
 </ul>
 </article>
 </body>

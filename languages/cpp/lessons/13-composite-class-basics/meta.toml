@@ -6,3 +6,4 @@ prerequisites = ["cpp/composite/struct"]
 introduced = "cpp98"
 tags = ["class", "encapsulation", "constructor", "access-control"]
 objective = "用 class 封装数据，理解构造/析构与访问控制。"
+task = "实现可自增的计数器，调用者只能通过方法读取当前值。"

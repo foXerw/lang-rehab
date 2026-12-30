@@ -36,12 +36,12 @@ p[1]              // 2
 打开 `exercise.cpp`，按 `// TODO` 补完 `value_at`（解引用）和 `sum_array`（指针遍历累加），然后：
 
 ```bash
-track run --lang cpp 07-memory-pointers
+python rehab.py run --lang cpp 07-memory-pointers
 ```
 
-测试变绿即掌握。
+通过后，合上示例，试着解释一条断言为什么成立。下次复习时再从骨架写一遍。
 
 ## 延伸阅读
-- [C++ 官方文档](https://en.cppreference.com/w/cpp/memory)
+- [cppreference 语言参考](https://en.cppreference.com/w/cpp/memory)
 - 本节引入标准：cpp98
-- 下一节：引用 (lvalue ref)（）
+- 下一节：引用 (lvalue ref)

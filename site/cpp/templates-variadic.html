@@ -8,12 +8,13 @@
 </head>
 <body>
 <nav class="top"><div class="wrap">
-  <strong>lang-rehab · C++</strong>
+  <a href="../index.html#home/cpp"><strong>LangRehab · C++</strong></a>
   <a href="../cpp.html">← 返回特性目录</a>
 </div></nav>
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-cpp11">cpp11</span></p>
   <h1>可变参数模板</h1>
+  <aside class="practice"><p>累加任意数量的整数，用空参数列表作为递归终点。</p><a href="../index.html#practice/cpp/34-templates-variadic">进入练习 →</a></aside>
   <h2>学习目标</h2>
 <ul>
 <li>用<strong>参数包</strong> <code>typename... Args</code> / <code>Args... args</code> 接收任意数量实参。</li>
@@ -40,15 +41,15 @@ sum_all(1, 2, 3);   // 1 + sum_all(2,3) → 1 + 2 + sum_all(3) → 1+2+3+sum_all
 </ul>
 <h2>动手</h2>
 <p>打开 <code>exercise.cpp</code>，按 <code>// TODO</code> 在递归版里返回 <code>first + sum_all(rest...)</code>，然后：</p>
-<pre><code class="language-bash">track run --lang cpp 34-templates-variadic
+<pre><code class="language-bash">python rehab.py run --lang cpp 34-templates-variadic
 </code></pre>
-<p>测试变绿即掌握。</p>
+<p>通过后，合上示例，试着解释一条断言为什么成立。下次复习时再从骨架写一遍。</p>
 <h2>延伸阅读</h2>
 <ul>
-<li><a href="https://en.cppreference.com/w/cpp/language/templates">C++ 官方文档</a></li>
+<li><a href="https://en.cppreference.com/w/cpp/language/templates">cppreference 语言参考</a></li>
 <li>本节引入标准：cpp11</li>
-<li>上一节：特化与偏特化（）</li>
-<li>下一节：类模板参数推导 CTAD（）</li>
+<li>上一节：特化与偏特化</li>
+<li>下一节：类模板参数推导 CTAD</li>
 </ul>
 </article>
 </body>

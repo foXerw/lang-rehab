@@ -29,13 +29,13 @@ d.value();    // 42（无二义——只有一个 A）
 打开 `exercise.cpp`，按 `// TODO` 让 `D::from_a()` 返回 `value()`（体会虚继承下无二义），然后：
 
 ```bash
-track run --lang cpp 23-oop-multiple-inheritance
+python rehab.py run --lang cpp 23-oop-multiple-inheritance
 ```
 
-测试变绿即掌握。
+通过后，合上示例，试着解释一条断言为什么成立。下次复习时再从骨架写一遍。
 
 ## 延伸阅读
-- [C++ 官方文档](https://en.cppreference.com/w/cpp/language/classes)
+- [cppreference 语言参考](https://en.cppreference.com/w/cpp/language/classes)
 - 本节引入标准：cpp98
-- 上一节：virtual 与多态（）
-- 下一节：RTTI: dynamic_cast / typeid（）
+- 上一节：virtual 与多态
+- 下一节：RTTI: dynamic_cast / typeid

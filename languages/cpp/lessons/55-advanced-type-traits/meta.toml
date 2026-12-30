@@ -6,3 +6,4 @@ prerequisites = ["cpp/advanced/sfinae"]
 introduced = "cpp11"
 tags = ["type-traits", "is-same", "is-integral", "cpp11"]
 objective = "用 type traits 在编译期查询和变换类型。"
+task = "用类型特征判断模板参数是否恰好为 int。"

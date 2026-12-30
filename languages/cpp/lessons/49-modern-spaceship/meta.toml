@@ -6,3 +6,4 @@ prerequisites = ["cpp/basics/arith-operators"]
 introduced = "cpp20"
 tags = ["spaceship", "compare", "cpp20"]
 objective = "用 operator<=> 一次性生成全部比较运算符。"
+task = "用版本号的默认比较规则判断第一个版本是否更新，相等时返回 false。"

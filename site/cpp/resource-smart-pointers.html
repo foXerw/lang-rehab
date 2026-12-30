@@ -8,12 +8,13 @@
 </head>
 <body>
 <nav class="top"><div class="wrap">
-  <strong>lang-rehab · C++</strong>
+  <a href="../index.html#home/cpp"><strong>LangRehab · C++</strong></a>
   <a href="../cpp.html">← 返回特性目录</a>
 </div></nav>
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-cpp11">cpp11</span></p>
   <h1>unique_ptr / shared_ptr / weak_ptr</h1>
+  <aside class="practice"><p>返回一个独占拥有给定整数的智能指针。</p><a href="../index.html#practice/cpp/28-resource-smart-pointers">进入练习 →</a></aside>
   <h2>学习目标</h2>
 <ul>
 <li>用智能指针（RAII）自动管理堆对象，告别裸 <code>new</code>/<code>delete</code>。</li>
@@ -39,15 +40,15 @@ auto sp2 = sp;     // 计数 2
 </ul>
 <h2>动手</h2>
 <p>打开 <code>exercise.cpp</code>，按 <code>// TODO</code> 用 <code>std::make_unique&lt;int&gt;(v)</code> 返回，然后：</p>
-<pre><code class="language-bash">track run --lang cpp 28-resource-smart-pointers
+<pre><code class="language-bash">python rehab.py run --lang cpp 28-resource-smart-pointers
 </code></pre>
-<p>测试变绿即掌握。</p>
+<p>通过后，合上示例，试着解释一条断言为什么成立。下次复习时再从骨架写一遍。</p>
 <h2>延伸阅读</h2>
 <ul>
-<li><a href="https://en.cppreference.com/w/cpp/memory">C++ 官方文档</a></li>
+<li><a href="https://en.cppreference.com/w/cpp/memory">cppreference 语言参考</a></li>
 <li>本节引入标准：cpp11</li>
-<li>上一节：完美转发 std::forward（）</li>
-<li>下一节：异常与异常安全等级（）</li>
+<li>上一节：完美转发 std::forward</li>
+<li>下一节：异常与异常安全等级</li>
 </ul>
 </article>
 </body>

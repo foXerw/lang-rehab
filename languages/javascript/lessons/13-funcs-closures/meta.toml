@@ -6,3 +6,4 @@ prerequisites = ["js/funcs/arrow"]
 introduced = "es2015"
 tags = ["closure", "counter"]
 objective = "理解闭包。"
+task = "创建从 1 开始递增的计数器。不同实例必须各自保存状态。"

@@ -1,5 +1,15 @@
 name = "C#"
-std_default = "8.0"
-build_cmd = "dotnet build"
-test_cmd = "dotnet test --filter Lesson={lesson_dir} --no-build -v q"
-lesson_glob = "lessons/*/"
+std_default = "net8.0"
+configure_cmd = "dotnet restore --nologo"
+configure_marker = "obj/project.assets.json"
+build_cmd = "dotnet build --no-restore -p:Lesson={lesson_dir} --nologo -v quiet"
+test_cmd = "dotnet test -p:Lesson={lesson_dir} --no-build --nologo --logger console;verbosity=normal -- RunConfiguration.TreatNoTestsAsError=true"
+files = ["LangRehabCSharp.csproj"]
+requires = ["dotnet"]
+diagnostic = [
+  "cs/basics/control-flow",
+  "cs/oop/properties",
+  "cs/generics/methods",
+  "cs/linq/query-syntax",
+  "cs/async/whenall",
+]

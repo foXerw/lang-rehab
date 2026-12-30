@@ -1,9 +1,9 @@
 :root {
-  --bg: #faf8f4;
-  --fg: #1c1b19;
-  --muted: #6b665e;
-  --accent: #b8400f;          /* 赤陶，避开默认蓝 */
-  --rule: #e2ddd2;
+  --bg: #f7f8fc;
+  --fg: #202236;
+  --muted: #686d82;
+  --accent: #6044df;
+  --rule: #e6e7f0;
   --card: #ffffff;
   --available: #2f7d3a;
   --planned: #b08d57;
@@ -12,6 +12,7 @@
 }
 @media (prefers-color-scheme: dark) {
   :root {
+    --accent: #baaeff;
     --bg: #15171a;
     --fg: #e9e6e0;
     --muted: #9a948a;
@@ -100,3 +101,19 @@ a.feat-link:hover h4, a.feat-link:focus h4 { color: var(--accent); }
 .std-es2020 { background: #c0a300; color: #333; }
 .std-es2024 { background: #a89000; color: #333; }
 .std-esna { background: #6b7280; }
+
+.detail .practice {
+  display:flex;
+  gap: 1rem;
+  align-items:center;
+  padding:1rem 1.3rem;
+  background:var(--card);
+  border:1px solid var(--rule);
+  border-radius:14px;
+}
+.practice p { flex:1; margin:0; font-size:.94rem; overflow-wrap:anywhere; }
+.practice a { text-decoration:none; font-weight:600; }
+@media (max-width:560px) {
+  .detail .practice { flex-direction:column; align-items:flex-start; }
+  .detail h1 { font-size:1.6rem; overflow-wrap:anywhere; }
+}

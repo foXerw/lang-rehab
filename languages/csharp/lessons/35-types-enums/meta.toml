@@ -6,3 +6,4 @@ prerequisites = ["cs/errors/nullable-ref"]
 introduced = "cs6"
 tags = ["enum", "flags"]
 objective = "用 enum 定义命名常量集。"
+task = "将 Red 映射为 red，其他枚举值映射为 other。"

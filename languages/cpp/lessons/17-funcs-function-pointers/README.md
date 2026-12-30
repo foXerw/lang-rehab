@@ -37,13 +37,13 @@ g(21);                    // 42
 打开 `exercise.cpp`，按 `// TODO` 补完 `apply`（通过函数指针调用并返回结果），然后：
 
 ```bash
-track run --lang cpp 17-funcs-function-pointers
+python rehab.py run --lang cpp 17-funcs-function-pointers
 ```
 
-测试变绿即掌握。
+通过后，合上示例，试着解释一条断言为什么成立。下次复习时再从骨架写一遍。
 
 ## 延伸阅读
-- [C++ 官方文档](https://en.cppreference.com/w/cpp/language/functions)
+- [cppreference 语言参考](https://en.cppreference.com/w/cpp/language/functions)
 - 本节引入标准：cpp98
-- 上一节：重载与 name lookup（）
-- 下一节：lambda 表达式（）
+- 上一节：重载与 name lookup
+- 下一节：lambda 表达式

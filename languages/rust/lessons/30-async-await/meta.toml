@@ -6,3 +6,4 @@ prerequisites = ["rs/concurrency/mutex"]
 introduced = "rs2018"
 tags = ["async", "await", "Future"]
 objective = "用 async/await 写异步。"
+task = "写一个无需等待外部事件的异步计算，返回输入的两倍。"

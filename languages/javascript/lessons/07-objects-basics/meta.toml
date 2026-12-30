@@ -6,3 +6,4 @@ prerequisites = ["js/basics/arrays"]
 introduced = "es2015"
 tags = ["object", "key", "property"]
 objective = "用对象存储键值。"
+task = "根据运行时传入的属性名读取对象，缺少属性时返回 undefined。"

@@ -6,3 +6,4 @@ prerequisites = ["js/basics/strings"]
 introduced = "es2015"
 tags = ["if", "for", "while"]
 objective = "用 if/for 控制流程。"
+task = "对 3 和 5 的倍数分别返回 Fizz、Buzz 或 FizzBuzz，其余数字变为文本。"

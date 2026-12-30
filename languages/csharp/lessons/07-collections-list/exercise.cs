@@ -4,7 +4,7 @@ public static class Exercise
 {
     public static List<int> Evens(List<int> nums)
     {
-        // TODO: return nums.Where(x => x % 2 == 0).ToList();
+        // TODO
         return new();
     }
 }

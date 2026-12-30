@@ -1,95 +1,72 @@
-# lang-rehab
+# LangRehab · 编程语言复健
 
-> 渐进式重学一门编程语言的所有特性。多语言可扩展，当前聚焦 **C++**。
+很久没写一门语言了？先试着补完一段短代码。卡住时看断言和笔记，能独立写出来以后隔几天再试。
 
-`lang-rehab` 是一个以"语言特性"为基本单位的**渐进式课程库**，服务两类人：
+这里有 **5 门语言、252 节练习**。每节包含中文题面、练习骨架、测试、参考实现和精读笔记。命令行和本地网页共用一份进度。
 
-- **复健者**：曾经学过、但长期不用已生疏，想系统性地把一门语言重新捡回来。
-- **新手**：从零起步，按可学习的依赖顺序，逐步掌握目标语言的全部主要特性。
+## 开始练习
 
-## 核心循环
+需要 Python 3.11 或更新版本。在仓库根目录运行
 
-```
-读懂笔记  →  跑通示例  →  写完练习  →  测试变绿  =  掌握一个特性
-```
-
-每节课固定 5 个文件：精读笔记、可运行示例、动手练习、自动化测试、机器可读的元数据。一个轻量 CLI（`track`）负责校验测试、维护进度、生成学习地图。
-
-## 状态
-
-✅ **C++ 全部 58 节课程已完成**（11 条 track，从 C++98 到 C++20/23）。每节含精读笔记（README）、可运行示例、RED 练习、doctest 测试。站点含 58 个深度特性详情页 + 索引页。
-
-## 快速开始
-
-需要：Python 3.11+、CMake ≥ 3.20、一个 C++20 编译器（GCC/Clang/MSVC）。
-
-```bash
-git clone https://github.com/foXerw/lang-rehab.git
-cd lang-rehab
-python -m pip install -e ".[dev]"          # 安装 track CLI（开发模式）
-
-cd languages/cpp
-cmake -S . -B build && cmake --build build --config Release  # 配置 + 构建 C++ 课程
-cd ../..
-
-python -m track next     --lang cpp   # 推荐下一节
-python -m track run      --lang cpp 01-basics-hello   # 跑某一节测试（红=还没做）
-python -m track list     --lang cpp   # 按推荐顺序列出课程
-python -m track validate --lang cpp   # 跑全部测试，回写进度
-python -m track map                   # 生成 progress.md 学习地图
+```shell
+python rehab.py doctor
+python rehab.py
 ```
 
-> 用 `python -m track` 最省心（不依赖 PATH）。如果 Python 的 `Scripts/` 目录已在 PATH 上，也可以直接敲简写 `track ...`。
+打开 [本机训练页](http://127.0.0.1:8765/)。Windows 也可以双击 `开始复健.cmd`，自动启动服务并打开浏览器。使用期间保留终端，按 Ctrl+C 停止。如果端口被占用，用 `python rehab.py serve --port 8769 --open`。
 
-每节的练习以 `// TODO` 形式 shipped（测试为红）。把 TODO 补完、`python -m track run` 变绿即"掌握"。
+只需准备要练的语言。服务本身只依赖 Python 标准库。`doctor` 检查课程依赖和命令是否存在，实际编译请用 `verify`。
 
-## 如何新增一节课
+| 语言 | 课程数 | 测试环境 | 先试这组主题 |
+| --- | ---: | --- | --- |
+| C++ | 58 | CMake 3.20+、支持 C++20 的编译器，已附 doctest | 引用、闭包、智能指针 |
+| Python | 53 | `python -m pip install pytest` | 推导式、装饰器、异步 |
+| JavaScript | 42 | Node.js 18+，无需安装 npm 包 | 闭包、Promise、可选链 |
+| Rust | 49 | Rust 1.85+，单课使用 rustc | 借用、模式匹配、Rc |
+| C# | 50 | .NET 8 SDK 或更新 SDK 加 .NET 8 运行时，首次还原 NuGet 依赖 | 属性、泛型、LINQ |
 
-一节课 = `languages/<lang>/lessons/NN-<track>-<topic>/` 下 5 个文件：
+**只运行可信代码。** 本机服务仅绑定 127.0.0.1，提交后会以当前用户的系统权限执行代码。工作副本用于保护课程文件，不能隔离程序对本机的访问。请勿暴露端口或用于多人在线判题。
 
-| 文件 | 作用 |
-|---|---|
-| `meta.toml` | 静态元数据：`id`(=语言/track/名)、`title`、`track`、`order`、`prerequisites`、`introduced` |
-| `README.md` | 学习目标 / 精读 / 常见坑 / 延伸 |
-| `example.cpp` | 完整可运行参考示例 |
-| `exercise.cpp` | 练习骨架（含 `// TODO`，shipped 为红） |
-| `test.cpp` | `#define DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN` + `#include "doctest.h"` + `#include "exercise.cpp"` + 断言 |
+直接打开 [site/index.html](site/index.html) 可离线选课、写草稿、收藏和看示例。静态模式不执行代码、不判分。不同地址的浏览器存储相互独立，切换前可以用编辑器的复制按钮带走代码。
 
-约束：目录名只能含 `[0-9A-Za-z-]`（它会被原样用作 CTest `-R` 模式）；`id` 全局唯一且稳定。
+## 选一条路径
 
-## 如何新增一门语言
+- **快速摸底**从每门语言选出 5 道代表题。能独立写出的直接通过，不熟的题可以先跳过。结果按每题最近一次判分汇总，显示值得回练的主题。
+- **今日训练**先安排未通过的练习，再安排已到期的复习，余下的新课按前置关系和课程编号排序。首次通过后隔 1 天再练，后续间隔依次为 3、7、14、30 天，最长 30 天。提前重复通过不会推迟到期日。
+- **课程库**按关键词、编号、标签、主题或状态找题。前置课程提供建议，允许直接跳到需要复习的内容。
+- **复习清单**收集到期、失败和收藏的练习。重练默认显示初始骨架，可载入上次答案。补完 TODO 后按 Ctrl+Enter 或 ⌘+Enter 执行测试。
 
-新增 `languages/<新语言>/track.toml`（声明 `configure_cmd`/`build_cmd`/`test_cmd`/`lesson_glob`）+ 一批 lesson 目录即可，工具代码无需改动。
+例如练 Python 时，试着从“闭包与作用域”写出两个互不干扰的加法器。如果测试没通过，先比对输入和返回值，再看参考示例。通过后关掉示例，解释为什么外层函数返回后增量仍然存在。
 
-## 站点
+## 终端与编辑器
 
-每门语言一个**手写的静态特性介绍页**（语言概述 + 逐特性介绍 + 学习路径），位于 `site/`：
-
-- `site/index.html` — 语言入口。
-- `site/<key>.html` — 各语言目录页（当前 `cpp.html`）。
-- 直接浏览器打开，或托管到 GitHub Pages。
-
-页面以**特性介绍**为主；课程覆盖情况（`available` = 已有课程 / `planned` = 计划中）作为隐藏的 `data-status` 元数据保留，不在页面上直接展示。用一条命令校验其与实际课程一致：
-
-```bash
-python -m track catalog-check [--lang cpp]   # 不一致时退出码 1，可进 CI
+```shell
+python rehab.py plan --lang python -n 3
+python rehab.py list --lang python
+python rehab.py run --lang python 15
+python rehab.py run --lang python 15 --draft
+python rehab.py next --lang python
+python rehab.py progress
+python rehab.py map
 ```
 
-每个特性另有**单独的详情页**（`site/<key>/<slug>.html`），由该课 `README.md` 渲染而成（无课程的特性显示"规划中"）。一次生成所有详情页：
+- `run` 默认测试 `languages/<语言>/lessons/<课程>/exercise.*`，适合直接用 IDE 编辑。课程参数支持序号、目录名、完整 ID。网页提交保存在 `.rehab/<语言>/lessons/<课程>/`，用 `--draft` 可以复跑该份代码。
+- 单课测试通过或失败都会更新 `progress.json`，编译、配置、缺少工具或超时不改进度。个人进度、网页提交和导出的 `progress.md` 已从版本控制排除。未提交的草稿和收藏保存在当前浏览器。
+- `python rehab.py validate --lang rust` 批量测试 IDE 版本，只补录新通过的题。尚未完成的骨架会失败并返回非零退出码，已有网页成绩不会被批量清零。
+- 也可以安装 `python -m pip install -e ".[dev]"`，之后在仓库内使用 `track` 或 `python -m track` 代替 `python rehab.py`。
 
-```bash
-python -m pip install -e ".[site]"     # 装可选依赖 markdown（仅站点生成需要）
-python -m track site [--lang cpp]      # 渲染 README → site/cpp/*.html
+## 维护课程
+
+```shell
+python -m pip install -e ".[dev]"
+python -m pytest -q
+python rehab.py verify --lang javascript 13
+python rehab.py catalog-check
+python rehab.py site
 ```
 
-课程 README 更新后重跑 `track site` 再提交生成的页面。`track catalog-check` 会校验每条特性都有详情页（缺失报 `missing_detail`）。
+`verify` 在单独的验证目录依次运行练习骨架与参考答案，要求骨架失败、参考答案通过。省略序号时检查整门语言。它不会写个人进度，适用于未填写过答案的课程源文件。
 
-新增一门语言的目录页：复制 `site/_template.html` → `site/<key>.html`，照其中注释填内容，再在 `site/index.html` 加一张卡片。
+课程元数据和测试文件是训练页的数据来源。每次启动本机服务会读取最新内容。修改课程后，重新启动服务并运行 `site` 更新静态数据与详情页。生成的数据包含当前 `exercise.*` 内容，发布前请检查个人答案没有被带入。
 
-## 多语言
-
-工具与内容解耦：加一门新语言只需新增一个 `languages/<lang>/` 目录和一份语言配置，工具代码一行不改。
-
-## License
-
-MIT（待定）。
+参阅[课程结构与扩展说明](docs/roadmap.md)。

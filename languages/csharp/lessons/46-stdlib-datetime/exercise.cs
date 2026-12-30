@@ -4,7 +4,7 @@ public static class Exercise
 {
     public static int DaysFromNow(DateTime future)
     {
-        // TODO: return (future - DateTime.Now).Days;
+        // TODO
         return 0;
     }
 }

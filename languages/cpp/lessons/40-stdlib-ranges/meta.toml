@@ -6,3 +6,4 @@ prerequisites = ["cpp/stdlib/algorithms"]
 introduced = "cpp20"
 tags = ["ranges", "views", "filter", "cpp20"]
 objective = "用 ranges 视图与管道组合惰性地过滤/变换序列。"
+task = "用范围视图筛选偶数，返回元素个数。"

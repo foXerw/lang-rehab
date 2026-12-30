@@ -6,3 +6,4 @@ prerequisites = []
 introduced = "py3.6"
 tags = ["print", "hello", "basics"]
 objective = "写出第一个 Python 程序，理解 print 与基本语法。"
+task = "补完 greet，返回形如 Hello, Ada! 的字符串。留意空格和标点，不要直接打印。"

@@ -28,5 +28,9 @@ venv/
 .DS_Store
 Thumbs.db
 
-# Local progress overrides (keep committed progress.json/.md as the shared map)
-# (intentionally not ignored — they ARE the tracked progress)
+# Personal training data and generated reports
+.rehab/
+progress.json
+/progress.md
+.pytest_cache/
+*.log

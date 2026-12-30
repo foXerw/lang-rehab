@@ -4,5 +4,5 @@ use exercise::*;
 
 #[test]
 fn test_main() {
-assert!(mod_path().contains("_31"));  // module path contains lesson name
+assert_eq!(mod_path(), format!("{}::exercise", module_path!()));
 }

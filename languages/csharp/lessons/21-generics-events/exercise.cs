@@ -5,6 +5,6 @@ public class Publisher
     public event Action<string>? OnMessage;
     public void Trigger(string msg)
     {
-        // TODO: OnMessage?.Invoke(msg);
+        // TODO
     }
 }

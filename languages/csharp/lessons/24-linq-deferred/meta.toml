@@ -6,3 +6,4 @@ prerequisites = ["cs/linq/orderby-groupby"]
 introduced = "cs6"
 tags = ["deferred", "IEnumerable", "lazy"]
 objective = "理解 LINQ 延迟执行。"
+task = "返回延迟执行的偶数序列，避免在查询创建时就计算结果。"

@@ -40,13 +40,13 @@ private:
 打开 `exercise.cpp`，按 `// TODO` 用 `lock_guard` 保护 `increment`/`get`，然后：
 
 ```bash
-track run --lang cpp 44-concurrency-mutex
+python rehab.py run --lang cpp 44-concurrency-mutex
 ```
 
-测试变绿即掌握。
+通过后，合上示例，试着解释一条断言为什么成立。下次复习时再从骨架写一遍。
 
 ## 延伸阅读
-- [C++ 官方文档](https://en.cppreference.com/w/cpp/thread)
+- [cppreference 语言参考](https://en.cppreference.com/w/cpp/thread)
 - 本节引入标准：cpp11
-- 上一节：thread 基础（）
-- 下一节：async / future / promise（）
+- 上一节：thread 基础
+- 下一节：async / future / promise

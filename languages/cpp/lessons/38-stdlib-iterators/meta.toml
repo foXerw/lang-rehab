@@ -6,3 +6,4 @@ prerequisites = ["cpp/stdlib/containers"]
 introduced = "cpp98"
 tags = ["iterator", "begin", "end", "stl"]
 objective = "用迭代器区间 [first,last) 统一遍历容器。"
+task = "只用迭代器统计半开区间内指定值的出现次数。"

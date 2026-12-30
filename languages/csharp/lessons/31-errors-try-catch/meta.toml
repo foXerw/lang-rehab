@@ -6,3 +6,4 @@ prerequisites = ["cs/async/cancellation"]
 introduced = "cs6"
 tags = ["try", "catch", "finally"]
 objective = "用 try/catch 捕获异常。"
+task = "将整数除法的商转为字符串，除零时返回 error。"

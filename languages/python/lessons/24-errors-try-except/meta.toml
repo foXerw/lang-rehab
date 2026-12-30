@@ -6,3 +6,4 @@ prerequisites = ["py/oop/dataclasses"]
 introduced = "py3.6"
 tags = ["try", "except"]
 objective = "用 try/except 捕获异常。"
+task = "把文本转换为整数，值不合法时返回调用者指定的默认值。"

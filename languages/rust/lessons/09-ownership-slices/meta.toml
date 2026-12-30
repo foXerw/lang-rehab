@@ -6,3 +6,4 @@ prerequisites = ["rs/ownership/borrow"]
 introduced = "rs2015"
 tags = ["slice", "range"]
 objective = "用切片引用序列。"
+task = "只对传入的切片求和，不取得底层容器所有权。"

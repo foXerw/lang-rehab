@@ -6,3 +6,4 @@ prerequisites = ["rs/basics/strings"]
 introduced = "rs2015"
 tags = ["if", "loop", "match"]
 objective = "用 if/match 控制流程。"
+task = "对 3 和 5 的倍数返回 Fizz、Buzz 或 FizzBuzz，其余返回数字字符串。"

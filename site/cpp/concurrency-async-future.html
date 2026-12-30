@@ -8,12 +8,13 @@
 </head>
 <body>
 <nav class="top"><div class="wrap">
-  <strong>lang-rehab · C++</strong>
+  <a href="../index.html#home/cpp"><strong>LangRehab · C++</strong></a>
   <a href="../cpp.html">← 返回特性目录</a>
 </div></nav>
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-cpp11">cpp11</span></p>
   <h1>async / future / promise</h1>
+  <aside class="practice"><p>异步计算输入的两倍，返回一个可读取结果的 future。</p><a href="../index.html#practice/cpp/45-concurrency-async-future">进入练习 →</a></aside>
   <h2>学习目标</h2>
 <ul>
 <li>用 <code>std::async</code> 异步执行任务，用 <code>std::future</code> 获取结果。</li>
@@ -40,15 +41,15 @@ f.get();    // 42 —— 阻塞，直到异步任务完成并返回结果
 </ul>
 <h2>动手</h2>
 <p>打开 <code>exercise.cpp</code>，按 <code>// TODO</code> 用 <code>std::async</code> 异步计算 v*2，然后：</p>
-<pre><code class="language-bash">track run --lang cpp 45-concurrency-async-future
+<pre><code class="language-bash">python rehab.py run --lang cpp 45-concurrency-async-future
 </code></pre>
-<p>测试变绿即掌握。</p>
+<p>通过后，合上示例，试着解释一条断言为什么成立。下次复习时再从骨架写一遍。</p>
 <h2>延伸阅读</h2>
 <ul>
-<li><a href="https://en.cppreference.com/w/cpp/thread">C++ 官方文档</a></li>
+<li><a href="https://en.cppreference.com/w/cpp/thread">cppreference 语言参考</a></li>
 <li>本节引入标准：cpp11</li>
-<li>上一节：mutex / lock_guard / lock（）</li>
-<li>下一节：原子操作与内存序（）</li>
+<li>上一节：mutex / lock_guard / lock</li>
+<li>下一节：原子操作与内存序</li>
 </ul>
 </article>
 </body>

@@ -3,7 +3,7 @@
 
 // 异步计算 v*2 并返回 future。
 std::future<int> async_double(int v) {
-    // TODO: return std::async(std::launch::async, [](int x) { return x * 2; }, v);
+    // TODO
     std::promise<int> p;
     p.set_value(0);           // 占位：返回一个值为 0 的合法 future
     return p.get_future();

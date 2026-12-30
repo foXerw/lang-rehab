@@ -6,3 +6,4 @@ prerequisites = ["cpp/funcs/function-pointers"]
 introduced = "cpp11"
 tags = ["lambda", "capture", "closure", "cpp11"]
 objective = "用 lambda 写匿名函数，理解捕获与闭包。"
+task = "返回加法闭包。即使创建函数已返回，也要保留当时的增量。"

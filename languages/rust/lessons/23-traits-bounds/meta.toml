@@ -6,3 +6,4 @@ prerequisites = ["rs/traits/basics"]
 introduced = "rs2015"
 tags = ["trait-bound", "where"]
 objective = "用 trait bound 约束泛型。"
+task = "在切片中寻找最大元素的引用，空切片返回 None。"

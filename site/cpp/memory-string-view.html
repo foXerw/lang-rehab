@@ -8,12 +8,13 @@
 </head>
 <body>
 <nav class="top"><div class="wrap">
-  <strong>lang-rehab · C++</strong>
+  <a href="../index.html#home/cpp"><strong>LangRehab · C++</strong></a>
   <a href="../cpp.html">← 返回特性目录</a>
 </div></nav>
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-cpp17">cpp17</span></p>
   <h1>string 与 string_view</h1>
+  <aside class="practice"><p>统计一个字符在字符串视图里出现了几次，不复制字符串。</p><a href="../index.html#practice/cpp/11-memory-string-view">进入练习 →</a></aside>
   <h2>学习目标</h2>
 <ul>
 <li>用 <code>std::string</code> 拥有并管理一段可变文本。</li>
@@ -39,14 +40,14 @@ count_char(&quot;banana&quot;, 'a');                    // OK（字面量）
 </ul>
 <h2>动手</h2>
 <p>打开 <code>exercise.cpp</code>，按 <code>// TODO</code> 补完 <code>count_char</code>（range-for 数字符），然后：</p>
-<pre><code class="language-bash">track run --lang cpp 11-memory-string-view
+<pre><code class="language-bash">python rehab.py run --lang cpp 11-memory-string-view
 </code></pre>
-<p>测试变绿即掌握。</p>
+<p>通过后，合上示例，试着解释一条断言为什么成立。下次复习时再从骨架写一遍。</p>
 <h2>延伸阅读</h2>
 <ul>
-<li><a href="https://en.cppreference.com/w/cpp/memory">C++ 官方文档</a></li>
+<li><a href="https://en.cppreference.com/w/cpp/memory">cppreference 语言参考</a></li>
 <li>本节引入标准：cpp17</li>
-<li>上一节：动态内存 new/delete（）</li>
+<li>上一节：动态内存 new/delete</li>
 </ul>
 </article>
 </body>

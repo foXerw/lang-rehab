@@ -6,3 +6,4 @@ prerequisites = ["cs/oop/class"]
 introduced = "cs6"
 tags = ["inherit", "virtual", "override"]
 objective = "用继承表达 IS-A、virtual/override。"
+task = "让 Dog 重写发声方法并返回 Woof，保留 Animal 的默认行为。"

@@ -6,6 +6,6 @@ int sum_all() { return 0; }
 // 递归：第一个参数 + 其余参数之和。
 template <typename T, typename... Rest>
 int sum_all(T first, Rest... rest) {
-    // TODO: return first + sum_all(rest...);
+    // TODO
     return 0;   // 占位
 }

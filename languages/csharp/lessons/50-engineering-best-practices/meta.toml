@@ -6,3 +6,4 @@ prerequisites = ["cs/engineering/logging"]
 introduced = "cs6"
 tags = ["style", "naming", "convention"]
 objective = "C# 代码风格与最佳实践。"
+task = "把单词的首字母大写，保留其余字符。"

@@ -4,7 +4,7 @@ public static class Exercise
 {
     public static async Task<int> DoubleAsync(int n)
     {
-        // TODO: await Task.Delay(1); return n * 2;
+        // TODO
         return 0;
     }
 }

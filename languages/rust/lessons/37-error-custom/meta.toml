@@ -6,3 +6,4 @@ prerequisites = ["rs/advanced/strings"]
 introduced = "rs2015"
 tags = ["enum-error", "Result"]
 objective = "定义自己的错误类型。"
+task = "空字符串返回 Empty，超过 100 字节返回 TooLong，其他情况成功。"

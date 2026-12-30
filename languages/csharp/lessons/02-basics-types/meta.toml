@@ -6,3 +6,4 @@ prerequisites = ["cs/basics/hello"]
 introduced = "cs6"
 tags = ["int", "double", "bool", "string"]
 objective = "理解 C# 基本类型与静态类型系统。"
+task = "计算两个整数的和，检查和为零的情况。"

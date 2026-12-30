@@ -6,3 +6,4 @@ prerequisites = ["cpp/basics/scope-lifetime"]
 introduced = "cpp98"
 tags = ["vector", "map", "container", "stl"]
 objective = "用 STL 容器管理一组元素，会增删查与遍历。"
+task = "求向量元素之和，空容器返回 0。"

@@ -1,5 +1,5 @@
 from functools import reduce
 
 def product(lst):
-    # TODO: use reduce
+    # TODO
     return 1

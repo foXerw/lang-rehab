@@ -7,6 +7,6 @@ int target(int&&)      { return 2; }   // 右值版本
 // 完美转发：实参是左值就保持左值、是右值就保持右值。
 template <typename T>
 int forward_to_target(T&& arg) {
-    // TODO: return target(std::forward<T>(arg));
+    // TODO
     return 0;   // 占位
 }

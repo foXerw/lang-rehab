@@ -6,3 +6,4 @@ prerequisites = ["cpp/templates/class-templates"]
 introduced = "cpp11"
 tags = ["variadic", "parameter-pack", "recursion", "cpp11"]
 objective = "用可变参数模板接收任意数量、任意类型的实参。"
+task = "累加任意数量的整数，用空参数列表作为递归终点。"

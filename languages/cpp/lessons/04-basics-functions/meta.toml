@@ -6,3 +6,4 @@ prerequisites = ["cpp/basics/control-flow"]
 introduced = "cpp98"
 tags = ["function", "reference", "default-argument", "overload"]
 objective = "定义函数，区分值传递与引用传递，会用默认实参与重载。"
+task = "补完加法、按引用将实参变为三倍和问候函数。省略问候语时使用 Hello。"

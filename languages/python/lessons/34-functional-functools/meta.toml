@@ -6,3 +6,4 @@ prerequisites = ["py/functional/itertools"]
 introduced = "py3.6"
 tags = ["functools", "reduce"]
 objective = "用 functools。"
+task = "求所有元素之积，空序列的积约定为 1。"

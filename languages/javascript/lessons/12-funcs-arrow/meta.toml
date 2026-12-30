@@ -6,3 +6,4 @@ prerequisites = ["js/objects/json"]
 introduced = "es2015"
 tags = ["arrow", "=>"]
 objective = "用箭头函数。"
+task = "用箭头函数将数字翻倍。"

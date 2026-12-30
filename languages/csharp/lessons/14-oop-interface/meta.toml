@@ -6,3 +6,4 @@ prerequisites = ["cs/oop/inheritance"]
 introduced = "cs8"
 tags = ["interface", "implements"]
 objective = "用 interface 定义契约。"
+task = "让矩形通过形状接口返回面积。"

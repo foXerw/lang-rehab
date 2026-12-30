@@ -36,13 +36,13 @@ T doubled(T x) { return x * 2; }   // 只对整数类型有效
 打开 `exercise.cpp`，按 `// TODO` 用 `if constexpr + is_integral_v` 分支，然后：
 
 ```bash
-track run --lang cpp 54-advanced-sfinae
+python rehab.py run --lang cpp 54-advanced-sfinae
 ```
 
-测试变绿即掌握。
+通过后，合上示例，试着解释一条断言为什么成立。下次复习时再从骨架写一遍。
 
 ## 延伸阅读
-- [C++ 官方文档](https://en.cppreference.com/w/cpp/language)
+- [cppreference 语言参考](https://en.cppreference.com/w/cpp/language)
 - 本节引入标准：cpp17
-- 上一节：类型推导深度 (decltype)（）
-- 下一节：type traits（）
+- 上一节：类型推导深度 (decltype)
+- 下一节：type traits

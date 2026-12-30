@@ -6,3 +6,4 @@ prerequisites = ["py/basics/hello"]
 introduced = "py3.6"
 tags = ["int", "float", "str", "bool", "type"]
 objective = "理解 Python 的基本类型与动态类型系统。"
+task = "返回对象的实际类型名称，注意布尔值与整数的区别。"

@@ -6,3 +6,4 @@ prerequisites = ["cpp/concurrency/thread"]
 introduced = "cpp11"
 tags = ["mutex", "lock-guard", "synchronization", "cpp11"]
 objective = "用 mutex + lock_guard 保护共享数据，消除数据竞争。"
+task = "保护计数器的读写，使它们都在持锁时访问共享状态。"

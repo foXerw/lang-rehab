@@ -8,7 +8,13 @@ public class Tests
     [Fact]
     public void TestReadFile()
     {
-        // Just verify it handles missing files
-        Assert.Equal("", Exercise.ReadFileContent("/nonexistent/file.txt"));
+        var path = Path.GetTempFileName();
+        try
+        {
+            File.WriteAllText(path, "hello");
+            Assert.Equal("hello", Exercise.ReadFileContent(path));
+        }
+        finally { File.Delete(path); }
+        Assert.Equal("", Exercise.ReadFileContent(path));
     }
 }

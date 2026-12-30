@@ -6,3 +6,4 @@ prerequisites = ["js/funcs/closures"]
 introduced = "es2015"
 tags = ["callback", "higher-order"]
 objective = "用回调。"
+task = "将值传给回调，并返回回调的计算结果。"

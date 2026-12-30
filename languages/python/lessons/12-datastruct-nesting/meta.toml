@@ -6,3 +6,4 @@ prerequisites = ["py/datastruct/comprehensions"]
 introduced = "py3.6"
 tags = ["nesting", "matrix", "json"]
 objective = "操作嵌套数据结构。"
+task = "从字典列表提取姓名，再将二维列表按行展开一层。"

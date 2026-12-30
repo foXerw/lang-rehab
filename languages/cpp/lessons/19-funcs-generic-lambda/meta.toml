@@ -6,3 +6,4 @@ prerequisites = ["cpp/funcs/lambda"]
 introduced = "cpp14"
 tags = ["generic-lambda", "auto", "template", "cpp14"]
 objective = "用泛型 lambda（auto 参数）写对多种类型通用的闭包。"
+task = "写一个可用于数字相加和字符串拼接的泛型 lambda。"

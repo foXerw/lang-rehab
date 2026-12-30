@@ -6,3 +6,4 @@ prerequisites = ["rs/enum/result"]
 introduced = "rs2015"
 tags = ["match", "if-let"]
 objective = "用 match 做穷尽匹配。"
+task = "将可选整数分别描述为 positive、zero、negative 或 missing。"

@@ -3,6 +3,6 @@
 
 // 返回一个泛型 lambda：对任意可相加的 a、b 返回 a+b。
 auto make_adder() {
-    // TODO: return [](auto a, auto b) { return a + b; };
+    // TODO
     return [](auto a, auto b) { return a; };   // 占位：泛型但只返回 a（编译、值错）
 }

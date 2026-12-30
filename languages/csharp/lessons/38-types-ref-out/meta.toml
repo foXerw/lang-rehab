@@ -6,3 +6,4 @@ prerequisites = ["cs/types/tuples"]
 introduced = "cs6"
 tags = ["ref", "out", "by-reference"]
 objective = "用 ref/out 在方法中修改实参。"
+task = "通过 out 交回解析出的整数，以布尔返回值表示解析是否成功。"

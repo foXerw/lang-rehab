@@ -31,12 +31,12 @@ max_of(std::string("a"), std::string("b"));   // 生成 max_of<std::string>，�
 打开 `exercise.cpp`，按 `// TODO` 补完 `max_of`（用 `<` 比较返回较大者），然后：
 
 ```bash
-track run --lang cpp 31-templates-function-templates
+python rehab.py run --lang cpp 31-templates-function-templates
 ```
 
 测试变绿即掌握（同一模板对 int/double/string 都成立）。
 
 ## 延伸阅读
-- [C++ 官方文档](https://en.cppreference.com/w/cpp/language/templates)
+- [cppreference 语言参考](https://en.cppreference.com/w/cpp/language/templates)
 - 本节引入标准：cpp98
-- 下一节：类模板（）
+- 下一节：类模板

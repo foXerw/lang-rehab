@@ -6,3 +6,4 @@ prerequisites = ["rs/pointers/box"]
 introduced = "rs2015"
 tags = ["Rc", "shared"]
 objective = "用 Rc 共享所有权。"
+task = "让两个 Rc 指向同一个内容为 shared 的字符串，强引用计数应为 2。"

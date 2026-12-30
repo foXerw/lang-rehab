@@ -7,8 +7,7 @@ public:
 
     // 移动构造：窃取 o 的资源，并把 o 置空（noexcept 利于 vector 扩容等场景）。
     Buffer(Buffer&& o) noexcept : data_(nullptr), size_(0) {
-        // TODO: data_ = o.data_; size_ = o.size_;
-        //       o.data_ = nullptr; o.size_ = 0;
+        // TODO
     }
 
     int size() const { return size_; }

@@ -6,3 +6,4 @@ prerequisites = ["rs/pointers/rc"]
 introduced = "rs2015"
 tags = ["thread", "spawn", "join"]
 objective = "用 std::thread 创建线程。"
+task = "启动一个返回 42 的线程并等待其结束，取回结果。"

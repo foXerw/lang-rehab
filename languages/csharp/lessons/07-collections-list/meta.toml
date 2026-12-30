@@ -6,3 +6,4 @@ prerequisites = ["cs/basics/arrays"]
 introduced = "cs6"
 tags = ["List", "Add", "Contains"]
 objective = "用 List<T> 动态集合。"
+task = "将列表中的偶数按原顺序放入新列表。"

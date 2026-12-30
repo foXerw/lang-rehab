@@ -6,3 +6,4 @@ prerequisites = ["rs/advanced/assoc-types"]
 introduced = "rs2015"
 tags = ["builder", "chain", "self"]
 objective = "用 Builder 模式构建对象。"
+task = "从构建器创建配置，缺少主机或端口时分别使用 localhost 和 8080。"

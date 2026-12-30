@@ -39,12 +39,12 @@ square(5);     // OK（5 是常量）
 打开 `exercise.cpp`，按 `// TODO` 用循环实现 `factorial`（`constexpr` 标注让它编译期可用），然后：
 
 ```bash
-track run --lang cpp 48-modern-constexpr
+python rehab.py run --lang cpp 48-modern-constexpr
 ```
 
 测试变绿即掌握（`constexpr int f5 = factorial(5)` 在编译期求值）。
 
 ## 延伸阅读
-- [C++ 官方文档](https://en.cppreference.com/w/cpp/language/cpp23)
+- [cppreference 语言参考](https://en.cppreference.com/w/cpp/language/cpp23)
 - 本节引入标准：cpp14
-- 下一节：三路比较 <=>（）
+- 下一节：三路比较 <=>

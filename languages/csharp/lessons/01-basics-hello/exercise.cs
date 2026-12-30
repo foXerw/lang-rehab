@@ -4,7 +4,7 @@ public static class Exercise
 {
     public static string Greet(string name)
     {
-        // TODO: return $"Hello, {name}!"
+        // TODO
         return "";  // placeholder
     }
 }

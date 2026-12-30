@@ -6,3 +6,4 @@ prerequisites = ["cs/generics/classes"]
 introduced = "cs6"
 tags = ["delegate", "Func", "Action"]
 objective = "用委托传递函数。"
+task = "调用传入的委托，把参数传给它并取回结果。"

@@ -1,85 +1,34 @@
-# C++ 复健路线图
+# 课程结构与扩展
 
-11 条 track / 58 节，按依赖渐进。每节标注 `introduced`（哪个标准引入）。打勾者为已落地。
+## 一节课
 
-## Track 1 · 基础 (6)
-- [x] `cpp/basics/hello` — Hello, World 与 main `[cpp98]`
-- [x] `cpp/basics/types` — 基本类型与 auto `[cpp11]`  ← 前置 hello
-- [ ] `cpp/basics/control-flow` — 控制流 if/for/while/range-for `[cpp11]` ← 前置 types
-- [ ] `cpp/basics/functions` — 函数、参数传递、默认参数 `[cpp98]` ← 前置 control-flow
-- [ ] `cpp/basics/scope-lifetime` — 作用域与生命周期 `[cpp98]` ← 前置 functions
-- [ ] `cpp/basics/arith-operators` — 运算符与表达式 `[cpp98]` ← 前置 types
+在 `languages/<语言>/lessons/NN-主题-知识点/` 放置以下文件。新目录使用数字、字母和连字符，便于跨平台构建。
 
-## Track 2 · 指针/引用/内存 (5) ← 前置 basics
-- [ ] `cpp/memory/pointers` — 指针与数组 `[cpp98]`
-- [ ] `cpp/memory/references` — 引用 (lvalue ref) `[cpp98]` ← 前置 pointers
-- [ ] `cpp/memory/const` — const 与 constexpr `[cpp11]` ← 前置 references
-- [ ] `cpp/memory/new-delete` — 动态内存 new/delete `[cpp98]` ← 前置 pointers
-- [ ] `cpp/memory/string-view` — string 与 string_view `[cpp17]` ← 前置 references
+| 文件 | 责任 |
+| --- | --- |
+| `meta.toml` | 课程 ID、名称、主题、全局序号、前置 ID、版本、标签、目标、题面 |
+| `exercise.*` | 保留签名和能编译的占位实现，留出 TODO |
+| `test.*` | 执行断言并给出失败信息，至少覆盖正常输入和一个边界 |
+| `example.*` | 与测试兼容的参考实现。C++ 独立示例把 main 放在最后 |
+| `README.md` | 中文笔记、常见错误、练习方法和延伸阅读 |
 
-## Track 3 · 复合类型 (4) ← 前置 memory/references
-- [ ] `cpp/composite/struct` — struct 与聚合 `[cpp98]`
-- [ ] `cpp/composite/class-basics` — class、访问控制、构造/析构 `[cpp98]` ← 前置 struct
-- [ ] `cpp/composite/enum` — enum / enum class `[cpp11]` ← 前置 basics
-- [ ] `cpp/composite/structured-bindings` — 结构化绑定 `[cpp17]` ← 前置 struct
+以 [Python 的闭包课](../languages/python/lessons/15-funcs-closures/meta.toml) 为例，`objective` 描述学习目标，`task` 直接交代要写的行为。题面不应泄露完整实现。ID 在所有语言间唯一，保持既有 ID 可以延续用户进度。前置 ID 属于同一语言，首课写空列表 `[]`。推荐顺序先满足依赖，再参考 `order`。
 
-## Track 4 · 函数进阶 (4) ← 前置 functions
-- [ ] `cpp/funcs/overloading` — 重载与 name lookup `[cpp98]`
-- [ ] `cpp/funcs/function-pointers` — 函数指针与 std::function `[cpp98]` ← 前置 overloading
-- [ ] `cpp/funcs/lambda` — lambda 表达式 `[cpp11]` ← 前置 function-pointers
-- [ ] `cpp/funcs/generic-lambda` — 泛型 lambda `[cpp14]` ← 前置 lambda
+## 语言与运行器
 
-## Track 5 · 面向对象 (5) ← 前置 class-basics
-- [ ] `cpp/oop/encapsulation` — 封装与不变式 `[cpp98]`
-- [ ] `cpp/oop/inheritance` — 继承 `[cpp98]` ← 前置 encapsulation
-- [ ] `cpp/oop/polymorphism` — virtual 与多态 `[cpp98]` ← 前置 inheritance
-- [ ] `cpp/oop/multiple-inheritance` — 多继承与虚继承 `[cpp98]` ← 前置 polymorphism
-- [ ] `cpp/oop/rtti` — RTTI: dynamic_cast / typeid `[cpp98]` ← 前置 polymorphism
+每门语言的 `track.toml` 描述测试环境。可参考 [C++](../languages/cpp/track.toml) 和 [JavaScript](../languages/javascript/track.toml)。
 
-## Track 6 · 资源与移动语义 (6) ← 前置 polymorphism/references
-- [ ] `cpp/resource/raii` — RAII `[cpp98]`
-- [ ] `cpp/resource/move` — 右值引用与移动语义 `[cpp11]` ← 前置 references
-- [ ] `cpp/resource/perfect-forwarding` — 完美转发 std::forward `[cpp11]` ← 前置 move
-- [ ] `cpp/resource/smart-pointers` — unique_ptr / shared_ptr / weak_ptr `[cpp11]` ← 前置 raii
-- [ ] `cpp/resource/exceptions` — 异常与异常安全等级 `[cpp98]` ← 前置 raii
-- [ ] `cpp/resource/rule-of-5` — 三/五/零法则 `[cpp11]` ← 前置 move
+- `requires` 列出运行命令，`files` 列出网页工作副本还需要复制的项目文件。
+- `configure_cmd`、`configure_marker`、`build_cmd` 用于需要准备依赖或编译的课程。新增练习必须重新配置时设 `configure_on_change = true`。
+- `test_cmd` 只测试目标课。命令按参数拆分后直接启动，支持 `{lesson_dir}`、`{lesson_id}` 和平台可执行文件后缀 `{exe}`，不经过 shell。JavaScript 额外要求一行明确的 PASS，避免没有完成断言的异步任务静默退出。
+- `diagnostic` 是按难度选择的摸底题 ID 列表，可省略。新语言可在 `site/assets/app.js` 的图标和主题表里加入显示名称。
+- 命令行也可以用 Cargo 测试 Rust 全部课程。新增 Rust 课程时同步登记到 `languages/rust/src/lib.rs`。
 
-## Track 7 · 模板 (6) ← 前置 functions
-- [ ] `cpp/templates/function-templates` — 函数模板 `[cpp98]`
-- [ ] `cpp/templates/class-templates` — 类模板 `[cpp98]` ← 前置 function-templates
-- [ ] `cpp/templates/specialization` — 特化与偏特化 `[cpp98]` ← 前置 class-templates
-- [ ] `cpp/templates/variadic` — 可变参数模板 `[cpp11]` ← 前置 class-templates
-- [ ] `cpp/templates/ctad` — 类模板参数推导 CTAD `[cpp17]` ← 前置 class-templates
-- [ ] `cpp/templates/concepts` — concepts 与约束 `[cpp20]` ← 前置 variadic
+## 完成检查
 
-## Track 8 · 标准库 (6) ← 前置 basics
-- [ ] `cpp/stdlib/containers` — 容器总览 (vector/map/unordered_map) `[cpp98]`
-- [ ] `cpp/stdlib/iterators` — 迭代器 `[cpp98]` ← 前置 containers
-- [ ] `cpp/stdlib/algorithms` — `<algorithm>` `[cpp98]` ← 前置 iterators
-- [ ] `cpp/stdlib/ranges` — ranges `[cpp20]` ← 前置 algorithms
-- [ ] `cpp/stdlib/optional-variant` — optional/variant/any/tuple `[cpp17]` ← 前置 class-basics
-- [ ] `cpp/stdlib/string-regex` — string 与正则 `[cpp11]` ← 前置 string-view
+1. 在对应的 `site/<语言>.html` 阅读目录里登记特性。保留 `data-feature` 和 `data-status`，新语言可从 `site/_template.html` 起步。
+2. 在未填写答案的课程副本运行 `python rehab.py verify --lang <语言> <序号>`，确认骨架能运行且断言不通过，参考实现通过。
+3. 运行 `python rehab.py site` 生成独立可读的详情页和离线数据，再运行 `python rehab.py catalog-check` 和 `python -m pytest -q`。
+4. 重启本机服务，从课程库打开新课，确认前置、题面、代码和笔记链接。生成文件随课程一并提交，保留已有详情页链接。
 
-## Track 9 · 并发 (5) ← 前置 smart-pointers/functions
-- [ ] `cpp/concurrency/thread` — thread 基础 `[cpp11]`
-- [ ] `cpp/concurrency/mutex` — mutex / lock_guard / lock `[cpp11]` ← 前置 thread
-- [ ] `cpp/concurrency/async-future` — async / future / promise `[cpp11]` ← 前置 thread
-- [ ] `cpp/concurrency/atomics` — 原子操作与内存序 `[cpp11]` ← 前置 thread
-- [ ] `cpp/concurrency/coroutines` — 协程 coroutines `[cpp20]` ← 前置 async-future
-
-## Track 10 · 现代 C++ 精选 (5) ← 前置 concepts/ranges
-- [ ] `cpp/modern/constexpr` — constexpr/consteval/constinit `[cpp14/20]` ← 前置 const
-- [ ] `cpp/modern/spaceship` — 三路比较 `<=>` `[cpp20]` ← 前置 basics
-- [ ] `cpp/modern/modules` — modules `[cpp20]` ← 前置 basics
-- [ ] `cpp/modern/rewrite` — 用 concept/ranges/模块综合重写一例 `[cpp20]` ← 前置 modules
-- [ ] `cpp/modern/cpp23` — C++23 亮点 (expected/print/deducing this) `[cpp23]` ← 前置 modules
-
-## Track 11 · 进阶与工程 (6) ← 前置 templates
-- [ ] `cpp/advanced/type-deduction` — 类型推导深度 (decltype) `[cpp11]`
-- [ ] `cpp/advanced/sfinae` — SFINAE 与 if constexpr `[cpp17]` ← 前置 type-deduction
-- [ ] `cpp/advanced/type-traits` — type traits `[cpp11]` ← 前置 sfinae
-- [ ] `cpp/advanced/ub` — 未定义行为 (UB) 与常见坑 `[cpp98]`
-- [ ] `cpp/advanced/toolchain` — 工具链: CMake/clang-tidy/sanitizers/gdb `[n/a]`
-- [ ] `cpp/advanced/compilation-model` — 编译模型 / ODR / 头文件 `[cpp98]`
-
-> 完成情况随课程落地由工具的 `progress.md` 反映；本表是内容规划骨架。
+历史设计笔记保存在 `docs/superpowers/`，当前行为以课程文件和测试为准。

@@ -6,3 +6,4 @@ prerequisites = ["cs/types/ref-out"]
 introduced = "cs6"
 tags = ["this", "extension"]
 objective = "用扩展方法为现有类型添加方法。"
+task = "实现整数扩展方法，只有严格大于零才返回 true。"

@@ -6,3 +6,4 @@ prerequisites = ["cpp/basics/scope-lifetime"]
 introduced = "cpp98"
 tags = ["pointer", "array", "nullptr", "address"]
 objective = "理解取址、解引用、nullptr 与用指针遍历数组。"
+task = "读取指针指向的值，再用指针遍历数组求和。长度非正时返回 0。"

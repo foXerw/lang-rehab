@@ -6,3 +6,4 @@ prerequisites = ["py/engineering/testing"]
 introduced = "py3.6"
 tags = ["logging", "level"]
 objective = "日志模块。"
+task = "按指定名称取得 Logger 实例，保留它的名称。"

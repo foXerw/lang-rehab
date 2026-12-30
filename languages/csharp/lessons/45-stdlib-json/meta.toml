@@ -6,3 +6,4 @@ prerequisites = ["cs/stdlib/file-io"]
 introduced = "cs6"
 tags = ["JsonSerializer", "serialize", "deserialize"]
 objective = "用 JsonSerializer 序列化/反序列化。"
+task = "用 System.Text.Json 将整数序列化为 JSON 文本。"

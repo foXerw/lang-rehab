@@ -1,2 +1,8 @@
 namespace _13_oop_inheritance;
-public class ExDog : Animal { public override string Speak() => "Woef"; }
+
+public class Animal
+{
+    public virtual string Speak() => "...";
+}
+
+public class Dog : Animal { public override string Speak() => "Woof"; }

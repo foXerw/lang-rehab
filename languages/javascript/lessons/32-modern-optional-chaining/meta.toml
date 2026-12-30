@@ -6,3 +6,4 @@ prerequisites = ["js/collections/generators"]
 introduced = "es2020"
 tags = ["optional-chaining"]
 objective = "用 ?. 安全访问。"
+task = "沿点号分隔的路径读取对象属性，中途为空时返回 undefined。"

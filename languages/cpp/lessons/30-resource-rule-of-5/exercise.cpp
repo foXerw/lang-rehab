@@ -11,7 +11,7 @@ public:
 
     // (4/5) 移动构造：窃取 o 的指针，把 o 置空。
     Owner(Owner&& o) noexcept : p_(nullptr) {
-        // TODO: p_ = o.p_; o.p_ = nullptr;
+        // TODO
     }
 
     int value() const { return p_ ? *p_ : -1; }   // 空时返回 -1

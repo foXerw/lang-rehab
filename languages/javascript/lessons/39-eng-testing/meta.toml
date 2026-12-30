@@ -6,3 +6,4 @@ prerequisites = ["js/node/http"]
 introduced = "es2015"
 tags = ["assert", "test"]
 objective = "用 assert 测试。"
+task = "判断整数是否为偶数，注意零和负数。"

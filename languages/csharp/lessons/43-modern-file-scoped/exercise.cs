@@ -4,7 +4,7 @@ public static class Exercise
 {
     public static int CurrentYear()
     {
-        // TODO: return DateTime.Now.Year;
+        // TODO
         return 0;
     }
 }

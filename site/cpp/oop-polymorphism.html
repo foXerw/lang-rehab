@@ -8,12 +8,13 @@
 </head>
 <body>
 <nav class="top"><div class="wrap">
-  <strong>lang-rehab · C++</strong>
+  <a href="../index.html#home/cpp"><strong>LangRehab · C++</strong></a>
   <a href="../cpp.html">← 返回特性目录</a>
 </div></nav>
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-cpp98">cpp98</span></p>
   <h1>virtual 与多态</h1>
+  <aside class="practice"><p>通过基类引用调用 speak，让狗和猫分别返回 Woof 和 Meow。</p><a href="../index.html#practice/cpp/22-oop-polymorphism">进入练习 →</a></aside>
   <h2>学习目标</h2>
 <ul>
 <li>用 <code>virtual</code> 实现运行时多态：基类接口、派生行为。</li>
@@ -45,15 +46,15 @@ call(d);    // &quot;Woof&quot; —— 虽按 Animal&amp; 传，却调到 Dog::s
 </ul>
 <h2>动手</h2>
 <p>打开 <code>exercise.cpp</code>，按 <code>// TODO</code> 让 <code>Dog::speak</code> 返回 <code>"Woof"</code>、<code>Cat::speak</code> 返回 <code>"Meow"</code>（<code>call</code> 已给，体会它通过基类引用触发派生版本），然后：</p>
-<pre><code class="language-bash">track run --lang cpp 22-oop-polymorphism
+<pre><code class="language-bash">python rehab.py run --lang cpp 22-oop-polymorphism
 </code></pre>
-<p>测试变绿即掌握。</p>
+<p>通过后，合上示例，试着解释一条断言为什么成立。下次复习时再从骨架写一遍。</p>
 <h2>延伸阅读</h2>
 <ul>
-<li><a href="https://en.cppreference.com/w/cpp/language/classes">C++ 官方文档</a></li>
+<li><a href="https://en.cppreference.com/w/cpp/language/classes">cppreference 语言参考</a></li>
 <li>本节引入标准：cpp98</li>
-<li>上一节：继承（）</li>
-<li>下一节：多继承与虚继承（）</li>
+<li>上一节：继承</li>
+<li>下一节：多继承与虚继承</li>
 </ul>
 </article>
 </body>

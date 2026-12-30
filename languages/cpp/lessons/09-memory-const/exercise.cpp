@@ -2,7 +2,7 @@
 
 // constexpr 函数：编译期可求值（运行期也可当普通函数调用）。
 constexpr int square(int x) {
-    // TODO: 返回 x * x
+    // TODO
     return 0;  // 占位
 }
 

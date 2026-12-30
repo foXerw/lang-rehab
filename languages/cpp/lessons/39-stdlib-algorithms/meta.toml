@@ -6,3 +6,4 @@ prerequisites = ["cpp/stdlib/iterators"]
 introduced = "cpp98"
 tags = ["algorithm", "sort", "max-element", "stl"]
 objective = "用 <algorithm> 的通用算法操作迭代器区间。"
+task = "用标准算法求最大值。空容器返回 0，全为负数时仍返回实际最大值。"

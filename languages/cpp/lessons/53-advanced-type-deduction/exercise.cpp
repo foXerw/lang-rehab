@@ -3,6 +3,6 @@
 // decltype(a + b) 推导出 a+b 的精确类型（如 int+double → double）。
 template <typename A, typename B>
 auto add(A a, B b) -> decltype(a + b) {
-    // TODO: return a + b;
+    // TODO
     return a;   // 占位：返回 a（类型不匹配时隐式转换，值错）
 }

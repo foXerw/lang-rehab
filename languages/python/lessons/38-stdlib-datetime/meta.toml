@@ -6,3 +6,4 @@ prerequisites = ["py/stdlib/collections"]
 introduced = "py3.6"
 tags = ["datetime", "date"]
 objective = "用 datetime。"
+task = "计算两个日期相隔的天数，不受传入顺序影响。"

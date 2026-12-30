@@ -3,10 +3,10 @@
 class Tracker {
 public:
     Tracker() {
-        // TODO: ++live_;   —— 构造即"获取资源"
+        // TODO
     }
     ~Tracker() {
-        // TODO: --live_;   —— 析构即"释放资源"
+        // TODO
     }
     static int live() { return live_; }
 private:

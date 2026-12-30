@@ -8,12 +8,13 @@
 </head>
 <body>
 <nav class="top"><div class="wrap">
-  <strong>lang-rehab · C++</strong>
+  <a href="../index.html#home/cpp"><strong>LangRehab · C++</strong></a>
   <a href="../cpp.html">← 返回特性目录</a>
 </div></nav>
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-cpp17">cpp17</span></p>
   <h1>SFINAE 与 if constexpr</h1>
+  <aside class="practice"><p>在编译期区分整数和其他类型，分别返回 integral 与 other。</p><a href="../index.html#practice/cpp/54-advanced-sfinae">进入练习 →</a></aside>
   <h2>学习目标</h2>
 <ul>
 <li>用 <code>if constexpr</code>（C++17）在编译期按类型分支——比经典 SFINAE 更简洁。</li>
@@ -42,15 +43,15 @@ T doubled(T x) { return x * 2; }   // 只对整数类型有效
 </ul>
 <h2>动手</h2>
 <p>打开 <code>exercise.cpp</code>，按 <code>// TODO</code> 用 <code>if constexpr + is_integral_v</code> 分支，然后：</p>
-<pre><code class="language-bash">track run --lang cpp 54-advanced-sfinae
+<pre><code class="language-bash">python rehab.py run --lang cpp 54-advanced-sfinae
 </code></pre>
-<p>测试变绿即掌握。</p>
+<p>通过后，合上示例，试着解释一条断言为什么成立。下次复习时再从骨架写一遍。</p>
 <h2>延伸阅读</h2>
 <ul>
-<li><a href="https://en.cppreference.com/w/cpp/language">C++ 官方文档</a></li>
+<li><a href="https://en.cppreference.com/w/cpp/language">cppreference 语言参考</a></li>
 <li>本节引入标准：cpp17</li>
-<li>上一节：类型推导深度 (decltype)（）</li>
-<li>下一节：type traits（）</li>
+<li>上一节：类型推导深度 (decltype)</li>
+<li>下一节：type traits</li>
 </ul>
 </article>
 </body>

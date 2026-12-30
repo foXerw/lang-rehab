@@ -4,7 +4,7 @@ public static class Exercise
 {
     public static Task<int> ComputeAsync()
     {
-        // TODO: return Task.FromResult(42);
+        // TODO
         return Task.FromResult(0);
     }
 }

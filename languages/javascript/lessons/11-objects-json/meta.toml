@@ -6,3 +6,4 @@ prerequisites = ["js/objects/spread"]
 introduced = "es2015"
 tags = ["JSON", "parse", "stringify"]
 objective = "用 JSON 序列化。"
+task = "把 JSON 文本解析成对应的值，包括数字和对象。"

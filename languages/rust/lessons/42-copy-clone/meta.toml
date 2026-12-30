@@ -6,3 +6,4 @@ prerequisites = ["rs/advanced/format"]
 introduced = "rs2015"
 tags = ["Copy", "Clone", "derive"]
 objective = "理解 Copy/Clone 语义。"
+task = "逐个反转 RGB 通道，保留原颜色可继续使用。"

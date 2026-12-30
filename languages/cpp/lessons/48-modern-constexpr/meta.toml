@@ -6,3 +6,4 @@ prerequisites = ["cpp/memory/const"]
 introduced = "cpp14"
 tags = ["constexpr", "consteval", "compile-time", "cpp14"]
 objective = "用 constexpr 在编译期计算，理解 consteval 与 constinit。"
+task = "实现可在编译期求值的阶乘，别漏掉 0 的阶乘。"

@@ -16,11 +16,11 @@ auto avg = (a + 4.0) / 2;  // auto 推导为 double
 ## 动手
 在 `exercise.cpp` 完成 `add(a, b)`，然后：
 ```bash
-track run --lang cpp 02-basics-types
+python rehab.py run --lang cpp 02-basics-types
 ```
 
 ## 延伸阅读
-- [C++ 官方文档](https://en.cppreference.com/w/cpp/language/basic)
+- [cppreference 语言参考](https://en.cppreference.com/w/cpp/language/basic)
 - 本节引入标准：cpp11
-- 上一节：Hello, World 与 main（）
-- 下一节：控制流 if/for/while/range-for（）
+- 上一节：Hello, World 与 main
+- 下一节：控制流 if/for/while/range-for

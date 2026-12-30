@@ -5,14 +5,14 @@
 
 ## 精读
 
-以下是本节的参考实现（`example.cs`），仔细阅读注释和代码结构：
+先尝试练习，再对照参考实现（`example.cs`）检查自己的写法。
 
 ```cs
 namespace _12_oop_class;
-public class ExGreeter
+public class Greeter
 {
     public string Name { get; }
-    public ExGreeter(string name) => Name = name;
+    public Greeter(string name) => Name = name;
     public string Greet() => $"Hello, {Name}!";
 }
 ```
@@ -21,7 +21,7 @@ public class ExGreeter
 
 ## 常见坑
 
-- 注意 `test` 文件中的**边界断言**——空输入、零值、负数、单元素等情况。
+- 对照断言检查返回值和类型。再试一个用例没有覆盖的输入。
 - 仔细看 `TODO` 注释的提示，不要改函数签名。
 - 如果测试报错，先看错误信息定位问题，再修改 `exercise`。
 
@@ -30,10 +30,10 @@ public class ExGreeter
 打开 `exercise.cs`，按 `TODO` 补完代码，然后：
 
 ```bash
-track run --lang csharp 12-oop-class
+python rehab.py run --lang csharp 12-oop-class
 ```
 
-测试变绿即掌握。
+通过后，合上示例，试着解释一条断言为什么成立。下次复习时再从骨架写一遍。
 
 ## 延伸阅读
 - [C# 官方文档](https://learn.microsoft.com/dotnet/csharp)

@@ -6,3 +6,4 @@ prerequisites = ["cs/stdlib/datetime"]
 introduced = "cs6"
 tags = ["Type", "GetMethod", "reflection"]
 objective = "用反射在运行时检查类型。"
+task = "取得泛型参数的运行时类型名，验证整数和字符串。"

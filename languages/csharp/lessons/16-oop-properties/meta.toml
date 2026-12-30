@@ -6,3 +6,4 @@ prerequisites = ["cs/oop/polymorphism"]
 introduced = "cs6"
 tags = ["property", "get", "set"]
 objective = "用 auto-property 与自定义 get/set。"
+task = "在属性赋值时将负数限制为零，正数保持不变。"

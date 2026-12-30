@@ -6,3 +6,4 @@ prerequisites = ["cs/async/async-await"]
 introduced = "cs6"
 tags = ["Task", "Run", "Result"]
 objective = "用 Task 表示异步操作。"
+task = "创建一个可等待的任务，结果为 42。"

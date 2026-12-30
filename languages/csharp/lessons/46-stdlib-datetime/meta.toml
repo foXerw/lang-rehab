@@ -6,3 +6,4 @@ prerequisites = ["cs/stdlib/json"]
 introduced = "cs6"
 tags = ["DateTime", "TimeSpan", "format"]
 objective = "用 DateTime/TimeSpan 处理日期。"
+task = "按本地日期计算和今天相差的天数，忽略一天中的时分秒。"

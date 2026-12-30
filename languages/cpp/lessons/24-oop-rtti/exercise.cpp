@@ -12,7 +12,6 @@ public:
 
 // 用 dynamic_cast 判断 p 是否指向 Derived：是则返回其 derived_value，否则 0。
 int derived_value_or_zero(const Base* p) {
-    // TODO: const Derived* d = dynamic_cast<const Derived*>(p);
-    //       return d ? d->derived_value() : 0;
+    // TODO
     return 0;   // 占位
 }

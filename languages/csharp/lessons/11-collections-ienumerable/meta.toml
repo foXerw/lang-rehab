@@ -6,3 +6,4 @@ prerequisites = ["cs/collections/linq-aggregate"]
 introduced = "cs6"
 tags = ["IEnumerable", "yield", "deferred"]
 objective = "理解 IEnumerable 与延迟求值。"
+task = "逐个生成小于 n 的非负偶数，n 为零时序列为空。"

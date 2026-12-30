@@ -6,3 +6,4 @@ prerequisites = ["py/stdlib/json"]
 introduced = "py3.6"
 tags = ["os", "sys", "environ"]
 objective = "用 os/sys。"
+task = "读取指定环境变量。变量不存在时才使用默认值。"

@@ -6,3 +6,4 @@ prerequisites = ["rs/functional/map-filter"]
 introduced = "rs2015"
 tags = ["zip", "enumerate", "collect"]
 objective = "用 zip/enumerate 组合迭代器。"
+task = "将两个切片对应位置的数字相加，按较短切片的长度返回。"

@@ -6,3 +6,4 @@ prerequisites = ["py/modern/walrus"]
 introduced = "py3.10"
 tags = ["match", "case", "pattern"]
 objective = "结构化模式匹配。"
+task = "用模式匹配区分整数、字符串和其他值，分别返回 int、str、other。"

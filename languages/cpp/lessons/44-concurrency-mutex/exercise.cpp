@@ -4,10 +4,10 @@
 class SafeCounter {
 public:
     void increment() {
-        // TODO: std::lock_guard<std::mutex> lk(m_); ++count_;
+        // TODO
     }
     int get() const {
-        // TODO: std::lock_guard<std::mutex> lk(m_); return count_;
+        // TODO
         return 0;   // 占位
     }
 private:

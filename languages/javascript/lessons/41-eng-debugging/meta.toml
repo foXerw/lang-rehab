@@ -6,3 +6,4 @@ prerequisites = ["js/eng/errors"]
 introduced = "es2015"
 tags = ["console", "typeof"]
 objective = "理解调试。"
+task = "为数组返回 array，其余值返回 JavaScript 的类型名。"

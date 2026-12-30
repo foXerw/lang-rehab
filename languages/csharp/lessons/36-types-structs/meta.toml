@@ -6,3 +6,4 @@ prerequisites = ["cs/types/enums"]
 introduced = "cs6"
 tags = ["struct", "value-type"]
 objective = "用 struct 定义值类型。"
+task = "计算两个点结构体之间的直线距离。"

@@ -6,3 +6,4 @@ prerequisites = ["rs/advanced/builder"]
 introduced = "rs2015"
 tags = ["newtype", "wrapper", "type-safety"]
 objective = "用 Newtype 包装类型提升安全性。"
+task = "将米转换为英尺，按每米 3.281 英尺计算并保留单位类型。"

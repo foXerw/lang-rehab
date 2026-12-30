@@ -1,2 +1,6 @@
 namespace _15_oop_polymorphism;
-public static class ExDesc { public static string Describe(AnimalP a) => a.Speak(); }
+
+public class AnimalP { public virtual string Speak() => "..."; }
+public class DogP : AnimalP { public override string Speak() => "Woof"; }
+
+public static class Exercise { public static string Describe(AnimalP a) => a.Speak(); }

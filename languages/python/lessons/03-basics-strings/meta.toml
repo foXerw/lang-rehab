@@ -6,3 +6,4 @@ prerequisites = ["py/basics/types"]
 introduced = "py3.6"
 tags = ["string", "slice", "f-string", "methods"]
 objective = "掌握字符串操作、切片、f-string 与常用方法。"
+task = "反转字符串，再实现把文本转成大写并追加感叹号的函数。"

@@ -1,5 +1,12 @@
 name = "Rust"
 std_default = "2021"
-build_cmd = "cargo build --manifest-path Cargo.toml"
-test_cmd = "cargo test --manifest-path Cargo.toml"
-lesson_glob = "lessons/*/"
+build_cmd = "rustc --edition=2021 --test lessons/{lesson_dir}/test.rs -o build/{lesson_dir}{exe}"
+test_cmd = "./build/{lesson_dir}{exe}"
+requires = ["rustc"]
+diagnostic = [
+  "rs/basics/control-flow",
+  "rs/ownership/borrow",
+  "rs/enum/basics",
+  "rs/errors/question",
+  "rs/pointers/rc",
+]

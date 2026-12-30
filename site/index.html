@@ -1,56 +1,25 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>lang-rehab · 特性目录</title>
-  <link rel="stylesheet" href="assets/style.css">
+  <title>LangRehab · 编程语言复健</title>
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/app.css">
+  <script defer src="assets/courses.js"></script>
+  <script defer src="assets/app.js"></script>
 </head>
 <body>
-<main class="wrap">
-  <h1>lang-rehab</h1>
-  <p class="lead">渐进式重学一门编程语言的所有特性。选一门语言，查看它的特性目录与学习路径。</p>
-
-  <h2>语言</h2>
-  <ul class="features">
-    <li>
-      <div>
-        <span class="badge std-cpp20">C++</span>系统级 / 多范式 / 静态类型
-        <p class="desc">11 条 track，58 个特性，自 C++98 至 C++23。</p>
-      </div>
-      <a href="cpp.html">查看目录 →</a>
-    </li>
-    <li>
-      <div>
-        <span class="badge std-py36">Python</span>动态类型 / 多范式 / 解释型
-        <p class="desc">11 条 track，53 个特性，自 Python 3.5 至 3.12。</p>
-      </div>
-      <a href="python.html">查看目录 →</a>
-    </li>
-    <li>
-      <div>
-        <span class="badge std-cs6">C#</span>静态类型 / .NET / LINQ
-        <p class="desc">11 条 track，50 个特性，C# 6 至 C# 12。</p>
-      </div>
-      <a href="csharp.html">查看目录 →</a>
-    </li>
-    <li>
-      <div>
-        <span class="badge std-rs2015">Rust</span>系统级 / 内存安全 / 无 GC
-        <p class="desc">11 条 track，49 个特性，Rust 2015 至 2021。</p>
-      </div>
-      <a href="rust.html">查看目录 →</a>
-    </li>
-    <li>
-      <div>
-        <span class="badge std-es2015">JavaScript</span>动态类型 / 事件循环 / Node.js
-        <p class="desc">11 条 track，42 个特性。</p>
-      </div>
-      <a href="javascript.html">查看目录 →</a>
-    </li>
-  </ul>
-
-  <footer>每门语言一个手写特性目录页；用 <code>track catalog-check</code> 校验覆盖标记。</footer>
-</main>
+  <header><div class="wrap bar">
+    <a class="brand" href="#home"><img src="assets/mark.svg" width="35" height="35" alt="">LangRehab</a>
+    <nav aria-label="主导航"></nav>
+    <div class="tools">
+      <button id="mode" data-action="help"></button>
+      <button class="iconBtn" data-action="help" aria-label="使用帮助" title="使用帮助"></button>
+    </div>
+  </div></header>
+  <main class="wrap" id="app"><noscript>请开启 JavaScript，或直接阅读 <a href="cpp.html">C++</a>、<a href="python.html">Python</a>、<a href="javascript.html">JavaScript</a>、<a href="rust.html">Rust</a>、<a href="csharp.html">C#</a> 笔记。</noscript></main>
+  <dialog id="dialog"></dialog>
+  <div role="status" id="toast" hidden></div>
 </body>
 </html>

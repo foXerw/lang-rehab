@@ -1,6 +1,6 @@
 namespace _39_types_extension_methods;
 
-public static class Example
+public static class Exercise
 {
-    public static bool IsPositiveEx(this int n) => n > 0;
+    public static bool IsPositive(this int n) => n > 0;
 }

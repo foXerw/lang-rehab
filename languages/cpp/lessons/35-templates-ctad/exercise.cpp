@@ -9,7 +9,6 @@ struct Pair {
 
 // 用 CTAD 构造 Pair(1, 2.5)（自动推导为 Pair<int,double>），返回其 second。
 double get_second() {
-    // TODO: Pair p(1, 2.5);   // CTAD：无需写 Pair<int,double>
-    //       return p.second;
+    // TODO
     return 0.0;   // 占位
 }

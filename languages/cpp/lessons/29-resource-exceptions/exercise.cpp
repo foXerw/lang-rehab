@@ -3,7 +3,6 @@
 
 // n<0 时抛 std::invalid_argument；否则返回 n*2。
 int double_or_throw(int n) {
-    // TODO: if (n < 0) throw std::invalid_argument("negative");
-    //       return n * 2;
+    // TODO
     return 0;   // 占位
 }

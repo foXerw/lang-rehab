@@ -11,7 +11,7 @@ struct TypeName {
 template <>
 struct TypeName<int> {
     static std::string name() {
-        // TODO: 返回 "int"
+        // TODO
         return "";   // 占位
     }
 };
@@ -20,7 +20,7 @@ struct TypeName<int> {
 template <>
 struct TypeName<double> {
     static std::string name() {
-        // TODO: 返回 "double"
+        // TODO
         return "";   // 占位
     }
 };

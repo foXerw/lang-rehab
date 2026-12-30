@@ -4,7 +4,7 @@ public static class Exercise
 {
     public static (int min, int max) MinMax(List<int> nums)
     {
-        // TODO: return (nums.Min(), nums.Max());
+        // TODO
         return (0, 0);
     }
 }

@@ -6,3 +6,4 @@ prerequisites = ["js/oop/class"]
 introduced = "es2015"
 tags = ["extends", "super"]
 objective = "用 extends 继承。"
+task = "让 Cat 重写 speak 并返回 Meow。"

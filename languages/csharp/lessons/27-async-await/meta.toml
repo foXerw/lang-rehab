@@ -6,3 +6,4 @@ prerequisites = ["cs/linq/to-objects"]
 introduced = "cs6"
 tags = ["async", "await", "Task"]
 objective = "用 async/await 写异步方法。"
+task = "异步返回输入的两倍，调用方会等待结果。"

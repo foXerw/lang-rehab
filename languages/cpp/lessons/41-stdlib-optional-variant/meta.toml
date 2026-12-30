@@ -6,3 +6,4 @@ prerequisites = ["cpp/composite/class-basics"]
 introduced = "cpp17"
 tags = ["optional", "variant", "tuple", "cpp17"]
 objective = "用 optional 表达「可能有值」，用 variant/tuple 表达多类型。"
+task = "正数返回翻倍后的值，其他输入返回空的 optional。"

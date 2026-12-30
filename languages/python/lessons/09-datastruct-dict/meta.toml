@@ -6,3 +6,4 @@ prerequisites = ["py/datastruct/list"]
 introduced = "py3.6"
 tags = ["dict", "keys", "values", "merge"]
 objective = "掌握字典的增删查与合并。"
+task = "合并字典，重复键以后者为准。按值降序返回列表。"

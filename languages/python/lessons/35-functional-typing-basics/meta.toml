@@ -6,3 +6,4 @@ prerequisites = ["py/functional/functools"]
 introduced = "py3.6"
 tags = ["typing", "hints"]
 objective = "用类型标注。"
+task = "找出第一次出现目标值的下标，未找到时返回 -1。"

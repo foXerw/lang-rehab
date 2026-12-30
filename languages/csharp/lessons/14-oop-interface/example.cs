@@ -1,8 +1,14 @@
 namespace _14_oop_interface;
-public class ExRect : IShape
+
+public interface IShape { int Area(); }
+
+public class Rectangle : IShape
 {
-    public int W { get; }
-    public int H { get; }
-    public ExRect(int w, int h) { W = w; H = h; }
-    public int Area() => W * H;
+    public int Width { get; }
+    public int Height { get; }
+    public Rectangle(int w, int h) { Width = w; Height = h; }
+    public int Area()
+    {
+        return Width * Height;
+    }
 }

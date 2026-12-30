@@ -5,9 +5,11 @@
 
 ## 精读
 
-以下是本节的参考实现（`example.rs`），仔细阅读注释和代码结构：
+先尝试练习，再对照参考实现（`example.rs`）检查自己的写法。
 
 ```rs
+#[derive(Clone, Copy)]
+pub struct Color { pub r: u8, pub g: u8, pub b: u8 }
 pub fn invert(c: Color) -> Color { Color { r: 255-c.r, g: 255-c.g, b: 255-c.b } }
 ```
 
@@ -15,7 +17,7 @@ pub fn invert(c: Color) -> Color { Color { r: 255-c.r, g: 255-c.g, b: 255-c.b } 
 
 ## 常见坑
 
-- 注意 `test` 文件中的**边界断言**——空输入、零值、负数、单元素等情况。
+- 对照断言检查返回值和类型。再试一个用例没有覆盖的输入。
 - 仔细看 `TODO` 注释的提示，不要改函数签名。
 - 如果测试报错，先看错误信息定位问题，再修改 `exercise`。
 
@@ -24,10 +26,10 @@ pub fn invert(c: Color) -> Color { Color { r: 255-c.r, g: 255-c.g, b: 255-c.b } 
 打开 `exercise.rs`，按 `TODO` 补完代码，然后：
 
 ```bash
-track run --lang rust 42-copy-clone
+python rehab.py run --lang rust 42-copy-clone
 ```
 
-测试变绿即掌握。
+通过后，合上示例，试着解释一条断言为什么成立。下次复习时再从骨架写一遍。
 
 ## 延伸阅读
 - [Rust 官方文档](https://doc.rust-lang.org)

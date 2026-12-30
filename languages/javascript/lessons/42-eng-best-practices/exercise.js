@@ -1,2 +1,5 @@
-function strictEqual(a, b) { return a === b; }
+function strictEqual(a, b) {
+    // TODO
+    return false;
+}
 module.exports = { strictEqual };

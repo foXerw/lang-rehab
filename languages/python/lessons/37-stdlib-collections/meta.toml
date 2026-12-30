@@ -6,3 +6,4 @@ prerequisites = ["py/stdlib/pathlib"]
 introduced = "py3.6"
 tags = ["Counter", "defaultdict"]
 objective = "用 collections.Counter。"
+task = "返回出现次数最多的字符，空字符串返回 None。"

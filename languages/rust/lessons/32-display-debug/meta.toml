@@ -6,3 +6,4 @@ prerequisites = ["rs/advanced/modules"]
 introduced = "rs2015"
 tags = ["Display", "Debug", "derive"]
 objective = "实现 Display/Debug trait。"
+task = "为金额实现 Display，带美元符号并固定保留两位小数。"

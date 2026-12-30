@@ -6,3 +6,4 @@ prerequisites = ["py/stdlib/os-sys"]
 introduced = "py3.6"
 tags = ["threading", "Lock"]
 objective = "用 threading。"
+task = "在新线程执行传入的函数并等待完成，再返回成功标记。"

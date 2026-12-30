@@ -6,3 +6,4 @@ prerequisites = ["cpp/composite/class-basics"]
 introduced = "cpp98"
 tags = ["encapsulation", "invariant", "private", "oop"]
 objective = "用 private 数据 + public 方法封装状态，维持类的不变式。"
+task = "实现存款、取款和余额查询。余额不足时取款失败，余额保持不变。"

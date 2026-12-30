@@ -6,3 +6,4 @@ prerequisites = ["js/funcs/callbacks"]
 introduced = "es2015"
 tags = ["reduce", "sum", "accumulator"]
 objective = "用 reduce 聚合。"
+task = "用 reduce 找出非空数组的最大值，别让初始值干扰负数。"

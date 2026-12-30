@@ -6,3 +6,4 @@ prerequisites = ["cs/stdlib/reflection"]
 introduced = "cs6"
 tags = ["xunit", "assert", "Theory"]
 objective = "xUnit 测试框架基础。"
+task = "实现并验证整数加法，检查两个输入均为零的情形。"

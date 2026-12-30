@@ -6,3 +6,4 @@ prerequisites = ["py/stdlib/datetime"]
 introduced = "py3.6"
 tags = ["json", "loads", "dumps"]
 objective = "用 json 序列化。"
+task = "把 JSON 文本解析成对应的 Python 数字、列表或字典。"

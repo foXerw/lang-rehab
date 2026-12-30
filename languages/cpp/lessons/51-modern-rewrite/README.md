@@ -36,13 +36,13 @@ std::ranges::sort(v);   // 不用 v.begin(), v.end()
 打开 `exercise.cpp`，按 `// TODO` 用 `r | views::filter(...)` 过滤正数并求和，然后：
 
 ```bash
-track run --lang cpp 51-modern-rewrite
+python rehab.py run --lang cpp 51-modern-rewrite
 ```
 
-测试变绿即掌握。
+通过后，合上示例，试着解释一条断言为什么成立。下次复习时再从骨架写一遍。
 
 ## 延伸阅读
-- [C++ 官方文档](https://en.cppreference.com/w/cpp/language/cpp23)
+- [cppreference 语言参考](https://en.cppreference.com/w/cpp/language/cpp23)
 - 本节引入标准：cpp20
-- 上一节：modules（）
-- 下一节：C++23 亮点 (expected/print/deducing this)（）
+- 上一节：modules
+- 下一节：C++23 亮点 (expected/print/deducing this)

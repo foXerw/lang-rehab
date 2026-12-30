@@ -4,14 +4,14 @@ class BankAccount {
 public:
     BankAccount() : balance_(0) {}
     void deposit(int amount) {
-        // TODO: 余额增加 amount
+        // TODO
     }
     bool withdraw(int amount) {
-        // TODO: 若 amount > 余额，则不改并返回 false；否则扣款、返回 true
+        // TODO
         return false;  // 占位
     }
     int balance() const {
-        // TODO: 返回当前余额
+        // TODO
         return 0;  // 占位
     }
 private:

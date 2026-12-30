@@ -32,12 +32,12 @@ q.x = 99;        // 改 q 不影响 p
 打开 `exercise.cpp`，按 `// TODO` 补完 `distance_sq`（两点距离平方），然后：
 
 ```bash
-track run --lang cpp 12-composite-struct
+python rehab.py run --lang cpp 12-composite-struct
 ```
 
-测试变绿即掌握。
+通过后，合上示例，试着解释一条断言为什么成立。下次复习时再从骨架写一遍。
 
 ## 延伸阅读
-- [C++ 官方文档](https://en.cppreference.com/w/cpp/language/classes)
+- [cppreference 语言参考](https://en.cppreference.com/w/cpp/language/classes)
 - 本节引入标准：cpp98
-- 下一节：class、访问控制、构造/析构（）
+- 下一节：class、访问控制、构造/析构

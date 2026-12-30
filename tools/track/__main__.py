@@ -1,185 +1,198 @@
-"""track — progressive language-rehab curriculum runner."""
+"""CLI entry point. Both the browser and CLI grade with Runner and study."""
 from __future__ import annotations
 
 import argparse
 import sys
-from datetime import datetime, timezone
+from datetime import date
 from pathlib import Path
 
-from track.model import Language, discover_languages, find_repo_root
-from track.graph import next_lesson, recommended_order
-from track.report import ProgressStore, render_map
 from track.catalog import check_detail_pages, check_language
+from track.graph import is_unlocked, recommended_order
+from track.model import Language, Lesson, discover_languages, find_repo_root
+from track.report import ProgressStore, render_map
+from track.runner import Runner, missing_tools, stage_answer
 from track.sitegen import generate_for_language
-from track.runner import Runner
+from track.study import plan, record_result, status
+from track.workbench import export_catalog, lesson_data
+
+LABELS = {"retry": "再练", "review": "复习", "new": "新课", "passed": "通过"}
 
 
-def _load(root: Path) -> list[Language]:
-    return discover_languages(root)
+def find_lesson(lang: Language, query: str) -> Lesson:
+    for item in lang.lessons:
+        if query in (item.dir, item.id) or (query.isdigit() and int(query) == item.order):
+            return item
+    raise SystemExit(f"未找到课程 {query!r}，请用 list 查看编号。")
 
 
-def _resolve(langs: list[Language], key: str | None) -> Language:
-    if key is not None:
-        for lang in langs:
-            if lang.key == key:
-                return lang
-        raise SystemExit(f"unknown language: {key!r}; have {[l.key for l in langs]}")
-    if len(langs) == 1:
-        return langs[0]
-    raise SystemExit(f"specify --lang; available: {[l.key for l in langs]}")
-
-
-def _find_lesson(lang: Language, query: str):
-    for l in lang.lessons:
-        if l.id == query or l.dir == query:
-            return l
-    raise SystemExit(f"unknown lesson: {query!r}")
-
-
-def _now() -> str:
-    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-
-
-def cmd_list(lang: Language, progress: ProgressStore) -> int:
-    passed = progress.passed_ids()
-    for lesson in recommended_order(lang.lessons):
-        mark = "✓" if lesson.id in passed else ("🔒" if any(p not in passed for p in lesson.prerequisites) else "⏳")
-        print(f"{mark} {lesson.dir}  {lesson.title}  [{lesson.introduced}]")
+def show_plan(lang: Language, progress: ProgressStore, limit: int) -> int:
+    today = date.today()
+    queue = plan(lang, progress, today)
+    if not queue:
+        print("当前课程全部通过，暂无到期复习。")
+    for item in queue[:limit]:
+        print(f"[{LABELS[status(item, progress, today)]}] {item.dir}  {item.title}")
+        print(f"  {item.task or item.objective}")
+        print(f"  python rehab.py run --lang {lang.key} {item.dir}")
     return 0
 
 
-def cmd_next(lang: Language, progress: ProgressStore) -> int:
-    lesson = next_lesson(lang.lessons, progress.passed_ids())
-    if lesson is None:
-        print("🎉 全部完成！")
-        return 0
-    print(f"{lesson.dir}  {lesson.title}  [{lesson.introduced}]")
-    print(f"   {lesson.objective}")
-    return 0
+def check_lessons(root: Path, lang: Language, items: list[Lesson], draft: bool, batch: bool) -> int:
+    runner = Runner()
+    count = 0
+    for item in items:
+        source = stage_answer(lang, item, root / ".rehab", None) if draft else lang
+        result = runner.check(source, item)
+        record_result(root / "progress.json", item, result, date.today(), batch=batch)
+        print(f"{'PASS' if result.ok else 'FAIL'}  {item.dir}  {item.title}", flush=True)
+        count += int(result.ok)
+        if not result.ok and (not batch or not result.graded):
+            print(f"[{result.phase}] {result.output}")
+        if result.phase in ("environment", "configure"):
+            return 2
+    if batch:
+        print(f"{count}/{len(items)} passed")
+    elif count:
+        show_plan(lang, ProgressStore(root / "progress.json"), 1)
+    return 0 if count == len(items) else 1
 
 
-def cmd_run(runner: Runner, lang: Language, query: str) -> int:
-    lesson = _find_lesson(lang, query)
-    runner.build(lang)
-    ok = runner.run_test(lang, lesson)
-    print(f"{'PASS' if ok else 'FAIL'}  {lesson.dir}  {lesson.title}")
-    return 0 if ok else 1
+def verify(root: Path, lang: Language, items: list[Lesson]) -> int:
+    """Check both sides of each lesson contract without changing learner data."""
+    runner = Runner()
+    failures = 0
+    for item in items:
+        data = lesson_data(item)
+        for kind, expected in (("starter", False), ("example", True)):
+            project = stage_answer(lang, item, root / ".rehab" / "verify", data[kind])
+            result = runner.check(project, item)
+            if not result.graded or result.ok != expected:
+                failures += 1
+                print(f"FAIL  {item.dir} · {kind} · {result.phase}\n{result.output}")
+                if not result.graded:
+                    return 2
+                break
+        else:
+            print(f"OK  {item.dir}", flush=True)
+    print(f"{len(items) - failures}/{len(items)} 节通过双向检查")
+    return int(bool(failures))
 
 
-def cmd_validate(runner: Runner, lang: Language, progress: ProgressStore) -> int:
-    results = runner.validate(lang)
-    for lesson in recommended_order(lang.lessons):
-        ok = results.get(lesson.id, False)
-        progress.record(lesson.id, ok, _now())
-        print(f"{'PASS' if ok else 'FAIL'}  {lesson.dir}  {lesson.title}")
-    progress.save()
-    done = sum(1 for v in results.values() if v)
-    print(f"\n{done}/{len(results)} passed")
-    return 0
-
-
-def cmd_progress(lang: Language, progress: ProgressStore) -> int:
-    passed = progress.passed_ids()
-    total = len(lang.lessons)
-    done = sum(1 for l in lang.lessons if l.id in passed)
-    print(f"{lang.name}: {done}/{total} ({round(100 * done / total) if total else 0}%)")
-    return 0
-
-
-def cmd_map(root: Path, langs: list[Language], progress: ProgressStore) -> int:
-    text = render_map(langs, progress)
-    (root / "progress.md").write_text(text, encoding="utf-8")
-    print(str(root / "progress.md"))
-    return 0
-
-
-def cmd_catalog_check(root: Path, langs: list[Language]) -> int:
-    total = 0
-    for lang in langs:
+def catalog_check(root: Path, languages: list[Language]) -> int:
+    errors = 0
+    for lang in languages:
         page = root / "site" / f"{lang.key}.html"
         issues = check_language(lang, page) + check_detail_pages(lang, page)
-        if issues:
-            total += len(issues)
-            print(f"{lang.name} ({page.name}):")
-            for iss in issues:
-                print(f"  ✗ {iss.message}")
-        else:
-            print(f"{lang.name}: ✓ 目录页与课程一致")
-    return 1 if total else 0
+        for issue in issues:
+            print(f"{lang.name}: {issue.message}")
+        errors += len(issues)
+        if not issues:
+            print(f"{lang.name}: 目录页与课程一致")
+    return int(bool(errors))
 
 
-def cmd_site(root: Path, langs: list[Language]) -> int:
-    for lang in langs:
-        index = root / "site" / f"{lang.key}.html"
-        if not index.is_file():
-            print(f"跳过 {lang.name}：无索引页 site/{lang.key}.html")
-            continue
-        written = generate_for_language(lang, index, root / "site")
-        print(f"{lang.name}: 生成 {len(written)} 个详情页 → site/{lang.key}/")
-    return 0
+def parser() -> argparse.ArgumentParser:
+    flags = argparse.ArgumentParser(add_help=False)
+    flags.add_argument("--lang", default=argparse.SUPPRESS, help="例如 cpp、python、rust")
+    cli = argparse.ArgumentParser(prog="track", parents=[flags], description="编程语言复健训练")
+    commands = cli.add_subparsers(dest="command", required=True)
+
+    def command(name, help_text):
+        return commands.add_parser(name, parents=[flags], help=help_text)
+
+    web = command("serve", "启动仅本机可用的编程练习页")
+    web.add_argument("--port", type=int, default=8765)
+    web.add_argument("--open", action="store_true", help="在默认浏览器打开本机训练页")
+    command("doctor", "检查本机命令与课程依赖图")
+    command("list", "列出课程、前置关系和掌握状态")
+    command("next", "推荐下一节")
+    queue = command("plan", "列出复习与新课计划")
+    queue.add_argument("-n", "--limit", type=int, default=3)
+    run = command("run", "运行单课，显示断言并记录进度")
+    run.add_argument("lesson", help="序号、目录名或完整 ID")
+    run.add_argument("--draft", action="store_true", help="运行网页上次提交的答案")
+    audit = command("verify", "校验练习骨架未通过且参考实现通过，不计入个人进度")
+    audit.add_argument("lesson", nargs="?", help="可选课程编号，省略时检查整个语言")
+    command("validate", "批量检测课程源文件，只补录通过记录")
+    command("progress", "汇总学习进度")
+    command("map", "导出个人进度地图")
+    command("catalog-check", "核对课程目录与详情页")
+    command("site", "更新静态课程数据和精读笔记")
+    return cli
 
 
 def main(argv: list[str] | None = None) -> int:
-    # Ensure non-ASCII (e.g. Chinese) output works on default Windows consoles
-    # (cp1252 cannot encode CJK). No-op on POSIX; guarded for any stream type.
-    for _stream in (sys.stdout, sys.stderr):
-        try:
-            _stream.reconfigure(encoding="utf-8")
-        except (AttributeError, ValueError):
-            pass
-
-    # Shared --lang flag attached to every subparser so it may appear before OR
-    # after the subcommand. SUPPRESS keeps a subparser from clobbering a value
-    # already parsed by the top-level parser (which keeps its own --lang).
-    lang_parent = argparse.ArgumentParser(add_help=False)
-    lang_parent.add_argument("--lang", default=argparse.SUPPRESS, help="language key (e.g. cpp)")
-
-    parser = argparse.ArgumentParser(prog="track", description="Language-rehab curriculum runner.")
-    parser.add_argument("--lang", default=None, help="language key (e.g. cpp)")
-    sub = parser.add_subparsers(dest="command", required=True)
-
-    sub.add_parser("list", parents=[lang_parent], help="list lessons in recommended order")
-    sub.add_parser("next", parents=[lang_parent], help="show the next unlocked, unfinished lesson")
-    p_run = sub.add_parser("run", parents=[lang_parent], help="build and run one lesson's tests")
-    p_run.add_argument("lesson", help="lesson id or dir name")
-    sub.add_parser("validate", parents=[lang_parent], help="run all tests and update progress.json")
-    sub.add_parser("progress", parents=[lang_parent], help="show progress summary")
-    sub.add_parser("map", parents=[lang_parent], help="regenerate progress.md")
-    sub.add_parser("catalog-check", parents=[lang_parent],
-                   help="check site/<lang>.html coverage marks against lessons")
-    sub.add_parser("site", parents=[lang_parent],
-                   help="generate per-feature detail pages from lesson READMEs")
-
-    args = parser.parse_args(argv)
-    root = find_repo_root(Path.cwd())
-    langs = _load(root)
-    progress = ProgressStore(root / "progress.json")
-    runner = Runner()
-
-    if args.command == "map":
-        return cmd_map(root, langs, progress)
-
-    if args.command == "catalog-check":
-        selected = langs if args.lang is None else [_resolve(langs, args.lang)]
-        return cmd_catalog_check(root, selected)
-
-    if args.command == "site":
-        selected = langs if args.lang is None else [_resolve(langs, args.lang)]
-        return cmd_site(root, selected)
-
-    lang = _resolve(langs, args.lang)
-    if args.command == "list":
-        return cmd_list(lang, progress)
-    if args.command == "next":
-        return cmd_next(lang, progress)
-    if args.command == "run":
-        return cmd_run(runner, lang, args.lesson)
-    if args.command == "validate":
-        return cmd_validate(runner, lang, progress)
-    if args.command == "progress":
-        return cmd_progress(lang, progress)
-    return 2
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
+    cli = parser()
+    args = cli.parse_args(argv)
+    cmd = args.command
+    try:
+        root = find_repo_root(Path.cwd())
+        all_langs = discover_languages(root)
+        key = getattr(args, "lang", None)
+        langs = [lang for lang in all_langs if not key or lang.key == key]
+        if not langs or (cmd in {"run", "next", "plan", "list", "validate", "verify"} and len(langs) != 1):
+            cli.error("请用 --lang 指定语言，可选 " + ", ".join(l.key for l in all_langs))
+        for lang in langs:
+            recommended_order(lang.lessons)
+        if cmd == "serve":
+            ProgressStore(root / "progress.json")  # fail before starting if the file is invalid
+            from track.server import serve
+            return serve(root, langs, args.port, open_browser=args.open)
+        if cmd == "catalog-check":
+            return catalog_check(root, langs)
+        if cmd == "site":
+            for lang in langs:
+                index = root / "site" / f"{lang.key}.html"
+                if index.is_file():
+                    pages = generate_for_language(lang, index, root / "site")
+                    print(f"{lang.name} · {len(pages)} 篇笔记")
+            if (root / "site" / "assets").is_dir():
+                export_catalog(root, all_langs)
+            return 0
+        progress = ProgressStore(root / "progress.json")
+        if cmd == "map":
+            output = root / "progress.md"
+            output.write_text(render_map(langs, progress), encoding="utf-8")
+            print(output)
+            return 0
+        if cmd == "doctor":
+            failed = False
+            for lang in langs:
+                missing = missing_tools(lang)
+                failed |= bool(missing)
+                message = "缺少 " + ", ".join(missing) if missing else "命令可用"
+                print(f"{lang.name} · {len(lang.lessons)} 节 · {message}")
+            return int(failed)
+        passed = progress.passed_ids()
+        if cmd == "progress":
+            for lang in langs:
+                done = sum(l.id in passed for l in lang.lessons)
+                due = sum(status(l, progress, date.today()) == "review" for l in lang.lessons)
+                print(f"{lang.name}: {done}/{len(lang.lessons)} · 待复习 {due}")
+            return 0
+        lang = langs[0]
+        if cmd == "verify":
+            items = [find_lesson(lang, args.lesson)] if args.lesson else lang.lessons
+            return verify(root, lang, items)
+        if cmd == "list":
+            for item in recommended_order(lang.lessons):
+                state = LABELS[status(item, progress, date.today())]
+                if state == "新课" and not is_unlocked(item, passed):
+                    state = "前置 " + ", ".join(item.prerequisites)
+                print(f"[{state}] {item.dir}  {item.title}  [{item.introduced}]")
+            return 0
+        if cmd in ("next", "plan"):
+            return show_plan(lang, progress, max(1, getattr(args, "limit", 1)))
+        if cmd == "run":
+            return check_lessons(root, lang, [find_lesson(lang, args.lesson)], args.draft, False)
+        return check_lessons(root, lang, recommended_order(lang.lessons), False, True)
+    except (OSError, ValueError, OverflowError) as exc:
+        print(f"无法完成操作：{exc}", file=sys.stderr)
+        return 2
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1:]))
+    sys.exit(main())

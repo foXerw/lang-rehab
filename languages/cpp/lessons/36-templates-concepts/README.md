@@ -40,12 +40,12 @@ T add(T a, T b) { return a + b; }
 打开 `exercise.cpp`，按 `// TODO` 让 `doubled` 返回 `x + x`（受 `std::integral` 约束），然后：
 
 ```bash
-track run --lang cpp 36-templates-concepts
+python rehab.py run --lang cpp 36-templates-concepts
 ```
 
 测试变绿即掌握（`int`/`long` 通过；非整数类型会被 concept 拒绝）。
 
 ## 延伸阅读
-- [C++ 官方文档](https://en.cppreference.com/w/cpp/language/templates)
+- [cppreference 语言参考](https://en.cppreference.com/w/cpp/language/templates)
 - 本节引入标准：cpp20
-- 上一节：类模板参数推导 CTAD（）
+- 上一节：类模板参数推导 CTAD

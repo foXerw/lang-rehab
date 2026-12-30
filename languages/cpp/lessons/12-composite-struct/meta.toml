@@ -6,3 +6,4 @@ prerequisites = ["cpp/memory/references"]
 introduced = "cpp98"
 tags = ["struct", "aggregate", "value-type"]
 objective = "用 struct 把相关数据组合成自定义值类型。"
+task = "根据两点坐标计算距离的平方，注意无需开方。"

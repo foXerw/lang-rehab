@@ -38,13 +38,13 @@ int next_id() {
 打开 `exercise.cpp`，按 `// TODO` 用 `static` 局部计数器补完 `next_id()`，然后：
 
 ```bash
-track run --lang cpp 05-basics-scope-lifetime
+python rehab.py run --lang cpp 05-basics-scope-lifetime
 ```
 
-测试变绿即掌握。
+通过后，合上示例，试着解释一条断言为什么成立。下次复习时再从骨架写一遍。
 
 ## 延伸阅读
-- [C++ 官方文档](https://en.cppreference.com/w/cpp/language/basic)
+- [cppreference 语言参考](https://en.cppreference.com/w/cpp/language/basic)
 - 本节引入标准：cpp98
-- 上一节：函数、参数传递、默认参数（）
-- 下一节：运算符与表达式（）
+- 上一节：函数、参数传递、默认参数
+- 下一节：运算符与表达式

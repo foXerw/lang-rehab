@@ -6,3 +6,4 @@ prerequisites = ["py/errors/assertions"]
 introduced = "py3.6"
 tags = ["import", "__name__"]
 objective = "用 import/from-import/__name__。"
+task = "区分脚本直接运行和作为模块导入，分别返回 True 和 False。"

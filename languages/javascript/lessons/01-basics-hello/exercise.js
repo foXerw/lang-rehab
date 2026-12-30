@@ -1,2 +1,5 @@
-function greet(name) { return `Hello, ${name}!`; }
+function greet(name) {
+    // TODO
+    return "";
+}
 module.exports = { greet };

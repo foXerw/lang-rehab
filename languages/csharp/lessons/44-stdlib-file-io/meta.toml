@@ -6,3 +6,4 @@ prerequisites = ["cs/modern/file-scoped"]
 introduced = "cs6"
 tags = ["File", "ReadAllText", "WriteAllText"]
 objective = "用 File 类读写文件。"
+task = "读取已有文件的全文，文件不存在时返回空字符串。"

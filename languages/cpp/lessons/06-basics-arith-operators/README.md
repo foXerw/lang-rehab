@@ -35,12 +35,12 @@
 打开 `exercise.cpp`，按 `// TODO` 补完 `is_even`（用 `%`）和 `clamp`（用关系比较），然后：
 
 ```bash
-track run --lang cpp 06-basics-arith-operators
+python rehab.py run --lang cpp 06-basics-arith-operators
 ```
 
-测试变绿即掌握。
+通过后，合上示例，试着解释一条断言为什么成立。下次复习时再从骨架写一遍。
 
 ## 延伸阅读
-- [C++ 官方文档](https://en.cppreference.com/w/cpp/language/basic)
+- [cppreference 语言参考](https://en.cppreference.com/w/cpp/language/basic)
 - 本节引入标准：cpp98
-- 上一节：作用域与生命周期（）
+- 上一节：作用域与生命周期

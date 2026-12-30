@@ -6,3 +6,4 @@ prerequisites = ["rs/iterators/collect"]
 introduced = "rs2015"
 tags = ["closure", "Fn"]
 objective = "用闭包捕获环境。"
+task = "连续调用传入的闭包两次，每次使用前一次的输出。"

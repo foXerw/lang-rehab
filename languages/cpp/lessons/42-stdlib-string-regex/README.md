@@ -42,12 +42,12 @@ std::regex_replace(text, std::regex("\\d"), "#");   // 数字替换为 #
 打开 `exercise.cpp`，按 `// TODO` 用 `regex_match` 判断是否全数字，然后：
 
 ```bash
-track run --lang cpp 42-stdlib-string-regex
+python rehab.py run --lang cpp 42-stdlib-string-regex
 ```
 
-测试变绿即掌握。
+通过后，合上示例，试着解释一条断言为什么成立。下次复习时再从骨架写一遍。
 
 ## 延伸阅读
-- [C++ 官方文档](https://en.cppreference.com/w/cpp/algorithm)
+- [cppreference 语言参考](https://en.cppreference.com/w/cpp/algorithm)
 - 本节引入标准：cpp11
-- 上一节：optional/variant/any/tuple（）
+- 上一节：optional/variant/any/tuple

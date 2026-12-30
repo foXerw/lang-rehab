@@ -6,3 +6,4 @@ prerequisites = ["js/oop/getter"]
 introduced = "es2015"
 tags = ["static", "class-method"]
 objective = "用 static。"
+task = "用静态方法计算给定数字的平方。"

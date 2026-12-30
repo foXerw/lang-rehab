@@ -6,3 +6,4 @@ prerequisites = []
 introduced = "cpp98"
 tags = ["main", "iostream"]
 objective = "理解最小 C++ 程序的结构，能写出一个返回 0 的 main 并通过测试。"
+task = "让 meaning_of_life 返回整数 42。测试框架提供 main，无需自己编写入口。"

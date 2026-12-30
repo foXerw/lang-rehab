@@ -6,3 +6,4 @@ prerequisites = ["py/datastruct/nesting"]
 introduced = "py3.6"
 tags = ["lambda", "sorted", "key"]
 objective = "用 lambda 写一行函数，配合 sorted/key。"
+task = "把同一个函数连续应用两次，第二次使用第一次的结果。"

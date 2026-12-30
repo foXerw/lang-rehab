@@ -8,12 +8,13 @@
 </head>
 <body>
 <nav class="top"><div class="wrap">
-  <strong>lang-rehab · C++</strong>
+  <a href="../index.html#home/cpp"><strong>LangRehab · C++</strong></a>
   <a href="../cpp.html">← 返回特性目录</a>
 </div></nav>
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-cpp23">cpp23</span></p>
   <h1>C++23 亮点 (expected/print/deducing this)</h1>
+  <aside class="practice"><p>用 optional 表示成功和失败。成功时返回 hello，失败时不携带值。</p><a href="../index.html#practice/cpp/52-modern-cpp23">进入练习 →</a></aside>
   <h2>学习目标</h2>
 <ul>
 <li>了解 C++23 三大亮点：<code>std::expected</code>、<code>std::print</code>、deducing this。</li>
@@ -50,14 +51,14 @@ std::print(&quot;hello {} {}\n&quot;, 42, 3.14);
 </blockquote>
 <h2>动手</h2>
 <p>打开 <code>exercise.cpp</code>，按 <code>// TODO</code> 让 <code>greet(true)</code> 返回 <code>"hello"</code>、<code>greet(false)</code> 返回 <code>nullopt</code>，然后：</p>
-<pre><code class="language-bash">track run --lang cpp 52-modern-cpp23
+<pre><code class="language-bash">python rehab.py run --lang cpp 52-modern-cpp23
 </code></pre>
 <p>测试变绿即掌握（README 理解了 C++23 三大新特性）。</p>
 <h2>延伸阅读</h2>
 <ul>
-<li><a href="https://en.cppreference.com/w/cpp/language/cpp23">C++ 官方文档</a></li>
+<li><a href="https://en.cppreference.com/w/cpp/language/cpp23">cppreference 语言参考</a></li>
 <li>本节引入标准：cpp23</li>
-<li>上一节：用 concept/ranges/模块综合重写一例（）</li>
+<li>上一节：用 concept/ranges/模块综合重写一例</li>
 </ul>
 </article>
 </body>

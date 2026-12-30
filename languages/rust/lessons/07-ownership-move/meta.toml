@@ -6,3 +6,4 @@ prerequisites = ["rs/basics/vectors"]
 introduced = "rs2015"
 tags = ["ownership", "move"]
 objective = "理解所有权移动语义。"
+task = "接收 String 的所有权并返回它的字节长度。"

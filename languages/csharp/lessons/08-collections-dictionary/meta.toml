@@ -6,3 +6,4 @@ prerequisites = ["cs/collections/list"]
 introduced = "cs6"
 tags = ["Dictionary", "keys", "values"]
 objective = "用 Dictionary 键值存储。"
+task = "按键查字典，找不到时返回 0。"

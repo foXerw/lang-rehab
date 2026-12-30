@@ -6,3 +6,4 @@ prerequisites = ["cs/basics/types"]
 introduced = "cs6"
 tags = ["string", "interpolation", "slice"]
 objective = "掌握字符串操作与插值。"
+task = "把字符串转换为大写并在末尾加一个感叹号。"

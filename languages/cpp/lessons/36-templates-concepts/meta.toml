@@ -6,3 +6,4 @@ prerequisites = ["cpp/templates/variadic"]
 introduced = "cpp20"
 tags = ["concepts", "requires", "constraints", "cpp20"]
 objective = "用 concepts 对模板参数施加命名约束，错误更友好。"
+task = "在整型约束下把输入翻倍，保持返回类型。"

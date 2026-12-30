@@ -5,12 +5,12 @@
 
 ## 精读
 
-以下是本节的参考实现（`example.py`），仔细阅读注释和代码结构：
+先尝试练习，再对照参考实现（`example.py`）检查自己的写法。
 
 ```py
 def first_positive(lst):
-    for x in lst:
-        if x > 0: return x
+    if (first := next((x for x in lst if x > 0), None)) is not None:
+        return first
     return None
 
 if __name__ == '__main__': print(first_positive([-1, 3]))
@@ -20,7 +20,7 @@ if __name__ == '__main__': print(first_positive([-1, 3]))
 
 ## 常见坑
 
-- 注意 `test` 文件中的**边界断言**——空输入、零值、负数、单元素等情况。
+- 对照断言检查返回值和类型。再试一个用例没有覆盖的输入。
 - 仔细看 `TODO` 注释的提示，不要改函数签名。
 - 如果测试报错，先看错误信息定位问题，再修改 `exercise`。
 
@@ -29,10 +29,10 @@ if __name__ == '__main__': print(first_positive([-1, 3]))
 打开 `exercise.py`，按 `TODO` 补完代码，然后：
 
 ```bash
-track run --lang python 46-modern-walrus
+python rehab.py run --lang python 46-modern-walrus
 ```
 
-测试变绿即掌握。
+通过后，合上示例，试着解释一条断言为什么成立。下次复习时再从骨架写一遍。
 
 ## 延伸阅读
 - [Python 官方文档](https://docs.python.org/3)

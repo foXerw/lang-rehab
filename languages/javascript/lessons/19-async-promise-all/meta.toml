@@ -6,3 +6,4 @@ prerequisites = ["js/async/await"]
 introduced = "es2015"
 tags = ["Promise.all", "parallel"]
 objective = "用 Promise.all 并行。"
+task = "并发取得每个元素的两倍，用 Promise.all 保持结果顺序。"

@@ -6,3 +6,4 @@ prerequisites = ["cs/modern/pattern-matching"]
 introduced = "cs9"
 tags = ["new()", "target-typed"]
 objective = "用 target-typed new 简化构造。"
+task = "用目标类型推断创建依次包含 1、2、3 的列表。"

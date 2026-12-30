@@ -6,3 +6,4 @@ prerequisites = ["cpp/templates/function-templates"]
 introduced = "cpp98"
 tags = ["compilation-model", "odr", "header", "linkage", "tu"]
 objective = "理解翻译单元、一次定义规则 (ODR)、头文件包含与链接。"
+task = "补完可放进头文件的内联函数，使它返回 42。"

@@ -5,7 +5,7 @@
 
 ## 精读
 
-以下是本节的参考实现（`example.js`），仔细阅读注释和代码结构：
+先尝试练习，再对照参考实现（`example.js`）检查自己的写法。
 
 ```js
 function safeGet(obj, path) { return path.split(".").reduce((acc, key) => acc?.[key], obj); }
@@ -16,7 +16,7 @@ module.exports = { safeGet };
 
 ## 常见坑
 
-- 注意 `test` 文件中的**边界断言**——空输入、零值、负数、单元素等情况。
+- 对照断言检查返回值和类型。再试一个用例没有覆盖的输入。
 - 仔细看 `TODO` 注释的提示，不要改函数签名。
 - 如果测试报错，先看错误信息定位问题，再修改 `exercise`。
 
@@ -25,10 +25,10 @@ module.exports = { safeGet };
 打开 `exercise.js`，按 `TODO` 补完代码，然后：
 
 ```bash
-track run --lang javascript 32-modern-optional-chaining
+python rehab.py run --lang javascript 32-modern-optional-chaining
 ```
 
-测试变绿即掌握。
+通过后，合上示例，试着解释一条断言为什么成立。下次复习时再从骨架写一遍。
 
 ## 延伸阅读
 - [JavaScript 官方文档](https://developer.mozilla.org/en-US/docs/Web/JavaScript)

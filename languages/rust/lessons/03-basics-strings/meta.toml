@@ -6,3 +6,4 @@ prerequisites = ["rs/basics/variables"]
 introduced = "rs2015"
 tags = ["String", "str"]
 objective = "区分 String 与 &str。"
+task = "借用字符串切片，返回大写文本并追加一个感叹号。"

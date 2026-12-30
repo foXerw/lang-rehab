@@ -6,3 +6,4 @@ prerequisites = ["js/collections/map-set"]
 introduced = "es2015"
 tags = ["function*", "yield"]
 objective = "用生成器。"
+task = "按需生成从 0 开始且小于 n 的偶数。"

@@ -6,3 +6,4 @@ prerequisites = ["cs/modern/target-typed-new"]
 introduced = "cs10"
 tags = ["global", "using"]
 objective = "用 global using 统一导入。"
+task = "返回系统中 int 对应的类型名，注意大小写。"

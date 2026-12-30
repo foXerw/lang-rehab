@@ -6,3 +6,4 @@ prerequisites = ["rs/enum/match"]
 introduced = "rs2015"
 tags = ["HashMap", "entry"]
 objective = "用 HashMap 键值存储。"
+task = "按空白切分字符串，用哈希表统计单词频数。"

@@ -4,7 +4,7 @@ public static class Exercise
 {
     public static bool TryParseInt(string s, out int result)
     {
-        // TODO: return int.TryParse(s, out result);
+        // TODO
         result = 0;
         return false;
     }

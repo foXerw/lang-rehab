@@ -6,3 +6,4 @@ prerequisites = ["rs/advanced/refcell"]
 introduced = "rs2015"
 tags = ["Deref", "coercion"]
 objective = "实现 Deref trait。"
+task = "实现 Deref，把解引用操作转发到包装的值。"

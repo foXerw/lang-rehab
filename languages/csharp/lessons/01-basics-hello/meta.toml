@@ -6,3 +6,4 @@ prerequisites = []
 introduced = "cs6"
 tags = ["console", "interpolation", "basics"]
 objective = "写出第一个 C# 程序，理解 Console 与字符串插值。"
+task = "用字符串插值生成 Hello, Ada! 这样的问候语，返回给调用者。"

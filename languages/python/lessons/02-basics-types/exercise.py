@@ -2,5 +2,5 @@
 
 def type_name(value):
     """返回 value 的类型名：'int'/'float'/'str'/'bool'，其他返回 'other'。"""
-    # TODO: 用 type(value).__name__ 判断
+    # TODO
     return "other"  # 占位

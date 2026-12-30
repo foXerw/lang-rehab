@@ -34,12 +34,12 @@ auto [i, d] = p;          // i==1, d==2.0
 打开 `exercise.cpp`，按 `// TODO` 补完 `make_result`（按 code 正负返回不同 Result），然后：
 
 ```bash
-track run --lang cpp 15-composite-structured-bindings
+python rehab.py run --lang cpp 15-composite-structured-bindings
 ```
 
-测试变绿即掌握。（测试本身演示了结构化绑定：`auto [code, msg] = make_result(42);`。）
+通过后，合上示例，试着解释一条断言为什么成立。下次复习时再从骨架写一遍。（测试本身演示了结构化绑定：`auto [code, msg] = make_result(42);`。）
 
 ## 延伸阅读
-- [C++ 官方文档](https://en.cppreference.com/w/cpp/language/classes)
+- [cppreference 语言参考](https://en.cppreference.com/w/cpp/language/classes)
 - 本节引入标准：cpp17
-- 上一节：enum / enum class（）
+- 上一节：enum / enum class

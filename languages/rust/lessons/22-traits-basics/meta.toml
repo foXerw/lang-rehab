@@ -6,3 +6,4 @@ prerequisites = ["rs/generics/functions"]
 introduced = "rs2015"
 tags = ["trait", "impl"]
 objective = "定义和实现 trait。"
+task = "为 Dog 实现问候行为，返回 Woof!。"

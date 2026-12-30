@@ -2,7 +2,7 @@
 
 // 用 % 判断偶数。
 bool is_even(int n) {
-    // TODO: 返回 n 是否为偶数
+    // TODO
     return false;  // 占位
 }
 

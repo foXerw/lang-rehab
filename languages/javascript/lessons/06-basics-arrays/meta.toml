@@ -6,3 +6,4 @@ prerequisites = ["js/basics/functions"]
 introduced = "es2015"
 tags = ["array", "reduce", "sum"]
 objective = "用数组存储序列。"
+task = "求数组元素之和，空数组返回 0。"

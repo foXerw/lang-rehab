@@ -6,3 +6,4 @@ prerequisites = ["py/errors/context-managers"]
 introduced = "py3.6"
 tags = ["assert", "debug"]
 objective = "用 assert 做调试断言。"
+task = "只接受正数。零和负数触发 AssertionError，正数原样返回。"

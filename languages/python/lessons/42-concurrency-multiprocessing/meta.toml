@@ -6,3 +6,4 @@ prerequisites = ["py/concurrency/threading"]
 introduced = "py3.6"
 tags = ["multiprocessing", "Pool"]
 objective = "理解多进程。"
+task = "写一个可作为进程池任务的顶层函数，返回输入的平方。"

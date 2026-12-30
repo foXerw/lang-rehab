@@ -6,3 +6,4 @@ prerequisites = ["py/functional/typing-basics"]
 introduced = "py3.6"
 tags = ["pathlib", "Path"]
 objective = "用 pathlib 操作路径。"
+task = "用当前操作系统的路径规则拼接两段路径，返回字符串。"

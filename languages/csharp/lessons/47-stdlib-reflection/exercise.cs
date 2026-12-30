@@ -4,7 +4,7 @@ public static class Exercise
 {
     public static string GetClassName<T>()
     {
-        // TODO: return typeof(T).Name;
+        // TODO
         return "";
     }
 }

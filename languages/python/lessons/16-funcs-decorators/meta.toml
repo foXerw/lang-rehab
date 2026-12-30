@@ -6,3 +6,4 @@ prerequisites = ["py/funcs/closures"]
 introduced = "py3.6"
 tags = ["decorator", "wraps", "functools"]
 objective = "用装饰器增强函数行为。"
+task = "写一个装饰器，透传任意参数，并将被装饰函数的返回文本转为大写。"

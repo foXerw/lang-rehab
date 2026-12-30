@@ -8,19 +8,20 @@
 </head>
 <body>
 <nav class="top"><div class="wrap">
-  <strong>lang-rehab · C#</strong>
+  <a href="../index.html#home/csharp"><strong>LangRehab · C#</strong></a>
   <a href="../csharp.html">← 返回特性目录</a>
 </div></nav>
 <article class="wrap detail">
   <p class="badge-line"><span class="badge std-cs6">cs6</span></p>
   <h1>Task 基础</h1>
+  <aside class="practice"><p>创建一个可等待的任务，结果为 42。</p><a href="../index.html#practice/csharp/28-async-task">进入练习 →</a></aside>
   <h2>学习目标</h2>
 <p>用 Task 表示异步操作。</p>
 <h2>精读</h2>
-<p>以下是本节的参考实现（<code>example.cs</code>），仔细阅读注释和代码结构：</p>
+<p>先尝试练习，再对照参考实现（<code>example.cs</code>）检查自己的写法。</p>
 <pre><code class="language-cs">namespace _28_async_task;
 
-public static class Example
+public static class Exercise
 {
     public static Task&lt;int&gt; ComputeAsync() =&gt; Task.FromResult(42);
 }
@@ -28,15 +29,15 @@ public static class Example
 <p>本节对应 C# 版本：<code>cs6</code>。理解上述代码后，在 <code>exercise.cs</code> 中按 <code>TODO</code> 提示实现相同功能。</p>
 <h2>常见坑</h2>
 <ul>
-<li>注意 <code>test</code> 文件中的<strong>边界断言</strong>——空输入、零值、负数、单元素等情况。</li>
+<li>对照断言检查返回值和类型。再试一个用例没有覆盖的输入。</li>
 <li>仔细看 <code>TODO</code> 注释的提示，不要改函数签名。</li>
 <li>如果测试报错，先看错误信息定位问题，再修改 <code>exercise</code>。</li>
 </ul>
 <h2>动手</h2>
 <p>打开 <code>exercise.cs</code>，按 <code>TODO</code> 补完代码，然后：</p>
-<pre><code class="language-bash">track run --lang csharp 28-async-task
+<pre><code class="language-bash">python rehab.py run --lang csharp 28-async-task
 </code></pre>
-<p>测试变绿即掌握。</p>
+<p>通过后，合上示例，试着解释一条断言为什么成立。下次复习时再从骨架写一遍。</p>
 <h2>延伸阅读</h2>
 <ul>
 <li><a href="https://learn.microsoft.com/dotnet/csharp">C# 官方文档</a></li>

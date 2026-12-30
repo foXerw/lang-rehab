@@ -6,3 +6,4 @@ prerequisites = ["cpp/basics/control-flow"]
 introduced = "cpp11"
 tags = ["enum", "enum-class", "scoped"]
 objective = "用 enum class 表达有限取值，理解作用域与类型安全。"
+task = "把枚举颜色转换为对应的小写英文名。"

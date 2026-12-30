@@ -6,3 +6,4 @@ prerequisites = ["cpp/modern/modules"]
 introduced = "cpp23"
 tags = ["cpp23", "expected", "print", "deducing-this"]
 objective = "了解 C++23 关键新特性：std::expected、std::print、deducing this。"
+task = "用 optional 表示成功和失败。成功时返回 hello，失败时不携带值。"

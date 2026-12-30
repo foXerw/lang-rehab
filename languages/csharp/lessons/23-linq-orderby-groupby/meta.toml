@@ -6,3 +6,4 @@ prerequisites = ["cs/generics/func-action"]
 introduced = "cs6"
 tags = ["OrderBy", "GroupBy", "ThenBy"]
 objective = "用 LINQ 排序与分组。"
+task = "按数值从大到小排序并返回列表。"

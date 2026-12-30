@@ -24,6 +24,6 @@ struct Task {
 
 // 协程：计算 v*2 并返回。
 Task double_task(int v) {
-    // TODO: co_return v * 2;
+    // TODO
     co_return 0;   // 占位
 }

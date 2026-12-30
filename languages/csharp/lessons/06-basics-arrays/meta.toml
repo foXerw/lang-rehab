@@ -6,3 +6,4 @@ prerequisites = ["cs/basics/methods"]
 introduced = "cs6"
 tags = ["array", "index", "foreach"]
 objective = "用数组存储固定大小元素序列。"
+task = "累加数组中的所有整数，空数组返回 0。"

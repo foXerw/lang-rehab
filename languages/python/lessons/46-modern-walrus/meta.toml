@@ -6,3 +6,4 @@ prerequisites = ["py/modern/f-strings"]
 introduced = "py3.8"
 tags = ["walrus", ":="]
 objective = "赋值表达式 :=。"
+task = "试用赋值表达式找到第一个正数，没有时返回 None。"

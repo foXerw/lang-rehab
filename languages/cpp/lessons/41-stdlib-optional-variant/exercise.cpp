@@ -3,7 +3,6 @@
 
 // n 为正返回 optional<int>{n*2}；否则返回空（nullopt）。
 std::optional<int> double_if_positive(int n) {
-    // TODO: if (n > 0) return n * 2;
-    //       return std::nullopt;
+    // TODO
     return std::nullopt;   // 占位
 }

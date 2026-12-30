@@ -40,13 +40,13 @@ Buffer b(std::move(a));    // 移动而非拷贝：a 的数据归 b，a 被清�
 打开 `exercise.cpp`，按 `// TODO` 在移动构造里窃取 `o` 的 `data_`/`size_` 并置空 `o`，然后：
 
 ```bash
-track run --lang cpp 26-resource-move
+python rehab.py run --lang cpp 26-resource-move
 ```
 
-测试变绿即掌握。
+通过后，合上示例，试着解释一条断言为什么成立。下次复习时再从骨架写一遍。
 
 ## 延伸阅读
-- [C++ 官方文档](https://en.cppreference.com/w/cpp/memory)
+- [cppreference 语言参考](https://en.cppreference.com/w/cpp/memory)
 - 本节引入标准：cpp11
-- 上一节：RAII（）
-- 下一节：完美转发 std::forward（）
+- 上一节：RAII
+- 下一节：完美转发 std::forward

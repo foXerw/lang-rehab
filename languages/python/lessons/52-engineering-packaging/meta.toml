@@ -6,3 +6,4 @@ prerequisites = ["py/engineering/logging"]
 introduced = "py3.6"
 tags = ["pyproject", "packaging"]
 objective = "pyproject.toml 与打包概念。"
+task = "判断输入是否符合 Python 标识符的格式，注意以数字开头的情况。"

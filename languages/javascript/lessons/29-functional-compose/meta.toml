@@ -6,3 +6,4 @@ prerequisites = ["js/functional/memoize"]
 introduced = "es2015"
 tags = ["compose", "pipe"]
 objective = "用 compose 组合。"
+task = "把多个一元函数从右到左组合，返回一个新函数。"

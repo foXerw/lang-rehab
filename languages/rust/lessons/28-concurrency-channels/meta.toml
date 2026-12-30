@@ -6,3 +6,4 @@ prerequisites = ["rs/concurrency/threads"]
 introduced = "rs2015"
 tags = ["mpsc", "channel"]
 objective = "用 mpsc channel 通信。"
+task = "通过通道发送并接收字符串 hello。"

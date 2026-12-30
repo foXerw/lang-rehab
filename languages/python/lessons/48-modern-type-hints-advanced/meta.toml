@@ -6,3 +6,4 @@ prerequisites = ["py/modern/match-case"]
 introduced = "py3.10"
 tags = ["TypeVar", "Protocol"]
 objective = "泛型类型标注。"
+task = "实现恒等函数，原样返回不同类型的输入。"

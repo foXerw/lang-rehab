@@ -6,3 +6,4 @@ prerequisites = ["py/datastruct/dict"]
 introduced = "py3.6"
 tags = ["set", "union", "intersection", "unique"]
 objective = "掌握集合的运算与去重。"
+task = "去重后按升序输出，再按升序列出两个集合的公共元素。"
