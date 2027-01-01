@@ -1,0 +1,44 @@
+name: Course checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.22.x'
+          cache: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Install test dependencies
+        run: |
+          python -m pip install -e ".[dev]"
+          npm install -g typescript@5
+      - name: Check runner and catalog
+        run: |
+          python -m pytest -q
+          node --check site/assets/app.js
+          python rehab.py catalog-check
+      - name: Verify starters and examples
+        run: |
+          for lang in go bash sql c powershell java typescript; do
+            python rehab.py verify --lang "$lang"
+          done
+      - name: Run one example per toolchain
+        run: python rehab.py doctor --full
