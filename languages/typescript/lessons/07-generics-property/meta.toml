@@ -1,0 +1,9 @@
+id = "typescript/generics/property"
+title = "按键读取对象"
+track = "generics"
+order = 7
+prerequisites = ["typescript/generics/first"]
+introduced = "TS5"
+tags = ["keyof", "索引类型"]
+objective = "将键限制为对象键的子集。"
+task = "从对象取得给定键的值，保持返回值与键对应的类型。不要使用 any。"

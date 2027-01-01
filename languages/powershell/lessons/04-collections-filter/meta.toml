@@ -1,0 +1,9 @@
+id = "powershell/collections/filter"
+title = "筛选管道中的数值"
+track = "collections"
+order = 4
+prerequisites = ["powershell/basics/compare"]
+introduced = "PowerShell7"
+tags = ["Where-Object", "管道"]
+objective = "管道逐个传递对象，Where-Object 的脚本块决定当前对象能否继续通过。"
+task = "按输入顺序逐个输出大于阈值的数字，保留重复值。"

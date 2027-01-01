@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>读到通道关闭 · Go · lang-rehab</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <a href="../index.html#home/go"><strong>LangRehab · Go</strong></a>
+  <a href="../go.html">← 返回特性目录</a>
+</div></nav>
+<article class="wrap detail">
+  <p class="badge-line"><span class="badge std-Go1.22">Go1.22</span></p>
+  <h1>读到通道关闭</h1>
+  <aside class="practice"><p>读取只读通道中的所有整数并求和。发送方保证最终关闭通道。</p><a href="../index.html#practice/go/11-concurrency-drain">进入练习 →</a></aside>
+  <h2>思路</h2>
+<p>对通道 range 会在通道关闭且缓冲数据读完后退出。关闭的责任属于发送方。</p>
+<h2>边界与练习</h2>
+<p>零是有效值，不能把它当结束信号。测试关闭前没有发送任何值的通道。</p>
+<h2>延伸阅读</h2>
+<p><a href="https://go.dev/tour/">Go 语言之旅</a></p>
+</article>
+</body>
+</html>

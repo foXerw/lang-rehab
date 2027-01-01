@@ -1,0 +1,9 @@
+id = "typescript/objects/options"
+title = "可选属性与空值合并"
+track = "objects"
+order = 3
+prerequisites = ["typescript/types/narrow"]
+introduced = "TS5"
+tags = ["interface", "可选链", "??"]
+objective = "可选链可安全读取可能未定义的对象。"
+task = "优先返回配置中的重试次数。配置或次数缺失、次数为 null 时用 3，显式 0 必须保留。"

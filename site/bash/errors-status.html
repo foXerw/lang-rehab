@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>用退出状态表达判断 · Bash · lang-rehab</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <a href="../index.html#home/bash"><strong>LangRehab · Bash</strong></a>
+  <a href="../bash.html">← 返回特性目录</a>
+</div></nav>
+<article class="wrap detail">
+  <p class="badge-line"><span class="badge std-Bash4">Bash4</span></p>
+  <h1>用退出状态表达判断</h1>
+  <aside class="practice"><p>首参为 ok 时返回状态码 0，否则返回 1。调用方根据状态输出 yes 或 no。</p><a href="../index.html#practice/bash/08-errors-status">进入练习 →</a></aside>
+  <h2>思路</h2>
+<p>函数的返回状态可以直接作为 if 的条件。双中括号能检查字符串相等。</p>
+<h2>边界与练习</h2>
+<p>打印数字不能设置退出码。观察无参数时的默认值。</p>
+<h2>延伸阅读</h2>
+<p><a href="https://www.gnu.org/software/bash/manual/bash.html">Bash 使用手册</a></p>
+</article>
+</body>
+</html>

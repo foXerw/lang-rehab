@@ -2,6 +2,8 @@ name = "Python"
 std_default = "3.12"
 test_cmd = "python -m pytest lessons/{lesson_dir}/test.py -q --tb=short"
 requires = ["python", "pytest"]
+minimum = { python = "3.11", pytest = "7" }
+setup = "使用 Python 3.11+，在启动服务的解释器中运行 python -m pip install -U pytest。"
 diagnostic = [
   "py/basics/control-flow",
   "py/datastruct/comprehensions",

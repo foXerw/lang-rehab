@@ -1,0 +1,9 @@
+id = "go/resource/defer"
+title = "延迟调用与返回值"
+track = "resource"
+order = 10
+prerequisites = ["go/funcs/closure"]
+introduced = "Go1.22"
+tags = ["defer", "LIFO", "回调"]
+objective = "defer 把调用安排在当前函数退出之前。"
+task = "在调用 work 前注册 closeA 和 closeB，确保无论 work 返回什么都先执行 closeB 再执行 closeA，并返回 work 的结果。"

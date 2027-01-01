@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bash · LangRehab</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <strong>LangRehab · Bash</strong>
+  <a href="index.html#book/bash">← 返回训练课程库</a>
+</div></nav>
+<main class="wrap">
+  <h1>Bash</h1>
+  <p class="lead">安装 Bash 4+，Windows 可安装 Git for Windows 并将 git 加入 PATH。macOS 请使用新版 Bash。</p>
+  <h2>特性目录 <span class="totals">12 / 12</span></h2>
+  <section>
+    <h3>全部 12 节</h3>
+    <ul class="features">
+      <li data-feature="bash/basics/quote" data-status="available"><div class="feat-head"><span class="badge std-Bash4">Bash4</span><a class="feat-link" href="bash/basics-quote.html"><h4>原样打印参数</h4></a></div><p class="intro">将首个参数包在一对方括号中输出一行，保留空格、星号与反斜杠。</p></li>
+      <li data-feature="bash/basics/default" data-status="available"><div class="feat-head"><span class="badge std-Bash4">Bash4</span><a class="feat-link" href="bash/basics-default.html"><h4>空值与缺省参数</h4></a></div><p class="intro">没有首参时输出 guest。显式传入空串时保留空串，其他值原样输出。</p></li>
+      <li data-feature="bash/basics/path" data-status="available"><div class="feat-head"><span class="badge std-Bash4">Bash4</span><a class="feat-link" href="bash/basics-path.html"><h4>提取文件名</h4></a></div><p class="intro">输出最后一个斜杠之后的内容。无斜杠时输出原值，路径以斜杠结尾时输出空串。</p></li>
+      <li data-feature="bash/basics/case" data-status="available"><div class="feat-head"><span class="badge std-Bash4">Bash4</span><a class="feat-link" href="bash/basics-case.html"><h4>按扩展名分类</h4></a></div><p class="intro">以 .sh 或 .bash 结尾输出 shell，以 .py 结尾输出 python，其他输出 other。区分大小写。</p></li>
+      <li data-feature="bash/funcs/args" data-status="available"><div class="feat-head"><span class="badge std-Bash4">Bash4</span><a class="feat-link" href="bash/funcs-args.html"><h4>逐个保留参数</h4></a></div><p class="intro">每个参数各输出一行，行首添加一个 &gt;，空参数也占一行。没有参数时不要输出。</p></li>
+      <li data-feature="bash/collections/join" data-status="available"><div class="feat-head"><span class="badge std-Bash4">Bash4</span><a class="feat-link" href="bash/collections-join.html"><h4>连接任意个参数</h4></a></div><p class="intro">第一个参数为单字符分隔符，用它连接其余参数并输出一行，保留空字段。</p></li>
+      <li data-feature="bash/basics/math" data-status="available"><div class="feat-head"><span class="badge std-Bash4">Bash4</span><a class="feat-link" href="bash/basics-math.html"><h4>累加整数参数</h4></a></div><p class="intro">对所有整数参数求和后输出。输入不含前导零且总和在机器整数范围内。</p></li>
+      <li data-feature="bash/errors/status" data-status="available"><div class="feat-head"><span class="badge std-Bash4">Bash4</span><a class="feat-link" href="bash/errors-status.html"><h4>用退出状态表达判断</h4></a></div><p class="intro">首参为 ok 时返回状态码 0，否则返回 1。调用方根据状态输出 yes 或 no。</p></li>
+      <li data-feature="bash/collections/array" data-status="available"><div class="feat-head"><span class="badge std-Bash4">Bash4</span><a class="feat-link" href="bash/collections-array.html"><h4>反向遍历数组</h4></a></div><p class="intro">按反序逐行输出参数，每行用方括号包住内容，保留空值。</p></li>
+      <li data-feature="bash/engineering/lines" data-status="available"><div class="feat-head"><span class="badge std-Bash4">Bash4</span><a class="feat-link" href="bash/engineering-lines.html"><h4>读取标准输入</h4></a></div><p class="intro">从标准输入逐行读取，每行前加冒号输出。保留首尾空白、反斜杠与没有换行符的最后一行。</p></li>
+      <li data-feature="bash/advanced/regex" data-status="available"><div class="feat-head"><span class="badge std-Bash4">Bash4</span><a class="feat-link" href="bash/advanced-regex.html"><h4>提取正则捕获组</h4></a></div><p class="intro">输入严格符合 v数字.数字 时输出主版本号，保留前导零，其他情况输出 invalid。</p></li>
+      <li data-feature="bash/collections/seen" data-status="available"><div class="feat-head"><span class="badge std-Bash4">Bash4</span><a class="feat-link" href="bash/collections-seen.html"><h4>关联数组去重</h4></a></div><p class="intro">输入为非空字母数字单词，按首次出现顺序每行输出一个不同单词。区分大小写。</p></li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>

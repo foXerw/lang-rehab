@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>超过平均营收的店铺 · SQL · lang-rehab</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <a href="../index.html#home/sql"><strong>LangRehab · SQL</strong></a>
+  <a href="../sql.html">← 返回特性目录</a>
+</div></nav>
+<article class="wrap detail">
+  <p class="badge-line"><span class="badge std-SQLite">SQLite</span></p>
+  <h1>超过平均营收的店铺</h1>
+  <aside class="practice"><p>按店名升序返回总额严格大于各店总额平均值的店名与总额。金额均非空。</p><a href="../index.html#practice/sql/10-advanced-cte">进入练习 →</a></aside>
+  <h2>思路</h2>
+<p>用公共表表达式先算出每店一行的总额，再对总额求平均。</p>
+<h2>边界与练习</h2>
+<p>按订单求平均会改变权重。想一想所有店铺并列时应返回几行。</p>
+<h2>延伸阅读</h2>
+<p><a href="https://www.sqlite.org/lang_select.html">SQLite 查询语法</a></p>
+</article>
+</body>
+</html>

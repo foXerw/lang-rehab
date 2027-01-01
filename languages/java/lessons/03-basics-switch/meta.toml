@@ -1,0 +1,9 @@
+id = "java/basics/switch"
+title = "用 switch 表达式分类"
+track = "basics"
+order = 3
+prerequisites = ["java/basics/strings"]
+introduced = "Java17"
+tags = ["switch", "yield", "枚举"]
+objective = "switch 表达式的每个分支都要给出结果。"
+task = "按星期序号分类。1 到 5 返回 work，6 和 7 返回 rest，其余返回 invalid。"

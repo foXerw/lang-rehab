@@ -7,10 +7,11 @@ from datetime import date
 from pathlib import Path
 
 from track.catalog import check_detail_pages, check_language
+from track.doctor import diagnose
 from track.graph import is_unlocked, recommended_order
 from track.model import Language, Lesson, discover_languages, find_repo_root
 from track.report import ProgressStore, render_map
-from track.runner import Runner, missing_tools, stage_answer
+from track.runner import Runner, stage_answer
 from track.sitegen import generate_for_language
 from track.study import plan, record_result, status
 from track.workbench import export_catalog, lesson_data
@@ -103,7 +104,8 @@ def parser() -> argparse.ArgumentParser:
     web = command("serve", "启动仅本机可用的编程练习页")
     web.add_argument("--port", type=int, default=8765)
     web.add_argument("--open", action="store_true", help="在默认浏览器打开本机训练页")
-    command("doctor", "检查本机命令与课程依赖图")
+    doctor = command("doctor", "检查本机工具版本与课程依赖图")
+    doctor.add_argument("--full", action="store_true", help="在临时目录编译并测试每门语言的首课参考答案")
     command("list", "列出课程、前置关系和掌握状态")
     command("next", "推荐下一节")
     queue = command("plan", "列出复习与新课计划")
@@ -152,20 +154,22 @@ def main(argv: list[str] | None = None) -> int:
             if (root / "site" / "assets").is_dir():
                 export_catalog(root, all_langs)
             return 0
+        if cmd == "doctor":
+            failed = False
+            for lang in langs:
+                report = diagnose(lang, full=args.full)
+                failed |= not report["ok"]
+                label = ("试运行通过" if args.full else "版本通过") if report["ok"] else "需要处理"
+                print(f"{lang.name} · {len(lang.lessons)} 节 · {label}  " + " / ".join(report["versions"]), flush=True)
+                if not report["ok"]:
+                    print("  " + "\n  ".join([*report["issues"], report["hint"]]), flush=True)
+            return int(failed)
         progress = ProgressStore(root / "progress.json")
         if cmd == "map":
             output = root / "progress.md"
             output.write_text(render_map(langs, progress), encoding="utf-8")
             print(output)
             return 0
-        if cmd == "doctor":
-            failed = False
-            for lang in langs:
-                missing = missing_tools(lang)
-                failed |= bool(missing)
-                message = "缺少 " + ", ".join(missing) if missing else "命令可用"
-                print(f"{lang.name} · {len(lang.lessons)} 节 · {message}")
-            return int(failed)
         passed = progress.passed_ids()
         if cmd == "progress":
             for lang in langs:

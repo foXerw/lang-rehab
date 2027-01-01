@@ -1,0 +1,9 @@
+id = "java/basics/strings"
+title = "清理可空文本"
+track = "basics"
+order = 2
+prerequisites = ["java/basics/units"]
+introduced = "Java17"
+tags = ["String", "null", "strip"]
+objective = "先处理空引用，再调用实例方法。"
+task = "去除首尾空白。输入为 null 或清理后为空时返回 guest，保留中间空格。"

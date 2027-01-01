@@ -1,0 +1,14 @@
+name = "PowerShell"
+std_default = "PowerShell7"
+setup = "安装 PowerShell 7+，确保 pwsh 可用，且本机策略允许运行受信任的本地脚本。"
+requires = ["pwsh"]
+minimum = { pwsh = "7" }
+test_cmd = "pwsh -NoLogo -NoProfile -NonInteractive -File lessons/{lesson_dir}/test.ps1"
+pass_marker = "PASS"
+diagnostic = [
+  "powershell/basics/compare",
+  "powershell/collections/filter",
+  "powershell/collections/table",
+  "powershell/engineering/json",
+  "powershell/advanced/measure",
+]

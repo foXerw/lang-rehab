@@ -77,3 +77,19 @@ def test_cli_records_single_run_and_advances(fixtures_repo, tmp_path, monkeypatc
     assert main(["plan", "--lang", "fake", "-n", "1"]) == 0
     output = capsys.readouterr().out
     assert "02-two" in output and "01-one" not in output
+
+
+def test_doctor_is_same_origin_and_accepts_only_known_languages(client, tmp_path):
+    request, origin = client
+    session = json.loads(request("/api/session", **{"X-Rehab": "workbench"})[1])
+    headers = {"Origin": origin, "Content-Type": "application/json", "X-Rehab": session["token"]}
+    body = {"lang": "python"}
+    for bad in [{"Origin": "https://other.example"}, {"X-Rehab": "bad"}, {"Content-Type": "text/plain"}]:
+        assert request("/api/doctor", body, **{**headers, **bad})[0] == 403
+    for invalid in [{"lang": "sql"}, {"lang": "../python"}, {"lang": "python", "full": "yes"}, {}]:
+        assert request("/api/doctor", invalid, **headers)[0] == 400
+    status, raw = request("/api/doctor", body, **headers)
+    assert status == 200
+    report = json.loads(raw)
+    assert report["key"] == "python" and report["ok"] and not report["full"]
+    assert not (tmp_path / "progress.json").exists()

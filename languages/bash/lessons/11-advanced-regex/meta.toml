@@ -1,0 +1,9 @@
+id = "bash/advanced/regex"
+title = "提取正则捕获组"
+track = "advanced"
+order = 11
+prerequisites = ["bash/basics/case", "bash/collections/array"]
+introduced = "Bash4"
+tags = ["BASH_REMATCH", "正则"]
+objective = "双中括号中用正则匹配并从 BASH_REMATCH 数组读取子表达式。"
+task = "输入严格符合 v数字.数字 时输出主版本号，保留前导零，其他情况输出 invalid。"

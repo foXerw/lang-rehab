@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>泛型与 Optional · Java · lang-rehab</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <a href="../index.html#home/java"><strong>LangRehab · Java</strong></a>
+  <a href="../java.html">← 返回特性目录</a>
+</div></nav>
+<article class="wrap detail">
+  <p class="badge-line"><span class="badge std-Java17">Java17</span></p>
+  <h1>泛型与 Optional</h1>
+  <aside class="practice"><p>返回列表末项的 Optional。空列表或末项为 null 时返回空 Optional。</p><a href="../index.html#practice/java/07-generics-last">进入练习 →</a></aside>
+  <h2>思路</h2>
+<p>类型参数让返回值沿用元素类型。ofNullable 可以表达可能为空的值。</p>
+<h2>边界与练习</h2>
+<p>先判断列表是否为空，避免下标越界。用整数和字符串分别调用。</p>
+<h2>延伸阅读</h2>
+<p><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html">Java 17 标准库</a></p>
+</article>
+</body>
+</html>

@@ -1,0 +1,9 @@
+id = "powershell/objects/custom"
+title = "构造自定义对象"
+track = "objects"
+order = 7
+prerequisites = ["powershell/collections/table"]
+introduced = "PowerShell7"
+tags = ["PSCustomObject", "属性"]
+objective = "把哈希表字面量转换成自定义对象后，下游命令就能按属性选择和排序。"
+task = "返回带 Name、Used、Free 三个属性的对象。Free 为 Total 减 Used。"

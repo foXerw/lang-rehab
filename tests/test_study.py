@@ -24,13 +24,16 @@ def lang(fixtures_repo):
 def test_all_courses_are_addressable_and_have_tasks():
     languages = discover_languages(ROOT)
     data = catalog(languages)
-    assert {c["key"] for c in data} >= {"cpp", "javascript", "python", "rust", "csharp"}
+    assert {c["key"] for c in data} >= {
+        "cpp", "javascript", "python", "rust", "csharp", "c", "java", "go",
+        "typescript", "sql", "bash", "powershell",
+    }
     for lang in languages:
         assert all(l.task.strip() for l in lang.lessons)
         assert recommended_order(lang.lessons) == sorted(lang.lessons, key=lambda x: x.order)
     for course in data:
-        if course["key"] in {"cpp", "javascript", "python", "rust", "csharp"}:
-            assert len(course["diagnostic"]) == 5
+        assert len(course["diagnostic"]) == 5
+        assert course["setup"].strip()
         for item in course["lessons"]:
             assert item["example"].strip() and item["test"].strip()
             article = (ROOT / "site" / item["notes"]).read_text(encoding="utf-8")

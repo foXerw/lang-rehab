@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>遍历 Unicode 码点 · Go · lang-rehab</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <a href="../index.html#home/go"><strong>LangRehab · Go</strong></a>
+  <a href="../go.html">← 返回特性目录</a>
+</div></nav>
+<article class="wrap detail">
+  <p class="badge-line"><span class="badge std-Go1.22">Go1.22</span></p>
+  <h1>遍历 Unicode 码点</h1>
+  <aside class="practice"><p>统计合法 UTF-8 字符串中目标码点的出现次数。</p><a href="../index.html#practice/go/03-basics-runes">进入练习 →</a></aside>
+  <h2>思路</h2>
+<p>对字符串 range 得到字节偏移和解码后的 rune。只比较第二个返回值。</p>
+<h2>边界与练习</h2>
+<p>len 计算字节数。试试中文、表情和空串。</p>
+<h2>延伸阅读</h2>
+<p><a href="https://go.dev/tour/">Go 语言之旅</a></p>
+</article>
+</body>
+</html>

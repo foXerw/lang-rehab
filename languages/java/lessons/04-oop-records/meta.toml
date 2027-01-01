@@ -1,0 +1,9 @@
+id = "java/oop/records"
+title = "用记录表示价格"
+track = "oop"
+order = 4
+prerequisites = ["java/basics/units"]
+introduced = "Java17"
+tags = ["record", "long", "值对象"]
+objective = "记录组件有同名访问器。"
+task = "计算订单行的小计。单价单位是分，数量和单价均为非负 int，结果用 long 表示。"

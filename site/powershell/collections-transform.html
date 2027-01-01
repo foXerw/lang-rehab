@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>规范化名称列表 · PowerShell · lang-rehab</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <a href="../index.html#home/powershell"><strong>LangRehab · PowerShell</strong></a>
+  <a href="../powershell.html">← 返回特性目录</a>
+</div></nav>
+<article class="wrap detail">
+  <p class="badge-line"><span class="badge std-PowerShell7">PowerShell7</span></p>
+  <h1>规范化名称列表</h1>
+  <aside class="practice"><p>去掉每个字符串的首尾空白并转为不依赖地区的英文小写，忽略处理后为空的名称，按顺序逐个输出。</p><a href="../index.html#practice/powershell/05-collections-transform">进入练习 →</a></aside>
+  <h2>思路</h2>
+<p>可以先用 ForEach-Object 转换，再用 Where-Object 筛选。ToLowerInvariant 让结果不受当前区域影响。</p>
+<h2>边界与练习</h2>
+<p>含空格的名字需要保留内部空格。检查全空白输入不会输出占位字符串。</p>
+<h2>延伸阅读</h2>
+<p><a href="https://learn.microsoft.com/zh-cn/powershell/module/microsoft.powershell.core/about/">PowerShell 语言参考</a></p>
+</article>
+</body>
+</html>

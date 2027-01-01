@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>扫描以零结尾的字符串 · C · lang-rehab</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <a href="../index.html#home/c"><strong>LangRehab · C</strong></a>
+  <a href="../c.html">← 返回特性目录</a>
+</div></nav>
+<article class="wrap detail">
+  <p class="badge-line"><span class="badge std-C17">C17</span></p>
+  <h1>扫描以零结尾的字符串</h1>
+  <aside class="practice"><p>统计字符串 s 中字符 ch 的次数，不统计结尾的零字节。</p><a href="../index.html#practice/c/05-memory-strings">进入练习 →</a></aside>
+  <h2>思路</h2>
+<p>字符指针可以逐字节移动。循环先判断当前字符是否为零，再决定是否计数。</p>
+<h2>边界与练习</h2>
+<p>字节数与 Unicode 字符数可能不同。试试空串及查找零字节。</p>
+<h2>延伸阅读</h2>
+<p><a href="https://en.cppreference.com/w/c/language.html">C 语言参考手册</a></p>
+</article>
+</body>
+</html>

@@ -1,0 +1,9 @@
+id = "sql/joins/left"
+title = "保留零订单用户"
+track = "joins"
+order = 7
+prerequisites = ["sql/aggregate/group", "sql/joins/inner"]
+introduced = "SQLite"
+tags = ["LEFT", "JOIN", "COUNT"]
+objective = "用左连接保留左表所有行。"
+task = "按用户 id 升序返回每个用户的 id 和已支付订单数，包含没有已支付订单的用户。"

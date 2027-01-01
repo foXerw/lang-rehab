@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>逐单累计金额 · SQL · lang-rehab</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <a href="../index.html#home/sql"><strong>LangRehab · SQL</strong></a>
+  <a href="../sql.html">← 返回特性目录</a>
+</div></nav>
+<article class="wrap detail">
+  <p class="badge-line"><span class="badge std-SQLite">SQLite</span></p>
+  <h1>逐单累计金额</h1>
+  <aside class="practice"><p>按 id 升序返回 id 和该店截至当前订单的金额累计值。id 唯一，金额非空，退款为负。</p><a href="../index.html#practice/sql/12-windows-running">进入练习 →</a></aside>
+  <h2>思路</h2>
+<p>按店铺分区并按订单号排序。明确从分区首行到当前行的窗口边界。</p>
+<h2>边界与练习</h2>
+<p>店铺交替出现时每家店应独立累计。尝试改为最近两单的合计。</p>
+<h2>延伸阅读</h2>
+<p><a href="https://www.sqlite.org/lang_select.html">SQLite 查询语法</a></p>
+</article>
+</body>
+</html>

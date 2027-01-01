@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>用映射寻找重复项 · Go · lang-rehab</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <a href="../index.html#home/go"><strong>LangRehab · Go</strong></a>
+  <a href="../go.html">← 返回特性目录</a>
+</div></nav>
+<article class="wrap detail">
+  <p class="badge-line"><span class="badge std-Go1.22">Go1.22</span></p>
+  <h1>用映射寻找重复项</h1>
+  <aside class="practice"><p>从左到右扫描，返回第一个再次出现的字符串和 true。没有重复时返回空串和 false。</p><a href="../index.html#practice/go/04-collections-maps">进入练习 →</a></aside>
+  <h2>思路</h2>
+<p>用映射保存已见元素，读取时同时检查键是否存在。扫描顺序决定哪一个先重复。</p>
+<h2>边界与练习</h2>
+<p>空串也可以是合法键。区分首次出现位置最早与第二次出现位置最早。</p>
+<h2>延伸阅读</h2>
+<p><a href="https://go.dev/tour/">Go 语言之旅</a></p>
+</article>
+</body>
+</html>

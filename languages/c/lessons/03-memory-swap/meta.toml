@@ -1,0 +1,9 @@
+id = "c/memory/swap"
+title = "用指针交换两个整数"
+track = "memory"
+order = 3
+prerequisites = ["c/basics/clamp"]
+introduced = "C17"
+tags = ["指针", "解引用"]
+objective = "参数传递会复制指针的值。"
+task = "交换两个非空指针指向的整数，允许两者指向同一地址。"

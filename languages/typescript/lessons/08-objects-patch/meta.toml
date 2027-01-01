@@ -1,0 +1,9 @@
+id = "typescript/objects/patch"
+title = "局部更新配置"
+track = "objects"
+order = 8
+prerequisites = ["typescript/objects/options"]
+introduced = "TS5"
+tags = ["Partial", "Readonly", "展开"]
+objective = "Partial 将顶层字段变成可选。"
+task = "应用补丁并返回新的配置对象。未提供的字段保留，不能修改原对象。"

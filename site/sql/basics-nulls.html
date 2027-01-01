@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>缺失值与空字符串 · SQL · lang-rehab</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <a href="../index.html#home/sql"><strong>LangRehab · SQL</strong></a>
+  <a href="../sql.html">← 返回特性目录</a>
+</div></nav>
+<article class="wrap detail">
+  <p class="badge-line"><span class="badge std-SQLite">SQLite</span></p>
+  <h1>缺失值与空字符串</h1>
+  <aside class="practice"><p>按 id 升序返回昵称，nickname 缺失时用 login 代替。空字符串保留。</p><a href="../index.html#practice/sql/03-basics-nulls">进入练习 →</a></aside>
+  <h2>思路</h2>
+<p>COALESCE 取第一个非 NULL 的表达式。空字符串本身也是有效值。</p>
+<h2>边界与练习</h2>
+<p>用等号与 NULL 比较会得到未知。试着用 CASE 和 IS NULL 改写。</p>
+<h2>延伸阅读</h2>
+<p><a href="https://www.sqlite.org/lang_select.html">SQLite 查询语法</a></p>
+</article>
+</body>
+</html>

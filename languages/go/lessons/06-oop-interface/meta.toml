@@ -1,0 +1,9 @@
+id = "go/oop/interface"
+title = "隐式实现接口"
+track = "oop"
+order = 6
+prerequisites = ["go/collections/slice", "go/struct/method"]
+introduced = "Go1.22"
+tags = ["interface", "方法集"]
+objective = "Go 根据方法集判断接口是否满足。"
+task = "累计所有 Priced 对象的报价。对象类型可以不同，空切片返回 0。"

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>筛选活跃店铺 · SQL · lang-rehab</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <a href="../index.html#home/sql"><strong>LangRehab · SQL</strong></a>
+  <a href="../sql.html">← 返回特性目录</a>
+</div></nav>
+<article class="wrap detail">
+  <p class="badge-line"><span class="badge std-SQLite">SQLite</span></p>
+  <h1>筛选活跃店铺</h1>
+  <aside class="practice"><p>只看金额大于 0 的订单，返回至少有两单的店名和这些正数金额的合计，按店名升序。</p><a href="../index.html#practice/sql/05-aggregate-having">进入练习 →</a></aside>
+  <h2>思路</h2>
+<p>WHERE 发生在分组前，HAVING 根据组内统计量决定是否保留该组。</p>
+<h2>边界与练习</h2>
+<p>先过滤再计数，退款和零元订单都不应让店铺达标。</p>
+<h2>延伸阅读</h2>
+<p><a href="https://www.sqlite.org/lang_select.html">SQLite 查询语法</a></p>
+</article>
+</body>
+</html>

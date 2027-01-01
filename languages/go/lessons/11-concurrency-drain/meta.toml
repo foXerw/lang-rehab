@@ -1,0 +1,9 @@
+id = "go/concurrency/drain"
+title = "读到通道关闭"
+track = "concurrency"
+order = 11
+prerequisites = ["go/collections/slice"]
+introduced = "Go1.22"
+tags = ["channel", "range", "close"]
+objective = "对通道 range 会在通道关闭且缓冲数据读完后退出。"
+task = "读取只读通道中的所有整数并求和。发送方保证最终关闭通道。"

@@ -1,0 +1,9 @@
+id = "go/errors/parse"
+title = "传递解析错误"
+track = "errors"
+order = 7
+prerequisites = ["go/basics/pair"]
+introduced = "Go1.22"
+tags = ["strconv", "error", "Atoi"]
+objective = "标准库 strconv.Atoi 同时返回数值和错误。"
+task = "解析十进制整数并返回数值和错误。输入非法时返回 0 与非空错误。"

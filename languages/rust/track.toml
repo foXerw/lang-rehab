@@ -3,6 +3,8 @@ std_default = "2021"
 build_cmd = "rustc --edition=2021 --test lessons/{lesson_dir}/test.rs -o build/{lesson_dir}{exe}"
 test_cmd = "./build/{lesson_dir}{exe}"
 requires = ["rustc"]
+minimum = { rustc = "1.85" }
+setup = "通过 rustup 安装或更新 stable 工具链，并确保系统链接器可用。"
 diagnostic = [
   "rs/basics/control-flow",
   "rs/ownership/borrow",

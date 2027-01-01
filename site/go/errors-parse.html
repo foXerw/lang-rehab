@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>传递解析错误 · Go · lang-rehab</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <a href="../index.html#home/go"><strong>LangRehab · Go</strong></a>
+  <a href="../go.html">← 返回特性目录</a>
+</div></nav>
+<article class="wrap detail">
+  <p class="badge-line"><span class="badge std-Go1.22">Go1.22</span></p>
+  <h1>传递解析错误</h1>
+  <aside class="practice"><p>解析十进制整数并返回数值和错误。输入非法时返回 0 与非空错误。</p><a href="../index.html#practice/go/07-errors-parse">进入练习 →</a></aside>
+  <h2>思路</h2>
+<p>标准库 strconv.Atoi 同时返回数值和错误。仅在错误为空时使用数值。</p>
+<h2>边界与练习</h2>
+<p>输入超出 int 范围时也要返回 0。骨架中未引入的包需自行 import。</p>
+<h2>延伸阅读</h2>
+<p><a href="https://go.dev/tour/">Go 语言之旅</a></p>
+</article>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PowerShell · LangRehab</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <strong>LangRehab · PowerShell</strong>
+  <a href="index.html#book/powershell">← 返回训练课程库</a>
+</div></nav>
+<main class="wrap">
+  <h1>PowerShell</h1>
+  <p class="lead">安装 PowerShell 7+，确保 pwsh 可用，且本机策略允许运行受信任的本地脚本。</p>
+  <h2>特性目录 <span class="totals">12 / 12</span></h2>
+  <section>
+    <h3>全部 12 节</h3>
+    <ul class="features">
+      <li data-feature="powershell/basics/format" data-status="available"><div class="feat-head"><span class="badge std-PowerShell7">PowerShell7</span><a class="feat-link" href="powershell/basics-format.html"><h4>格式化工单号</h4></a></div><p class="intro">将非负整数格式化为前缀、连字符和至少四位的十进制编号。前缀默认为 JOB。</p></li>
+      <li data-feature="powershell/basics/compare" data-status="available"><div class="feat-head"><span class="badge std-PowerShell7">PowerShell7</span><a class="feat-link" href="powershell/basics-compare.html"><h4>区分大小写的判断</h4></a></div><p class="intro">仅当输入严格为 Ready 时返回布尔真值，其他情况返回假。</p></li>
+      <li data-feature="powershell/basics/switch" data-status="available"><div class="feat-head"><span class="badge std-PowerShell7">PowerShell7</span><a class="feat-link" href="powershell/basics-switch.html"><h4>将状态码分类</h4></a></div><p class="intro">对整数状态码返回类别。200 到 299 为 ok，400 到 499 为 client，其余为 other。</p></li>
+      <li data-feature="powershell/collections/filter" data-status="available"><div class="feat-head"><span class="badge std-PowerShell7">PowerShell7</span><a class="feat-link" href="powershell/collections-filter.html"><h4>筛选管道中的数值</h4></a></div><p class="intro">按输入顺序逐个输出大于阈值的数字，保留重复值。</p></li>
+      <li data-feature="powershell/collections/transform" data-status="available"><div class="feat-head"><span class="badge std-PowerShell7">PowerShell7</span><a class="feat-link" href="powershell/collections-transform.html"><h4>规范化名称列表</h4></a></div><p class="intro">去掉每个字符串的首尾空白并转为不依赖地区的英文小写，忽略处理后为空的名称，按顺序逐个输出。</p></li>
+      <li data-feature="powershell/collections/table" data-status="available"><div class="feat-head"><span class="badge std-PowerShell7">PowerShell7</span><a class="feat-link" href="powershell/collections-table.html"><h4>读取哈希表配置</h4></a></div><p class="intro">读取字典中指定键的值。只有键不存在时才返回备用值，显式的 0、假和空串必须保留。</p></li>
+      <li data-feature="powershell/objects/custom" data-status="available"><div class="feat-head"><span class="badge std-PowerShell7">PowerShell7</span><a class="feat-link" href="powershell/objects-custom.html"><h4>构造自定义对象</h4></a></div><p class="intro">返回带 Name、Used、Free 三个属性的对象。Free 为 Total 减 Used。</p></li>
+      <li data-feature="powershell/objects/sort" data-status="available"><div class="feat-head"><span class="badge std-PowerShell7">PowerShell7</span><a class="feat-link" href="powershell/objects-sort.html"><h4>按对象属性排序</h4></a></div><p class="intro">按 Size 降序输出各对象的 Name，同大小按 Name 升序。</p></li>
+      <li data-feature="powershell/engineering/json" data-status="available"><div class="feat-head"><span class="badge std-PowerShell7">PowerShell7</span><a class="feat-link" href="powershell/engineering-json.html"><h4>从 JSON 中提取字段</h4></a></div><p class="intro">输入是含 services 数组的 JSON 字符串。按顺序逐个输出 enabled 为真的服务名称。</p></li>
+      <li data-feature="powershell/errors/parse" data-status="available"><div class="feat-head"><span class="badge std-PowerShell7">PowerShell7</span><a class="feat-link" href="powershell/errors-parse.html"><h4>用引用接收解析结果</h4></a></div><p class="intro">用 Int32 的十进制规则解析输入，成功返回整数，失败返回 -1。</p></li>
+      <li data-feature="powershell/funcs/pipeline" data-status="available"><div class="feat-head"><span class="badge std-PowerShell7">PowerShell7</span><a class="feat-link" href="powershell/funcs-pipeline.html"><h4>接受管道输入</h4></a></div><p class="intro">逐个接收管道传入的字符串，加上指定前缀后逐个输出。保留空字符串。</p></li>
+      <li data-feature="powershell/advanced/measure" data-status="available"><div class="feat-head"><span class="badge std-PowerShell7">PowerShell7</span><a class="feat-link" href="powershell/advanced-measure.html"><h4>分阶段汇总管道数据</h4></a></div><p class="intro">输出整条管道的整数总和，空管道输出 0。每次调用应独立计算。</p></li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>

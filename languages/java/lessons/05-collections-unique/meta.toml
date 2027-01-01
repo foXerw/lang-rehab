@@ -1,0 +1,9 @@
+id = "java/collections/unique"
+title = "保序去重"
+track = "collections"
+order = 5
+prerequisites = ["java/basics/strings"]
+introduced = "Java17"
+tags = ["List", "LinkedHashSet"]
+objective = "LinkedHashSet 在去重的同时保留插入顺序。"
+task = "返回按首次出现顺序去重后的名字列表，不修改原列表。元素非空，区分大小写。"

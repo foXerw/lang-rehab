@@ -1,0 +1,9 @@
+id = "sql/windows/running"
+title = "逐单累计金额"
+track = "windows"
+order = 12
+prerequisites = ["sql/windows/rank"]
+introduced = "SQLite"
+tags = ["OVER", "ROWS", "SUM"]
+objective = "按店铺分区并按订单号排序。"
+task = "按 id 升序返回 id 和该店截至当前订单的金额累计值。id 唯一，金额非空，退款为负。"

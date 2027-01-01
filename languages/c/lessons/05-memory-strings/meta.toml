@@ -1,0 +1,9 @@
+id = "c/memory/strings"
+title = "扫描以零结尾的字符串"
+track = "memory"
+order = 5
+prerequisites = ["c/memory/array"]
+introduced = "C17"
+tags = ["char", "字符串", "终止符"]
+objective = "字符指针可以逐字节移动。"
+task = "统计字符串 s 中字符 ch 的次数，不统计结尾的零字节。"

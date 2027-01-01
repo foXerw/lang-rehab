@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>按店铺汇总 · SQL · lang-rehab</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <a href="../index.html#home/sql"><strong>LangRehab · SQL</strong></a>
+  <a href="../sql.html">← 返回特性目录</a>
+</div></nav>
+<article class="wrap detail">
+  <p class="badge-line"><span class="badge std-SQLite">SQLite</span></p>
+  <h1>按店铺汇总</h1>
+  <aside class="practice"><p>按 shop 升序输出店名、订单总数、金额合计。金额缺失的订单仍计数，合计缺失时返回 0。</p><a href="../index.html#practice/sql/04-aggregate-group">进入练习 →</a></aside>
+  <h2>思路</h2>
+<p>COUNT(*) 会计算组内所有行。SUM 忽略 NULL，如果全是 NULL 则需要单独填零。</p>
+<h2>边界与练习</h2>
+<p>比较 COUNT(amount) 和 COUNT(*)。为某家店添加退款负数，检查合计。</p>
+<h2>延伸阅读</h2>
+<p><a href="https://www.sqlite.org/lang_select.html">SQLite 查询语法</a></p>
+</article>
+</body>
+</html>

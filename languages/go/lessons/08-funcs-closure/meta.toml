@@ -1,0 +1,9 @@
+id = "go/funcs/closure"
+title = "闭包与独立状态"
+track = "funcs"
+order = 8
+prerequisites = ["go/basics/pair"]
+introduced = "Go1.22"
+tags = ["闭包", "函数值"]
+objective = "闭包可以在外层函数返回后继续访问捕获的变量。"
+task = "创建累加器。每次调用把增量加到当前值后返回新值。不同实例之间状态独立。"

@@ -1,0 +1,9 @@
+id = "sql/joins/inner"
+title = "关联用户和订单"
+track = "joins"
+order = 6
+prerequisites = ["sql/basics/filter"]
+introduced = "SQLite"
+tags = ["INNER", "JOIN", "ON"]
+objective = "内连接只保留能匹配的组合。"
+task = "返回有对应用户且已支付（paid 为 1）的订单 id 与用户名，按订单 id 升序。"

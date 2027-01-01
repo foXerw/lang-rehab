@@ -1,0 +1,9 @@
+id = "typescript/collections/group"
+title = "用 Map 分组"
+track = "collections"
+order = 9
+prerequisites = ["typescript/generics/first"]
+introduced = "TS5"
+tags = ["Map", "泛型", "回调"]
+objective = "Map 支持任意类型作为键。"
+task = "按 keyOf 的结果分组，保留组内原始顺序和键首次出现的顺序。"

@@ -1,0 +1,9 @@
+id = "powershell/collections/transform"
+title = "规范化名称列表"
+track = "collections"
+order = 5
+prerequisites = ["powershell/collections/filter"]
+introduced = "PowerShell7"
+tags = ["ForEach-Object", "Trim"]
+objective = "可以先用 ForEach-Object 转换，再用 Where-Object 筛选。"
+task = "去掉每个字符串的首尾空白并转为不依赖地区的英文小写，忽略处理后为空的名称，按顺序逐个输出。"

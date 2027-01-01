@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>处理数字格式错误 · Java · lang-rehab</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <a href="../index.html#home/java"><strong>LangRehab · Java</strong></a>
+  <a href="../java.html">← 返回特性目录</a>
+</div></nav>
+<article class="wrap detail">
+  <p class="badge-line"><span class="badge std-Java17">Java17</span></p>
+  <h1>处理数字格式错误</h1>
+  <aside class="practice"><p>将十进制字符串转成 int，允许正负号。空引用、含空格、非法字符或超出 int 范围时返回 fallback。</p><a href="../index.html#practice/java/08-errors-parse">进入练习 →</a></aside>
+  <h2>思路</h2>
+<p>parseInt 在输入无效和越界时抛出 NumberFormatException。只捕获预期的异常。</p>
+<h2>边界与练习</h2>
+<p>留意合法的零，不能用零代表错误。试试最大 int 再加一。</p>
+<h2>延伸阅读</h2>
+<p><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html">Java 17 标准库</a></p>
+</article>
+</body>
+</html>

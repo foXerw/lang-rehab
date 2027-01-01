@@ -1,0 +1,9 @@
+id = "sql/windows/rank"
+title = "组内并列排名"
+track = "windows"
+order = 11
+prerequisites = ["sql/basics/top", "sql/aggregate/group"]
+introduced = "SQLite"
+tags = ["DENSE_RANK", "PARTITION"]
+objective = "窗口分区定义排名范围，窗口排序定义并列关系。"
+task = "为每家店的订单按金额降序排连续名次，同金额并列，下一名不跳号。按 id 升序返回 id 和名次。金额非空。"

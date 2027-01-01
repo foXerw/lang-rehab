@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>用记录表示价格 · Java · lang-rehab</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <a href="../index.html#home/java"><strong>LangRehab · Java</strong></a>
+  <a href="../java.html">← 返回特性目录</a>
+</div></nav>
+<article class="wrap detail">
+  <p class="badge-line"><span class="badge std-Java17">Java17</span></p>
+  <h1>用记录表示价格</h1>
+  <aside class="practice"><p>计算订单行的小计。单价单位是分，数量和单价均为非负 int，结果用 long 表示。</p><a href="../index.html#practice/java/04-oop-records">进入练习 →</a></aside>
+  <h2>思路</h2>
+<p>记录组件有同名访问器。参与乘法的一个操作数要提前提升到 long。</p>
+<h2>边界与练习</h2>
+<p>结果赋给 long 之前，两个 int 相乘可能已经溢出。测试 5 万乘 5 万。</p>
+<h2>延伸阅读</h2>
+<p><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html">Java 17 标准库</a></p>
+</article>
+</body>
+</html>

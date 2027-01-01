@@ -32,6 +32,13 @@ function logo(key) {
   const snake = '<path d="M9 10V6q0-5 11-5t11 5v9q0 5-6 5H15q-7 0-7 7v2H6Q1 29 1 20q0-9 5-9h14v-1Z"/><circle cx="14" cy="6" r="1.6" fill="white"/>';
   const hex = (a,b,c,letter) => `<path fill="${a}" d="M20 0 38 10v20L20 40 2 30V10Z"/><path fill="${b}" d="M2 30 38 10v20L20 40Z"/><path fill="${c}" d="m20 20 18-10v20Z"/><path d="M27 15a9 9 0 1 0 0 10" stroke="white" stroke-width="5" fill="none"/>${letter}`;
   const logos = {
+    c: hex("#77addb","#3675b5","#23588d",""),
+    java: '<g fill="none" stroke-width="2.7" stroke-linecap="round"><path stroke="#df582a" d="M23 2C8 11 26 10 17 18m12-9c-11 6-1 6-6 10"/><path stroke="#34749a" d="M7 21q11 3 22 0l-3 10q-8 3-16 0zm22 2c10-4 7 6-1 6M5 35q13 5 27 0"/></g>',
+    typescript: '<rect x="2" y="2" width="36" height="36" rx="4" fill="#3178c6"/>'+letters("TS",9,34,21),
+    go: '<path d="M0 13h12M2 17h7M4 21h3" stroke="#0796b5" stroke-width="2"/>'+letters("Go",7,29,24,"#059bbc"),
+    sql: '<path fill="#14897d" d="M5 9a15 6 0 0 1 30 0v22a15 6 0 0 1-30 0Z"/><path stroke="white" stroke-width="2" fill="none" d="M5 10c0 8 30 8 30 0M5 21c0 8 30 8 30 0"/>',
+    bash: '<rect x="1" y="4" width="38" height="32" rx="6" fill="#233640"/><path stroke="#9de0ac" stroke-width="3" fill="none" d="m8 13 7 7-7 7m11 0h11"/>',
+    powershell: '<path fill="#2564c5" d="M7 4h33l-7 32H0Z"/><path stroke="white" stroke-width="3" fill="none" d="m14 12 8 8-11 8m10 0h8"/>',
     cpp: hex("#669bd1","#075397","#113c71",letters("++",23,24,12)),
     csharp: hex("#ac6ac3","#6f268e","#4f1d76",letters("#",25,25,15)),
     python: `<g fill="#3378af">${snake}</g><g fill="#ffcc3e" transform="rotate(180 20 20)">${snake}</g>`,
@@ -47,6 +54,7 @@ const tracks = {
   advanced:"进阶专题", datastruct:"数据结构", errors:"错误处理", modules:"模块系统", functional:"函数式编程",
   engineering:"工程实践", eng:"工程实践", collections:"集合", generics:"泛型", linq:"LINQ", async:"异步编程",
   types:"类型系统", objects:"对象与数组", node:"Node.js", ownership:"所有权", enum:"枚举与匹配",
+  aggregate:"分组聚合", joins:"多表查询", windows:"窗口函数",
   traits:"Trait", iterators:"迭代器", pointers:"智能指针", struct:"结构体", closures:"闭包"
 };
 const titles = {home:"今日训练", target:"快速摸底", book:"课程库", review:"复习清单"};
@@ -87,13 +95,16 @@ function toast(message) {
 function header() {
   $("nav").innerHTML=Object.entries(titles).filter(([key])=>key!=="target" || lang.diagnostic.length).map(([key,label])=>
     `<a href="${href(key)}" ${(page===key || (diagnosticMode && key==="target"))?'aria-current="page"':""}>${icon(key,17)}${label}${key==="review" && reviewItems().length ? '<small>'+reviewItems().length+'</small>':""}</a>`).join("");
-  $("#mode").innerHTML=`<i class="${local()?"on":""}"></i>${local()?"本地模式":"静态模式"}`;
+  $("#mode").innerHTML=`<i class="${local()?"on":""}"></i>${local()?"环境检查":"静态模式"}`;
+  $("#mode").title=local()?"本地模式 · 检查编译与测试环境":"静态模式 · 查看环境要求";
   $(".iconBtn").innerHTML=icon("help",21);
 }
 
+const order=["cpp","python","javascript","rust","csharp","c","java","go","typescript","sql","bash","powershell"];
+const priority=c=>order.includes(c.key)?order.indexOf(c.key):order.length;
+
 function languages() {
-  const order=["cpp","python","javascript","rust","csharp"];
-  return `<div class="languages">${[...courses].sort((a,b)=>order.indexOf(a.key)-order.indexOf(b.key)).map(c=>
+  return `<div class="languages">${courses.map(c=>
     `<a href="${href(page,c.key)}" ${c===lang?'aria-current="true"':""}>${logo(c.key)}<strong>${esc(c.name)}</strong><span>${c.lessons.length} 节</span></a>`
   ).join("")}</div>`;
 }
@@ -296,7 +307,79 @@ function help() {
     <p>只在本机保存进度和草稿。按 Ctrl + Enter 或 ⌘ + Enter 运行测试。</p>`);
 }
 
+const reports=new Map();
+let checking=false;
+function doctor() {
+  if (!local()) {
+    showDialog("环境检查 · 静态模式", `
+      <p>静态页无法访问本机工具。请在项目目录运行以下命令，再从终端显示的地址打开训练页。</p>
+      <pre>python rehab.py</pre>
+      <h3>${esc(lang.name)} 运行要求</h3><p>${esc(lang.setup)}</p>
+      <p>也可直接在终端试运行首课参考答案。</p>
+      <pre>python rehab.py doctor --lang ${esc(lang.key)} --full</pre>`);
+    return;
+  }
+  showDialog("本机环境检查", `<div id="doctor">
+    <p>代码在运行服务的电脑上执行。检查版本只读取工具信息，试运行会在临时目录测试首课参考答案，不计入进度。首次编译可能需要下载依赖。</p>
+    <div class="checks"><button class="primary" data-action="checkAll">${icon("refresh",16)}检查全部版本</button>
+      <span role="status" id="checkStatus"></span></div>
+    <div id="reports"></div>
+  </div>`);
+  const list=$("#reports");
+  for(const c of [lang,...courses.filter(item=>item!==lang)]) {
+    const row=document.createElement("section");
+    row.dataset.key=c.key;
+    row.innerHTML=`${logo(c.key)}<div><b>${esc(c.name)}</b><span></span><div class="details"></div></div>
+      <button aria-label="试运行 ${esc(c.name)}">试运行</button>`;
+    row.querySelector("button").onclick=()=>probe([c],true);
+    list.append(row);
+    reportRow(row,c);
+  }
+  if (checking) setChecking(true);
+  else if (!inFlight && !reports.has(lang.key)) probe([lang],false);
+}
+
+function reportRow(row,c) {
+  const report=reports.get(c.key);
+  const label=row.querySelector("span");
+  label.textContent=!report?"待检查":!report.ok?"需要处理":report.full?"试运行通过":"版本通过";
+  label.className=!report?"":report.ok?"ready":"problem";
+  row.querySelector(".details").innerHTML=`<p>${esc(report?.versions.join(" · ")||c.setup)}</p>
+    ${report && !report.ok?`<pre>${esc(report.issues.join("\n"))}</pre>${report.versions.length?`<p>${esc(c.setup)}</p>`:""}`:""}`;
+}
+function setChecking(value, message="正在检查…") {
+  checking=value;
+  if (!$("#doctor")) return;
+  $("#checkStatus").textContent=message;
+  document.querySelectorAll("#doctor button").forEach(button=>button.disabled=value);
+}
+async function probe(items,full) {
+  if(checking || inFlight) return toast("请等待本次运行结束。");
+  const list=$("#reports");
+  let message="";
+  try {
+    for(const c of items) {
+      if(!$("#dialog").open || !list.isConnected) break;
+      setChecking(true,(full?"正在试运行 ":"正在检查 ")+c.name+"…");
+      const response=await fetch("/api/doctor",{
+        method:"POST", headers:{"Content-Type":"application/json","X-Rehab":token},
+        body:JSON.stringify({lang:c.key,full})
+      });
+      const report=await response.json();
+      if(!response.ok) throw Error(report.error);
+      reports.set(c.key,report);
+      const row=[...document.querySelectorAll("#reports section")].find(r=>r.dataset.key===c.key);
+      if(row) reportRow(row,c);
+    }
+  } catch(e) {
+    message=e instanceof TypeError?"无法连接本机服务":e.message;
+  } finally {
+    setChecking(false,message);
+  }
+}
+
 async function run() {
+  if(checking) return toast("环境检查进行中，请稍后运行。");
   if(!local()||inFlight) return;
   const l=current, code=$("#code"), button=$("#run"), output=$(".console");
   const value=code.value;
@@ -325,11 +408,11 @@ async function run() {
     }
     const next=diagnosticMode?nextSample(l):queue()[0];
     const back=diagnosticMode?"target":"home";
-    const labels={build:"编译失败", configure:"环境配置失败", environment:"缺少运行环境", timeout:"运行超时", test:"测试未通过"};
+    const labels={build:"编译失败", configure:"环境配置失败", environment:"运行环境异常", timeout:"运行超时", test:"测试未通过"};
     output.innerHTML=result.ok?
       `<b class="success">${icon("check")}测试通过</b><p>下次复习 · ${esc(info(l).due)}</p>
         <a href="${next?route(next):href(back)}">${next?(diagnosticMode?"下一题 · ":"下一课 · ")+esc(next.title):diagnosticMode?"查看摸底结果":"回到今日训练"} ${icon("arrow",16)}</a>`:
-      `<b class="failure">${esc(labels[result.phase]||"运行失败")}</b><pre>${esc(result.output||"请检查代码后重试。")}</pre>`;
+      `<b class="failure">${esc(labels[result.phase]||"运行失败")}</b><pre>${esc(result.output||"请检查代码后重试。")}</pre>${result.phase==="test"?"":'<button class="diagnose" data-action="doctor">检查本机环境 →</button>'}`;
   } catch(e) {
     output.textContent="无法运行。"+(e instanceof TypeError?"请检查本地服务是否已启动。":e.message);
   } finally {
@@ -343,7 +426,7 @@ async function copyCode(){
   catch { $("#code").select(); toast("已选中代码，请按 Ctrl + C 复制"); }
 }
 const actions={
-  help,run,copy:copyCode,
+  help,run,doctor,checkAll:()=>probe(courses,false),copy:copyCode,
   close:()=>$("#dialog").close(),
   pin:()=>{
     storage.set("star."+current.id,pinned(current)?"0":"1");
@@ -391,6 +474,7 @@ async function start() {
       }
     } catch { toast("无法连接本机服务，已切换到静态模式。"); }
   }
+  courses.sort((a,b)=>priority(a)-priority(b));
   render();
 }
 window.addEventListener("focus",async()=>{

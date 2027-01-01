@@ -7,6 +7,8 @@ build_cmd = "cmake --build build --config Release --target {lesson_dir}_test"
 test_cmd = "ctest --test-dir build -C Release --no-tests=error -R ^{lesson_dir}$ --output-on-failure"
 files = ["CMakeLists.txt", "third_party/doctest/doctest.h"]
 requires = ["cmake", "ctest"]
+minimum = { cmake = "3.20", ctest = "3.20" }
+setup = "安装 CMake 3.20+ 与支持 C++20 的编译器。Windows 可选 Visual Studio 的 C++ 桌面开发组件。"
 diagnostic = [
   "cpp/basics/control-flow",
   "cpp/memory/references",

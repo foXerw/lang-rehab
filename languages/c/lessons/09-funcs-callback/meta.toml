@@ -1,0 +1,9 @@
+id = "c/funcs/callback"
+title = "函数指针与过滤"
+track = "funcs"
+order = 9
+prerequisites = ["c/memory/array"]
+introduced = "C17"
+tags = ["回调", "函数指针"]
+objective = "把选择条件作为函数指针传入，让循环只负责遍历。"
+task = "对 n 个整数逐一调用 pred，返回结果非零的元素个数。"

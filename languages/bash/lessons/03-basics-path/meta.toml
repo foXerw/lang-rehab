@@ -1,0 +1,9 @@
+id = "bash/basics/path"
+title = "提取文件名"
+track = "basics"
+order = 3
+prerequisites = ["bash/basics/default"]
+introduced = "Bash4"
+tags = ["参数展开", "路径", "模式"]
+objective = "用两个井号删除最长匹配前缀。"
+task = "输出最后一个斜杠之后的内容。无斜杠时输出原值，路径以斜杠结尾时输出空串。"

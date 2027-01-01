@@ -1,0 +1,9 @@
+id = "java/errors/parse"
+title = "处理数字格式错误"
+track = "errors"
+order = 8
+prerequisites = ["java/basics/strings"]
+introduced = "Java17"
+tags = ["try", "catch", "parseInt"]
+objective = "parseInt 在输入无效和越界时抛出 NumberFormatException。"
+task = "将十进制字符串转成 int，允许正负号。空引用、含空格、非法字符或超出 int 范围时返回 fallback。"

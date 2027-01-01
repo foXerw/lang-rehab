@@ -1,0 +1,15 @@
+name = "TypeScript"
+std_default = "TS5"
+setup = "安装 Node.js 18+，再运行 npm install -g typescript，确保 tsc 为 5.0 或更新版本。"
+requires = ["node", "tsc"]
+minimum = { node = "18", tsc = "5" }
+build_cmd = "tsc --strict --target ES2022 --module commonjs --noEmitOnError --outDir build/{lesson_dir} lessons/{lesson_dir}/test.ts"
+test_cmd = "node build/{lesson_dir}/test.js"
+pass_marker = "PASS"
+diagnostic = [
+  "typescript/types/narrow",
+  "typescript/types/tagged",
+  "typescript/generics/first",
+  "typescript/collections/group",
+  "typescript/async/fallback",
+]

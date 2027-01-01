@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TypeScript · LangRehab</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <strong>LangRehab · TypeScript</strong>
+  <a href="index.html#book/typescript">← 返回训练课程库</a>
+</div></nav>
+<main class="wrap">
+  <h1>TypeScript</h1>
+  <p class="lead">安装 Node.js 18+，再运行 npm install -g typescript，确保 tsc 为 5.0 或更新版本。</p>
+  <h2>特性目录 <span class="totals">12 / 12</span></h2>
+  <section>
+    <h3>全部 12 节</h3>
+    <ul class="features">
+      <li data-feature="typescript/basics/format" data-status="available"><div class="feat-head"><span class="badge std-TS5">TS5</span><a class="feat-link" href="typescript/basics-format.html"><h4>类型标注与默认参数</h4></a></div><p class="intro">返回数值和单位拼成的字符串，中间不加空格。省略单位时用 ms，空字符串是有效单位。</p></li>
+      <li data-feature="typescript/types/narrow" data-status="available"><div class="feat-head"><span class="badge std-TS5">TS5</span><a class="feat-link" href="typescript/types-narrow.html"><h4>收窄联合类型</h4></a></div><p class="intro">字符串去首尾空白，数字原样转成十进制文本。</p></li>
+      <li data-feature="typescript/objects/options" data-status="available"><div class="feat-head"><span class="badge std-TS5">TS5</span><a class="feat-link" href="typescript/objects-options.html"><h4>可选属性与空值合并</h4></a></div><p class="intro">优先返回配置中的重试次数。配置或次数缺失、次数为 null 时用 3，显式 0 必须保留。</p></li>
+      <li data-feature="typescript/types/tagged" data-status="available"><div class="feat-head"><span class="badge std-TS5">TS5</span><a class="feat-link" href="typescript/types-tagged.html"><h4>可辨识联合</h4></a></div><p class="intro">根据 kind 计算正方形或矩形面积。边长允许为 0。</p></li>
+      <li data-feature="typescript/types/guard" data-status="available"><div class="feat-head"><span class="badge std-TS5">TS5</span><a class="feat-link" href="typescript/types-guard.html"><h4>检查未知输入</h4></a></div><p class="intro">实现类型守卫，仅当输入为非空对象且 id 为字符串时返回 true。</p></li>
+      <li data-feature="typescript/generics/first" data-status="available"><div class="feat-head"><span class="badge std-TS5">TS5</span><a class="feat-link" href="typescript/generics-first.html"><h4>泛型与只读数组</h4></a></div><p class="intro">返回只读数组首项，空数组返回 undefined。保留元素的原始类型。</p></li>
+      <li data-feature="typescript/generics/property" data-status="available"><div class="feat-head"><span class="badge std-TS5">TS5</span><a class="feat-link" href="typescript/generics-property.html"><h4>按键读取对象</h4></a></div><p class="intro">从对象取得给定键的值，保持返回值与键对应的类型。不要使用 any。</p></li>
+      <li data-feature="typescript/objects/patch" data-status="available"><div class="feat-head"><span class="badge std-TS5">TS5</span><a class="feat-link" href="typescript/objects-patch.html"><h4>局部更新配置</h4></a></div><p class="intro">应用补丁并返回新的配置对象。未提供的字段保留，不能修改原对象。</p></li>
+      <li data-feature="typescript/collections/group" data-status="available"><div class="feat-head"><span class="badge std-TS5">TS5</span><a class="feat-link" href="typescript/collections-group.html"><h4>用 Map 分组</h4></a></div><p class="intro">按 keyOf 的结果分组，保留组内原始顺序和键首次出现的顺序。</p></li>
+      <li data-feature="typescript/funcs/tuple" data-status="available"><div class="feat-head"><span class="badge std-TS5">TS5</span><a class="feat-link" href="typescript/funcs-tuple.html"><h4>元组与剩余参数</h4></a></div><p class="intro">传入首个数字和任意多个后续数字，返回只读二元组，依次为最小值与最大值。</p></li>
+      <li data-feature="typescript/errors/result" data-status="available"><div class="feat-head"><span class="badge std-TS5">TS5</span><a class="feat-link" href="typescript/errors-result.html"><h4>转换成功分支</h4></a></div><p class="intro">成功时对 value 应用 fn 并返回新的成功结果，失败时保留原错误且不能调用 fn。</p></li>
+      <li data-feature="typescript/async/fallback" data-status="available"><div class="feat-head"><span class="badge std-TS5">TS5</span><a class="feat-link" href="typescript/async-fallback.html"><h4>捕获异步失败</h4></a></div><p class="intro">调用 load 一次，返回其成功值。同步抛错或 Promise 拒绝时返回 fallback。</p></li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>

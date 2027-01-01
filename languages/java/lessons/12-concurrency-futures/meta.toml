@@ -1,0 +1,9 @@
+id = "java/concurrency/futures"
+title = "组合两份异步结果"
+track = "concurrency"
+order = 12
+prerequisites = ["java/generics/last", "java/errors/parse"]
+introduced = "Java17"
+tags = ["CompletableFuture", "thenCombine"]
+objective = "thenCombine 在两个任务都正常完成时执行组合函数。"
+task = "将两个整数任务组合成求和任务。不得阻塞等待，任一异常须传给结果。"

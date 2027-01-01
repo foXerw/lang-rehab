@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>函数指针与过滤 · C · lang-rehab</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <a href="../index.html#home/c"><strong>LangRehab · C</strong></a>
+  <a href="../c.html">← 返回特性目录</a>
+</div></nav>
+<article class="wrap detail">
+  <p class="badge-line"><span class="badge std-C17">C17</span></p>
+  <h1>函数指针与过滤</h1>
+  <aside class="practice"><p>对 n 个整数逐一调用 pred，返回结果非零的元素个数。</p><a href="../index.html#practice/c/09-funcs-callback">进入练习 →</a></aside>
+  <h2>思路</h2>
+<p>把选择条件作为函数指针传入，让循环只负责遍历。回调可以返回任意非零真值。</p>
+<h2>边界与练习</h2>
+<p>不能直接累加回调结果。换一个判断奇偶的回调测试相同数组。</p>
+<h2>延伸阅读</h2>
+<p><a href="https://en.cppreference.com/w/c/language.html">C 语言参考手册</a></p>
+</article>
+</body>
+</html>

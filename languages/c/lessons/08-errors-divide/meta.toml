@@ -1,0 +1,9 @@
+id = "c/errors/divide"
+title = "用返回码报告错误"
+track = "errors"
+order = 8
+prerequisites = ["c/memory/swap"]
+introduced = "C17"
+tags = ["INT_MIN", "错误码", "输出参数"]
+objective = "先验证输入，再解引用并执行运算。"
+task = "计算整数商并写入 out，成功返回 1。除零、INT_MIN 除以 -1 或 out 为空时返回 0 且不写入。"

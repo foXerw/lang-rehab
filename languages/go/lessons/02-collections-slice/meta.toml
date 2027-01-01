@@ -1,0 +1,9 @@
+id = "go/collections/slice"
+title = "切片与底层数组"
+track = "collections"
+order = 2
+prerequisites = ["go/basics/pair"]
+introduced = "Go1.22"
+tags = ["slice", "append", "range"]
+objective = "切片保存对底层数组的引用。"
+task = "返回输入中所有正整数，保留顺序，不与输入共用底层数组。空结果允许 nil。"

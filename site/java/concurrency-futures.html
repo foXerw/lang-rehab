@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>组合两份异步结果 · Java · lang-rehab</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <a href="../index.html#home/java"><strong>LangRehab · Java</strong></a>
+  <a href="../java.html">← 返回特性目录</a>
+</div></nav>
+<article class="wrap detail">
+  <p class="badge-line"><span class="badge std-Java17">Java17</span></p>
+  <h1>组合两份异步结果</h1>
+  <aside class="practice"><p>将两个整数任务组合成求和任务。不得阻塞等待，任一异常须传给结果。</p><a href="../index.html#practice/java/12-concurrency-futures">进入练习 →</a></aside>
+  <h2>思路</h2>
+<p>thenCombine 在两个任务都正常完成时执行组合函数。调用方得到一个新的任务。</p>
+<h2>边界与练习</h2>
+<p>使用尚未完成的任务验证函数立即返回。再试试任务异常完成的情况。</p>
+<h2>延伸阅读</h2>
+<p><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html">Java 17 标准库</a></p>
+</article>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>延迟调用与返回值 · Go · lang-rehab</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <a href="../index.html#home/go"><strong>LangRehab · Go</strong></a>
+  <a href="../go.html">← 返回特性目录</a>
+</div></nav>
+<article class="wrap detail">
+  <p class="badge-line"><span class="badge std-Go1.22">Go1.22</span></p>
+  <h1>延迟调用与返回值</h1>
+  <aside class="practice"><p>在调用 work 前注册 closeA 和 closeB，确保无论 work 返回什么都先执行 closeB 再执行 closeA，并返回 work 的结果。</p><a href="../index.html#practice/go/10-resource-defer">进入练习 →</a></aside>
+  <h2>思路</h2>
+<p>defer 把调用安排在当前函数退出之前。多个延迟调用遵循后注册先执行的顺序。</p>
+<h2>边界与练习</h2>
+<p>尝试让 work 提前返回。观察资源清理是否仍在调用方继续前完成。</p>
+<h2>延伸阅读</h2>
+<p><a href="https://go.dev/tour/">Go 语言之旅</a></p>
+</article>
+</body>
+</html>

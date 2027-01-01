@@ -1,0 +1,9 @@
+id = "typescript/types/tagged"
+title = "可辨识联合"
+track = "types"
+order = 4
+prerequisites = ["typescript/types/narrow"]
+introduced = "TS5"
+tags = ["type", "字面量", "switch"]
+objective = "共享的字面量字段可以标记对象的不同变体。"
+task = "根据 kind 计算正方形或矩形面积。边长允许为 0。"

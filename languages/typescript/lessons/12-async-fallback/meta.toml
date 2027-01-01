@@ -1,0 +1,9 @@
+id = "typescript/async/fallback"
+title = "捕获异步失败"
+track = "async"
+order = 12
+prerequisites = ["typescript/errors/result"]
+introduced = "TS5"
+tags = ["async", "await", "Promise"]
+objective = "在 try 内等待 Promise，让拒绝进入当前 catch。"
+task = "调用 load 一次，返回其成功值。同步抛错或 Promise 拒绝时返回 fallback。"

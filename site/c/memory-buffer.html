@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>有容量限制的复制 · C · lang-rehab</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <a href="../index.html#home/c"><strong>LangRehab · C</strong></a>
+  <a href="../c.html">← 返回特性目录</a>
+</div></nav>
+<article class="wrap detail">
+  <p class="badge-line"><span class="badge std-C17">C17</span></p>
+  <h1>有容量限制的复制</h1>
+  <aside class="practice"><p>将 src 复制到不重叠的 dst，含终止符最多写 cap 字节。容量非零时必须补零。返回实际复制的字符数。</p><a href="../index.html#practice/c/06-memory-buffer">进入练习 →</a></aside>
+  <h2>思路</h2>
+<p>输出缓冲区要预留一个字节给终止符。先处理容量为零的情况，再做无符号减法。</p>
+<h2>边界与练习</h2>
+<p>容量为 1 时只能存空串。在缓冲区后面放一个哨兵字节检查越界。</p>
+<h2>延伸阅读</h2>
+<p><a href="https://en.cppreference.com/w/c/language.html">C 语言参考手册</a></p>
+</article>
+</body>
+</html>

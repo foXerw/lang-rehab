@@ -1,0 +1,9 @@
+id = "c/resource/clone"
+title = "分配独立字符串"
+track = "resource"
+order = 10
+prerequisites = ["c/memory/buffer"]
+introduced = "C17"
+tags = ["malloc", "free", "strlen"]
+objective = "先计算含终止符的总字节数。"
+task = "为字符串 s 分配独立副本，失败返回 NULL。调用方会 free 返回值。"

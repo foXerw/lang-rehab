@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>逐个保留参数 · Bash · lang-rehab</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <a href="../index.html#home/bash"><strong>LangRehab · Bash</strong></a>
+  <a href="../bash.html">← 返回特性目录</a>
+</div></nav>
+<article class="wrap detail">
+  <p class="badge-line"><span class="badge std-Bash4">Bash4</span></p>
+  <h1>逐个保留参数</h1>
+  <aside class="practice"><p>每个参数各输出一行，行首添加一个 &gt;，空参数也占一行。没有参数时不要输出。</p><a href="../index.html#practice/bash/05-funcs-args">进入练习 →</a></aside>
+  <h2>思路</h2>
+<p>双引号内的 $@ 能将位置参数展开成独立的词。循环变量用 local 声明可避免污染外层。</p>
+<h2>边界与练习</h2>
+<p>对比 $* 的行为。把通配符作为实参时不应列出当前目录。</p>
+<h2>延伸阅读</h2>
+<p><a href="https://www.gnu.org/software/bash/manual/bash.html">Bash 使用手册</a></p>
+</article>
+</body>
+</html>

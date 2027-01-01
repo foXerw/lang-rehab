@@ -1,0 +1,9 @@
+id = "java/functional/sort"
+title = "多字段比较器"
+track = "functional"
+order = 10
+prerequisites = ["java/oop/records", "java/functional/stream"]
+introduced = "Java17"
+tags = ["Comparator", "thenComparing"]
+objective = "比较器的 reversed 只应应用于需要倒序的比较阶段。"
+task = "按分数从高到低排列学生，同分按名字自然升序，返回名字列表。"

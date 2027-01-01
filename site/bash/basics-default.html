@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>空值与缺省参数 · Bash · lang-rehab</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <a href="../index.html#home/bash"><strong>LangRehab · Bash</strong></a>
+  <a href="../bash.html">← 返回特性目录</a>
+</div></nav>
+<article class="wrap detail">
+  <p class="badge-line"><span class="badge std-Bash4">Bash4</span></p>
+  <h1>空值与缺省参数</h1>
+  <aside class="practice"><p>没有首参时输出 guest。显式传入空串时保留空串，其他值原样输出。</p><a href="../index.html#practice/bash/02-basics-default">进入练习 →</a></aside>
+  <h2>思路</h2>
+<p>参数展开中的减号可为未设置的变量提供默认值。带冒号的形式会同时处理空串。</p>
+<h2>边界与练习</h2>
+<p>在 set -u 下直接读不存在的位置参数会失败。分别测试零个参数和一个空参数。</p>
+<h2>延伸阅读</h2>
+<p><a href="https://www.gnu.org/software/bash/manual/bash.html">Bash 使用手册</a></p>
+</article>
+</body>
+</html>

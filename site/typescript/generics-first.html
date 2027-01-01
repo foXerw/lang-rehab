@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>泛型与只读数组 · TypeScript · lang-rehab</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <a href="../index.html#home/typescript"><strong>LangRehab · TypeScript</strong></a>
+  <a href="../typescript.html">← 返回特性目录</a>
+</div></nav>
+<article class="wrap detail">
+  <p class="badge-line"><span class="badge std-TS5">TS5</span></p>
+  <h1>泛型与只读数组</h1>
+  <aside class="practice"><p>返回只读数组首项，空数组返回 undefined。保留元素的原始类型。</p><a href="../index.html#practice/typescript/06-generics-first">进入练习 →</a></aside>
+  <h2>思路</h2>
+<p>用同一类型参数表示输入元素和返回值。只读数组限制对原数组的写操作。</p>
+<h2>边界与练习</h2>
+<p>首项本身可能是 false、0 或 null。试试带 as const 的元组。</p>
+<h2>延伸阅读</h2>
+<p><a href="https://www.typescriptlang.org/docs/handbook/intro.html">TypeScript 手册</a></p>
+</article>
+</body>
+</html>

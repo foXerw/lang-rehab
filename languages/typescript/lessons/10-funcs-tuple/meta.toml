@@ -1,0 +1,9 @@
+id = "typescript/funcs/tuple"
+title = "元组与剩余参数"
+track = "funcs"
+order = 10
+prerequisites = ["typescript/generics/first"]
+introduced = "TS5"
+tags = ["tuple", "rest", "reduce"]
+objective = "用必填首参保证序列非空。"
+task = "传入首个数字和任意多个后续数字，返回只读二元组，依次为最小值与最大值。"

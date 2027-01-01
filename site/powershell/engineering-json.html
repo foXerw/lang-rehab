@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>从 JSON 中提取字段 · PowerShell · lang-rehab</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <a href="../index.html#home/powershell"><strong>LangRehab · PowerShell</strong></a>
+  <a href="../powershell.html">← 返回特性目录</a>
+</div></nav>
+<article class="wrap detail">
+  <p class="badge-line"><span class="badge std-PowerShell7">PowerShell7</span></p>
+  <h1>从 JSON 中提取字段</h1>
+  <aside class="practice"><p>输入是含 services 数组的 JSON 字符串。按顺序逐个输出 enabled 为真的服务名称。</p><a href="../index.html#practice/powershell/09-engineering-json">进入练习 →</a></aside>
+  <h2>思路</h2>
+<p>将 JSON 反序列化为对象，再使用属性访问和管道筛选。布尔字段反序列化后可以直接判断。</p>
+<h2>边界与练习</h2>
+<p>空数组不应产生输出。检查禁用项目位于首位时的行为。</p>
+<h2>延伸阅读</h2>
+<p><a href="https://learn.microsoft.com/zh-cn/powershell/module/microsoft.powershell.core/about/">PowerShell 语言参考</a></p>
+</article>
+</body>
+</html>

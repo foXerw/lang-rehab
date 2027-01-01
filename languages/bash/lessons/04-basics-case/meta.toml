@@ -1,0 +1,9 @@
+id = "bash/basics/case"
+title = "按扩展名分类"
+track = "basics"
+order = 4
+prerequisites = ["bash/basics/path"]
+introduced = "Bash4"
+tags = ["case", "模式匹配"]
+objective = "case 从上到下匹配分支。"
+task = "以 .sh 或 .bash 结尾输出 shell，以 .py 结尾输出 python，其他输出 other。区分大小写。"

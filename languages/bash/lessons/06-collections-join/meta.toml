@@ -1,0 +1,9 @@
+id = "bash/collections/join"
+title = "连接任意个参数"
+track = "collections"
+order = 6
+prerequisites = ["bash/funcs/args"]
+introduced = "Bash4"
+tags = ["shift", "IFS", "字符串"]
+objective = "先保存分隔符再 shift。"
+task = "第一个参数为单字符分隔符，用它连接其余参数并输出一行，保留空字段。"

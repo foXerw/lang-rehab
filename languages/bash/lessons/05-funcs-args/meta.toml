@@ -1,0 +1,9 @@
+id = "bash/funcs/args"
+title = "逐个保留参数"
+track = "funcs"
+order = 5
+prerequisites = ["bash/basics/quote"]
+introduced = "Bash4"
+tags = ["\"$@\"", "for", "参数"]
+objective = "双引号内的 $@ 能将位置参数展开成独立的词。"
+task = "每个参数各输出一行，行首添加一个 >，空参数也占一行。没有参数时不要输出。"

@@ -1,0 +1,9 @@
+id = "typescript/basics/format"
+title = "类型标注与默认参数"
+track = "basics"
+order = 1
+prerequisites = []
+introduced = "TS5"
+tags = ["number", "string", "默认参数"]
+objective = "参数默认值只在省略实参或显式传入 undefined 时生效。"
+task = "返回数值和单位拼成的字符串，中间不加空格。省略单位时用 ms，空字符串是有效单位。"

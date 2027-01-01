@@ -1,0 +1,9 @@
+id = "c/memory/array"
+title = "带长度的数组"
+track = "memory"
+order = 4
+prerequisites = ["c/memory/swap"]
+introduced = "C17"
+tags = ["size_t", "数组", "const"]
+objective = "数组形参会调整为指针，函数需要单独接收长度。"
+task = "返回 n 个元素中第一个负数的下标。找不到返回 n，n 为 0 时允许传空指针。"

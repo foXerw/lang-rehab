@@ -1,0 +1,9 @@
+id = "powershell/basics/format"
+title = "格式化工单号"
+track = "basics"
+order = 1
+prerequisites = []
+introduced = "PowerShell7"
+tags = ["param", "-f", "数字格式"]
+objective = "格式运算符使用从零开始的占位符。"
+task = "将非负整数格式化为前缀、连字符和至少四位的十进制编号。前缀默认为 JOB。"

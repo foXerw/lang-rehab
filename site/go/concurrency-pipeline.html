@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>启动通道流水线 · Go · lang-rehab</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <a href="../index.html#home/go"><strong>LangRehab · Go</strong></a>
+  <a href="../go.html">← 返回特性目录</a>
+</div></nav>
+<article class="wrap detail">
+  <p class="badge-line"><span class="badge std-Go1.22">Go1.22</span></p>
+  <h1>启动通道流水线</h1>
+  <aside class="practice"><p>立即返回输出通道，在独立 goroutine 中按顺序将输入整数翻倍送出。输入耗尽后关闭输出。</p><a href="../index.html#practice/go/12-concurrency-pipeline">进入练习 →</a></aside>
+  <h2>思路</h2>
+<p>先创建输出通道，再由生产者协程发送和关闭。调用方获取通道后才能开始接收。</p>
+<h2>边界与练习</h2>
+<p>无缓冲通道在没有接收方时会阻塞。忘记关闭输出会让下游一直等待。</p>
+<h2>延伸阅读</h2>
+<p><a href="https://go.dev/tour/">Go 语言之旅</a></p>
+</article>
+</body>
+</html>

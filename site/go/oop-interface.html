@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>隐式实现接口 · Go · lang-rehab</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <a href="../index.html#home/go"><strong>LangRehab · Go</strong></a>
+  <a href="../go.html">← 返回特性目录</a>
+</div></nav>
+<article class="wrap detail">
+  <p class="badge-line"><span class="badge std-Go1.22">Go1.22</span></p>
+  <h1>隐式实现接口</h1>
+  <aside class="practice"><p>累计所有 Priced 对象的报价。对象类型可以不同，空切片返回 0。</p><a href="../index.html#practice/go/06-oop-interface">进入练习 →</a></aside>
+  <h2>思路</h2>
+<p>Go 根据方法集判断接口是否满足。遍历接口值时直接调用声明的方法。</p>
+<h2>边界与练习</h2>
+<p>不要断言具体类型。增加一种实现相同方法的新类型，检查是否需要改动汇总函数。</p>
+<h2>延伸阅读</h2>
+<p><a href="https://go.dev/tour/">Go 语言之旅</a></p>
+</article>
+</body>
+</html>

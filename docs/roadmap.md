@@ -19,6 +19,7 @@
 每门语言的 `track.toml` 描述测试环境。可参考 [C++](../languages/cpp/track.toml) 和 [JavaScript](../languages/javascript/track.toml)。
 
 - `requires` 列出运行命令，`files` 列出网页工作副本还需要复制的项目文件。
+- `minimum` 按工具名填最低版本字符串，例如 `{ go = "1.22" }`。`setup` 提供中文安装建议。版本检查默认使用 `--version`，特殊参数和 Python 模块在 `tools/track/doctor.py` 中处理。网页和 CLI 共用 `diagnose`，完整检查直接复用首课参考答案和单课运行器。
 - `configure_cmd`、`configure_marker`、`build_cmd` 用于需要准备依赖或编译的课程。新增练习必须重新配置时设 `configure_on_change = true`。
 - `test_cmd` 只测试目标课。命令按参数拆分后直接启动，支持 `{lesson_dir}`、`{lesson_id}` 和平台可执行文件后缀 `{exe}`，不经过 shell。JavaScript 额外要求一行明确的 PASS，避免没有完成断言的异步任务静默退出。
 - `diagnostic` 是按难度选择的摸底题 ID 列表，可省略。新语言可在 `site/assets/app.js` 的图标和主题表里加入显示名称。
@@ -27,7 +28,7 @@
 ## 完成检查
 
 1. 在对应的 `site/<语言>.html` 阅读目录里登记特性。保留 `data-feature` 和 `data-status`，新语言可从 `site/_template.html` 起步。
-2. 在未填写答案的课程副本运行 `python rehab.py verify --lang <语言> <序号>`，确认骨架能运行且断言不通过，参考实现通过。
+2. 先用 `python rehab.py doctor --lang <语言> --full` 试运行首课，再在未填写答案的课程副本运行 `python rehab.py verify --lang <语言> <序号>`，确认骨架能运行且断言不通过，参考实现通过。
 3. 运行 `python rehab.py site` 生成独立可读的详情页和离线数据，再运行 `python rehab.py catalog-check` 和 `python -m pytest -q`。
 4. 重启本机服务，从课程库打开新课，确认前置、题面、代码和笔记链接。生成文件随课程一并提交，保留已有详情页链接。
 

@@ -1,0 +1,9 @@
+id = "powershell/basics/switch"
+title = "将状态码分类"
+track = "basics"
+order = 3
+prerequisites = ["powershell/basics/compare"]
+introduced = "PowerShell7"
+tags = ["switch", "break"]
+objective = "switch 可以用脚本块表示范围条件，当前值由自动变量表示。"
+task = "对整数状态码返回类别。200 到 299 为 ok，400 到 499 为 client，其余为 other。"

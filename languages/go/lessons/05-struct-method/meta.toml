@@ -1,0 +1,9 @@
+id = "go/struct/method"
+title = "指针接收者"
+track = "struct"
+order = 5
+prerequisites = ["go/basics/pair"]
+introduced = "Go1.22"
+tags = ["struct", "方法", "指针"]
+objective = "指针接收者允许方法修改调用方的结构体。"
+task = "从库存中取走 n 件。仅当 n 为正且库存足够时扣减并返回 true，否则保持原值返回 false。"

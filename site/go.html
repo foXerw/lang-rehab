@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Go · LangRehab</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <strong>LangRehab · Go</strong>
+  <a href="index.html#book/go">← 返回训练课程库</a>
+</div></nav>
+<main class="wrap">
+  <h1>Go</h1>
+  <p class="lead">安装 Go 1.22+，将 go 加入 PATH。仅用标准库，首次编译需要建立缓存。</p>
+  <h2>特性目录 <span class="totals">12 / 12</span></h2>
+  <section>
+    <h3>全部 12 节</h3>
+    <ul class="features">
+      <li data-feature="go/basics/pair" data-status="available"><div class="feat-head"><span class="badge std-Go1.22">Go1.22</span><a class="feat-link" href="go/basics-pair.html"><h4>多返回值与短声明</h4></a></div><p class="intro">返回整数商和成功标记。除数为 0 时返回 0 和 false。</p></li>
+      <li data-feature="go/collections/slice" data-status="available"><div class="feat-head"><span class="badge std-Go1.22">Go1.22</span><a class="feat-link" href="go/collections-slice.html"><h4>切片与底层数组</h4></a></div><p class="intro">返回输入中所有正整数，保留顺序，不与输入共用底层数组。空结果允许 nil。</p></li>
+      <li data-feature="go/basics/runes" data-status="available"><div class="feat-head"><span class="badge std-Go1.22">Go1.22</span><a class="feat-link" href="go/basics-runes.html"><h4>遍历 Unicode 码点</h4></a></div><p class="intro">统计合法 UTF-8 字符串中目标码点的出现次数。</p></li>
+      <li data-feature="go/collections/maps" data-status="available"><div class="feat-head"><span class="badge std-Go1.22">Go1.22</span><a class="feat-link" href="go/collections-maps.html"><h4>用映射寻找重复项</h4></a></div><p class="intro">从左到右扫描，返回第一个再次出现的字符串和 true。没有重复时返回空串和 false。</p></li>
+      <li data-feature="go/struct/method" data-status="available"><div class="feat-head"><span class="badge std-Go1.22">Go1.22</span><a class="feat-link" href="go/struct-method.html"><h4>指针接收者</h4></a></div><p class="intro">从库存中取走 n 件。仅当 n 为正且库存足够时扣减并返回 true，否则保持原值返回 false。</p></li>
+      <li data-feature="go/oop/interface" data-status="available"><div class="feat-head"><span class="badge std-Go1.22">Go1.22</span><a class="feat-link" href="go/oop-interface.html"><h4>隐式实现接口</h4></a></div><p class="intro">累计所有 Priced 对象的报价。对象类型可以不同，空切片返回 0。</p></li>
+      <li data-feature="go/errors/parse" data-status="available"><div class="feat-head"><span class="badge std-Go1.22">Go1.22</span><a class="feat-link" href="go/errors-parse.html"><h4>传递解析错误</h4></a></div><p class="intro">解析十进制整数并返回数值和错误。输入非法时返回 0 与非空错误。</p></li>
+      <li data-feature="go/funcs/closure" data-status="available"><div class="feat-head"><span class="badge std-Go1.22">Go1.22</span><a class="feat-link" href="go/funcs-closure.html"><h4>闭包与独立状态</h4></a></div><p class="intro">创建累加器。每次调用把增量加到当前值后返回新值。不同实例之间状态独立。</p></li>
+      <li data-feature="go/generics/index" data-status="available"><div class="feat-head"><span class="badge std-Go1.22">Go1.22</span><a class="feat-link" href="go/generics-index.html"><h4>可比较类型约束</h4></a></div><p class="intro">为任意可比较类型的切片查找目标首次出现的下标，找不到返回 -1。</p></li>
+      <li data-feature="go/resource/defer" data-status="available"><div class="feat-head"><span class="badge std-Go1.22">Go1.22</span><a class="feat-link" href="go/resource-defer.html"><h4>延迟调用与返回值</h4></a></div><p class="intro">在调用 work 前注册 closeA 和 closeB，确保无论 work 返回什么都先执行 closeB 再执行 closeA，并返回 work 的结果。</p></li>
+      <li data-feature="go/concurrency/drain" data-status="available"><div class="feat-head"><span class="badge std-Go1.22">Go1.22</span><a class="feat-link" href="go/concurrency-drain.html"><h4>读到通道关闭</h4></a></div><p class="intro">读取只读通道中的所有整数并求和。发送方保证最终关闭通道。</p></li>
+      <li data-feature="go/concurrency/pipeline" data-status="available"><div class="feat-head"><span class="badge std-Go1.22">Go1.22</span><a class="feat-link" href="go/concurrency-pipeline.html"><h4>启动通道流水线</h4></a></div><p class="intro">立即返回输出通道，在独立 goroutine 中按顺序将输入整数翻倍送出。输入耗尽后关闭输出。</p></li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>

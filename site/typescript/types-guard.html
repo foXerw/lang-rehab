@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>检查未知输入 · TypeScript · lang-rehab</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <a href="../index.html#home/typescript"><strong>LangRehab · TypeScript</strong></a>
+  <a href="../typescript.html">← 返回特性目录</a>
+</div></nav>
+<article class="wrap detail">
+  <p class="badge-line"><span class="badge std-TS5">TS5</span></p>
+  <h1>检查未知输入</h1>
+  <aside class="practice"><p>实现类型守卫，仅当输入为非空对象且 id 为字符串时返回 true。</p><a href="../index.html#practice/typescript/05-types-guard">进入练习 →</a></aside>
+  <h2>思路</h2>
+<p>unknown 强制调用方先检查再使用。排除 null 后才可以用 in 判断是否存在属性。</p>
+<h2>边界与练习</h2>
+<p>类型谓词会影响后续推断，但编译器不会替你验证运行时条件。测试数字 id 和空字符串 id。</p>
+<h2>延伸阅读</h2>
+<p><a href="https://www.typescriptlang.org/docs/handbook/intro.html">TypeScript 手册</a></p>
+</article>
+</body>
+</html>

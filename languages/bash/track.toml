@@ -1,0 +1,14 @@
+name = "Bash"
+std_default = "Bash4"
+setup = "安装 Bash 4+，Windows 可安装 Git for Windows 并将 git 加入 PATH。macOS 请使用新版 Bash。"
+requires = ["bash"]
+minimum = { bash = "4" }
+test_cmd = "bash --noprofile --norc lessons/{lesson_dir}/test.sh"
+pass_marker = "PASS"
+diagnostic = [
+  "bash/basics/default",
+  "bash/funcs/args",
+  "bash/errors/status",
+  "bash/engineering/lines",
+  "bash/collections/seen",
+]

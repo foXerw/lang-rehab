@@ -1,0 +1,9 @@
+id = "typescript/types/narrow"
+title = "收窄联合类型"
+track = "types"
+order = 2
+prerequisites = ["typescript/basics/format"]
+introduced = "TS5"
+tags = ["typeof", "union", "类型收窄"]
+objective = "typeof 作为条件能在分支内收窄联合类型。"
+task = "字符串去首尾空白，数字原样转成十进制文本。"

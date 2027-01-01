@@ -1,0 +1,9 @@
+id = "c/struct/point"
+title = "按值返回结构体"
+track = "struct"
+order = 7
+prerequisites = ["c/memory/swap"]
+introduced = "C17"
+tags = ["struct", "typedef"]
+objective = "按值传入结构体时，函数收到字段的副本。"
+task = "返回点 p 平移 dx、dy 后的新坐标。坐标运算不会溢出。"

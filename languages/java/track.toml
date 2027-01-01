@@ -1,0 +1,15 @@
+name = "Java"
+std_default = "Java17"
+setup = "安装 JDK 17+，将同一 JDK 的 javac 和 java 加入 PATH。无需 Maven 或 Gradle。"
+requires = ["javac", "java"]
+minimum = { javac = "17", java = "17" }
+build_cmd = "javac --release 17 -encoding UTF-8 -d build/{lesson_dir} lessons/{lesson_dir}/exercise.java lessons/{lesson_dir}/test.java"
+test_cmd = "java -cp build/{lesson_dir} Test"
+pass_marker = "PASS"
+diagnostic = [
+  "java/basics/strings",
+  "java/oop/records",
+  "java/collections/frequency",
+  "java/functional/stream",
+  "java/concurrency/futures",
+]

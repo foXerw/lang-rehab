@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>收窄联合类型 · TypeScript · lang-rehab</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <a href="../index.html#home/typescript"><strong>LangRehab · TypeScript</strong></a>
+  <a href="../typescript.html">← 返回特性目录</a>
+</div></nav>
+<article class="wrap detail">
+  <p class="badge-line"><span class="badge std-TS5">TS5</span></p>
+  <h1>收窄联合类型</h1>
+  <aside class="practice"><p>字符串去首尾空白，数字原样转成十进制文本。</p><a href="../index.html#practice/typescript/02-types-narrow">进入练习 →</a></aside>
+  <h2>思路</h2>
+<p>typeof 作为条件能在分支内收窄联合类型。调用字符串方法之前要排除数字。</p>
+<h2>边界与练习</h2>
+<p>空白字符串应返回空串。比较 0 与字符串 00。</p>
+<h2>延伸阅读</h2>
+<p><a href="https://www.typescriptlang.org/docs/handbook/intro.html">TypeScript 手册</a></p>
+</article>
+</body>
+</html>

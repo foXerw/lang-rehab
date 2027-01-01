@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>原样打印参数 · Bash · lang-rehab</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <a href="../index.html#home/bash"><strong>LangRehab · Bash</strong></a>
+  <a href="../bash.html">← 返回特性目录</a>
+</div></nav>
+<article class="wrap detail">
+  <p class="badge-line"><span class="badge std-Bash4">Bash4</span></p>
+  <h1>原样打印参数</h1>
+  <aside class="practice"><p>将首个参数包在一对方括号中输出一行，保留空格、星号与反斜杠。</p><a href="../index.html#practice/bash/01-basics-quote">进入练习 →</a></aside>
+  <h2>思路</h2>
+<p>双引号能避免字段拆分与路径名展开。把格式串固定，让用户内容只充当数据。</p>
+<h2>边界与练习</h2>
+<p>以减号开头的参数容易被 echo 解释成选项。再试带百分号的文本。</p>
+<h2>延伸阅读</h2>
+<p><a href="https://www.gnu.org/software/bash/manual/bash.html">Bash 使用手册</a></p>
+</article>
+</body>
+</html>

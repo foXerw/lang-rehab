@@ -1,0 +1,2 @@
+SELECT id, DENSE_RANK() OVER (PARTITION BY shop ORDER BY amount DESC)
+FROM sales ORDER BY id;

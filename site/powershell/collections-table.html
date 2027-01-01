@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>读取哈希表配置 · PowerShell · lang-rehab</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <a href="../index.html#home/powershell"><strong>LangRehab · PowerShell</strong></a>
+  <a href="../powershell.html">← 返回特性目录</a>
+</div></nav>
+<article class="wrap detail">
+  <p class="badge-line"><span class="badge std-PowerShell7">PowerShell7</span></p>
+  <h1>读取哈希表配置</h1>
+  <aside class="practice"><p>读取字典中指定键的值。只有键不存在时才返回备用值，显式的 0、假和空串必须保留。</p><a href="../index.html#practice/powershell/06-collections-table">进入练习 →</a></aside>
+  <h2>思路</h2>
+<p>用 ContainsKey 判断成员是否存在，然后再按键索引。判断值的真假会丢掉一些有效配置。</p>
+<h2>边界与练习</h2>
+<p>向表中加入以 null 为值的键，观察它与缺少键的区别。</p>
+<h2>延伸阅读</h2>
+<p><a href="https://learn.microsoft.com/zh-cn/powershell/module/microsoft.powershell.core/about/">PowerShell 语言参考</a></p>
+</article>
+</body>
+</html>

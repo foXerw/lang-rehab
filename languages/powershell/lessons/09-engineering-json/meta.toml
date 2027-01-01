@@ -1,0 +1,9 @@
+id = "powershell/engineering/json"
+title = "从 JSON 中提取字段"
+track = "engineering"
+order = 9
+prerequisites = ["powershell/collections/transform", "powershell/objects/custom"]
+introduced = "PowerShell7"
+tags = ["ConvertFrom-Json", "嵌套"]
+objective = "将 JSON 反序列化为对象，再使用属性访问和管道筛选。"
+task = "输入是含 services 数组的 JSON 字符串。按顺序逐个输出 enabled 为真的服务名称。"

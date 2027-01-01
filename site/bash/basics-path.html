@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>提取文件名 · Bash · lang-rehab</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <a href="../index.html#home/bash"><strong>LangRehab · Bash</strong></a>
+  <a href="../bash.html">← 返回特性目录</a>
+</div></nav>
+<article class="wrap detail">
+  <p class="badge-line"><span class="badge std-Bash4">Bash4</span></p>
+  <h1>提取文件名</h1>
+  <aside class="practice"><p>输出最后一个斜杠之后的内容。无斜杠时输出原值，路径以斜杠结尾时输出空串。</p><a href="../index.html#practice/bash/03-basics-path">进入练习 →</a></aside>
+  <h2>思路</h2>
+<p>用两个井号删除最长匹配前缀。这里的匹配使用 shell 模式语法。</p>
+<h2>边界与练习</h2>
+<p>只删除最短前缀会留下中间目录。测试带空格的路径和根目录。</p>
+<h2>延伸阅读</h2>
+<p><a href="https://www.gnu.org/software/bash/manual/bash.html">Bash 使用手册</a></p>
+</article>
+</body>
+</html>

@@ -1,0 +1,9 @@
+id = "bash/collections/seen"
+title = "关联数组去重"
+track = "collections"
+order = 12
+prerequisites = ["bash/collections/array"]
+introduced = "Bash4"
+tags = ["declare", "关联数组", "去重"]
+objective = "声明关联数组，以单词为键记录是否已经输出。"
+task = "输入为非空字母数字单词，按首次出现顺序每行输出一个不同单词。区分大小写。"

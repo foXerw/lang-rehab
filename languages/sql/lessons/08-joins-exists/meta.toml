@@ -1,0 +1,9 @@
+id = "sql/joins/exists"
+title = "查找从未下单的人"
+track = "joins"
+order = 8
+prerequisites = ["sql/joins/left"]
+introduced = "SQLite"
+tags = ["NOT", "EXISTS", "相关子查询"]
+objective = "相关子查询对当前用户寻找匹配行。"
+task = "返回从未下过订单的用户 id，按升序排列。未支付也算下过单。订单 uid 可能为 NULL。"

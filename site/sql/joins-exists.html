@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>查找从未下单的人 · SQL · lang-rehab</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <a href="../index.html#home/sql"><strong>LangRehab · SQL</strong></a>
+  <a href="../sql.html">← 返回特性目录</a>
+</div></nav>
+<article class="wrap detail">
+  <p class="badge-line"><span class="badge std-SQLite">SQLite</span></p>
+  <h1>查找从未下单的人</h1>
+  <aside class="practice"><p>返回从未下过订单的用户 id，按升序排列。未支付也算下过单。订单 uid 可能为 NULL。</p><a href="../index.html#practice/sql/08-joins-exists">进入练习 →</a></aside>
+  <h2>思路</h2>
+<p>相关子查询对当前用户寻找匹配行。NOT EXISTS 在没有匹配行时成立。</p>
+<h2>边界与练习</h2>
+<p>NOT IN 的列表里有 NULL 时可能得不到预期结果。对照第二组数据推演。</p>
+<h2>延伸阅读</h2>
+<p><a href="https://www.sqlite.org/lang_select.html">SQLite 查询语法</a></p>
+</article>
+</body>
+</html>

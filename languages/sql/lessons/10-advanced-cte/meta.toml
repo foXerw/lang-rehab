@@ -1,0 +1,9 @@
+id = "sql/advanced/cte"
+title = "超过平均营收的店铺"
+track = "advanced"
+order = 10
+prerequisites = ["sql/aggregate/having"]
+introduced = "SQLite"
+tags = ["WITH", "CTE", "AVG"]
+objective = "用公共表表达式先算出每店一行的总额，再对总额求平均。"
+task = "按店名升序返回总额严格大于各店总额平均值的店名与总额。金额均非空。"

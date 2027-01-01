@@ -1,0 +1,9 @@
+id = "c/basics/flags"
+title = "检查权限位"
+track = "basics"
+order = 2
+prerequisites = ["c/basics/clamp"]
+introduced = "C17"
+tags = ["unsigned", "位运算", "掩码"]
+objective = "按位与保留两个操作数共同置位的部分。"
+task = "flags 是否包含 mask 指定的全部位？满足返回 1，否则返回 0。空掩码总满足。"

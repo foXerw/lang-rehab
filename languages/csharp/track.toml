@@ -6,6 +6,8 @@ build_cmd = "dotnet build --no-restore -p:Lesson={lesson_dir} --nologo -v quiet"
 test_cmd = "dotnet test -p:Lesson={lesson_dir} --no-build --nologo --logger console;verbosity=normal -- RunConfiguration.TreatNoTestsAsError=true"
 files = ["LangRehabCSharp.csproj"]
 requires = ["dotnet"]
+minimum = { dotnet = "8" }
+setup = "安装 .NET 8 SDK，或更新 SDK 加 .NET 8 运行时。首次还原依赖需要能访问 NuGet。"
 diagnostic = [
   "cs/basics/control-flow",
   "cs/oop/properties",

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>C · LangRehab</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <strong>LangRehab · C</strong>
+  <a href="index.html#book/c">← 返回训练课程库</a>
+</div></nav>
+<main class="wrap">
+  <h1>C</h1>
+  <p class="lead">安装 CMake 3.20+ 和支持 C17 的编译器。Windows 可选 Visual Studio 的 C++ 桌面开发组件。</p>
+  <h2>特性目录 <span class="totals">12 / 12</span></h2>
+  <section>
+    <h3>全部 12 节</h3>
+    <ul class="features">
+      <li data-feature="c/basics/clamp" data-status="available"><div class="feat-head"><span class="badge std-C17">C17</span><a class="feat-link" href="c/basics-clamp.html"><h4>限制传感器读数</h4></a></div><p class="intro">将 x 限制在闭区间 [lo, hi] 内，已知 lo 不大于 hi。</p></li>
+      <li data-feature="c/basics/flags" data-status="available"><div class="feat-head"><span class="badge std-C17">C17</span><a class="feat-link" href="c/basics-flags.html"><h4>检查权限位</h4></a></div><p class="intro">flags 是否包含 mask 指定的全部位？满足返回 1，否则返回 0。空掩码总满足。</p></li>
+      <li data-feature="c/memory/swap" data-status="available"><div class="feat-head"><span class="badge std-C17">C17</span><a class="feat-link" href="c/memory-swap.html"><h4>用指针交换两个整数</h4></a></div><p class="intro">交换两个非空指针指向的整数，允许两者指向同一地址。</p></li>
+      <li data-feature="c/memory/array" data-status="available"><div class="feat-head"><span class="badge std-C17">C17</span><a class="feat-link" href="c/memory-array.html"><h4>带长度的数组</h4></a></div><p class="intro">返回 n 个元素中第一个负数的下标。找不到返回 n，n 为 0 时允许传空指针。</p></li>
+      <li data-feature="c/memory/strings" data-status="available"><div class="feat-head"><span class="badge std-C17">C17</span><a class="feat-link" href="c/memory-strings.html"><h4>扫描以零结尾的字符串</h4></a></div><p class="intro">统计字符串 s 中字符 ch 的次数，不统计结尾的零字节。</p></li>
+      <li data-feature="c/memory/buffer" data-status="available"><div class="feat-head"><span class="badge std-C17">C17</span><a class="feat-link" href="c/memory-buffer.html"><h4>有容量限制的复制</h4></a></div><p class="intro">将 src 复制到不重叠的 dst，含终止符最多写 cap 字节。容量非零时必须补零。返回实际复制的字符数。</p></li>
+      <li data-feature="c/struct/point" data-status="available"><div class="feat-head"><span class="badge std-C17">C17</span><a class="feat-link" href="c/struct-point.html"><h4>按值返回结构体</h4></a></div><p class="intro">返回点 p 平移 dx、dy 后的新坐标。坐标运算不会溢出。</p></li>
+      <li data-feature="c/errors/divide" data-status="available"><div class="feat-head"><span class="badge std-C17">C17</span><a class="feat-link" href="c/errors-divide.html"><h4>用返回码报告错误</h4></a></div><p class="intro">计算整数商并写入 out，成功返回 1。除零、INT_MIN 除以 -1 或 out 为空时返回 0 且不写入。</p></li>
+      <li data-feature="c/funcs/callback" data-status="available"><div class="feat-head"><span class="badge std-C17">C17</span><a class="feat-link" href="c/funcs-callback.html"><h4>函数指针与过滤</h4></a></div><p class="intro">对 n 个整数逐一调用 pred，返回结果非零的元素个数。</p></li>
+      <li data-feature="c/resource/clone" data-status="available"><div class="feat-head"><span class="badge std-C17">C17</span><a class="feat-link" href="c/resource-clone.html"><h4>分配独立字符串</h4></a></div><p class="intro">为字符串 s 分配独立副本，失败返回 NULL。调用方会 free 返回值。</p></li>
+      <li data-feature="c/datastruct/list" data-status="available"><div class="feat-head"><span class="badge std-C17">C17</span><a class="feat-link" href="c/datastruct-list.html"><h4>遍历单向链表</h4></a></div><p class="intro">在无环链表中找到第一个值为 key 的节点并返回它的地址。找不到返回 NULL。</p></li>
+      <li data-feature="c/advanced/decode" data-status="available"><div class="feat-head"><span class="badge std-C17">C17</span><a class="feat-link" href="c/advanced-decode.html"><h4>按大端序读取整数</h4></a></div><p class="intro">从连续四个字节按大端序读取 uint32_t。输入可能没有按 4 字节对齐。</p></li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>

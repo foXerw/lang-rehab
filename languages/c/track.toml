@@ -1,0 +1,19 @@
+name = "C"
+std_default = "C17"
+setup = "安装 CMake 3.20+ 和支持 C17 的编译器。Windows 可选 Visual Studio 的 C++ 桌面开发组件。"
+requires = ["cmake"]
+minimum = { cmake = "3.20" }
+files = ["CMakeLists.txt"]
+configure_cmd = "cmake -S . -B build"
+configure_marker = "build/CMakeCache.txt"
+configure_on_change = true
+build_cmd = "cmake --build build --config Release --target {lesson_dir}"
+test_cmd = "./build/{lesson_dir}{exe}"
+pass_marker = "PASS"
+diagnostic = [
+  "c/basics/flags",
+  "c/memory/swap",
+  "c/memory/buffer",
+  "c/funcs/callback",
+  "c/datastruct/list",
+]

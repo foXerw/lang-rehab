@@ -1,0 +1,9 @@
+id = "bash/basics/math"
+title = "累加整数参数"
+track = "basics"
+order = 7
+prerequisites = ["bash/funcs/args"]
+introduced = "Bash4"
+tags = ["算术展开", "for"]
+objective = "用局部变量保存总和。"
+task = "对所有整数参数求和后输出。输入不含前导零且总和在机器整数范围内。"

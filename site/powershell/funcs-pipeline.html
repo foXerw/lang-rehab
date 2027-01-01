@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>接受管道输入 · PowerShell · lang-rehab</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <a href="../index.html#home/powershell"><strong>LangRehab · PowerShell</strong></a>
+  <a href="../powershell.html">← 返回特性目录</a>
+</div></nav>
+<article class="wrap detail">
+  <p class="badge-line"><span class="badge std-PowerShell7">PowerShell7</span></p>
+  <h1>接受管道输入</h1>
+  <aside class="practice"><p>逐个接收管道传入的字符串，加上指定前缀后逐个输出。保留空字符串。</p><a href="../index.html#practice/powershell/11-funcs-pipeline">进入练习 →</a></aside>
+  <h2>思路</h2>
+<p>ValueFromPipeline 声明参数可接收管道输入。process 块为每个对象执行一次。</p>
+<h2>边界与练习</h2>
+<p>只写函数末尾的普通语句容易只处理最后一个值。测试同一管道传入多条记录。</p>
+<h2>延伸阅读</h2>
+<p><a href="https://learn.microsoft.com/zh-cn/powershell/module/microsoft.powershell.core/about/">PowerShell 语言参考</a></p>
+</article>
+</body>
+</html>

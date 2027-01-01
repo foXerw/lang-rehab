@@ -10,6 +10,7 @@ from pathlib import Path
 from threading import Lock
 from urllib.parse import urlsplit
 
+from track.doctor import diagnose
 from track.model import Language
 from track.report import ProgressStore
 from track.runner import Runner, stage_answer
@@ -22,6 +23,7 @@ def make_server(root: Path, languages: list[Language], port: int) -> ThreadingHT
     progress = root / "progress.json"
     lessons = {x.id: (lang, x) for lang in languages for x in lang.lessons}
     courses = catalog(languages)
+    tracks = {lang.key: lang for lang in languages}
     token = secrets.token_urlsafe(32)
     runner = Runner()
     busy = Lock()
@@ -76,22 +78,30 @@ def make_server(root: Path, languages: list[Language], port: int) -> ThreadingHT
             # the bounded body, and never parse or execute it before auth checks.
             self.connection.settimeout(10)
             raw = self.rfile.read(size)
-            if (not self.allowed_host() or self.path != "/api/run"
+            if (not self.allowed_host() or self.path not in {"/api/run", "/api/doctor"}
                     or self.headers.get("Origin") != f"http://{self.headers['Host']}"
                     or self.headers.get("Content-Type") != "application/json"
                     or self.headers.get("X-Rehab") != token):
                 return self.send({"error": "请刷新本机训练页再试。"}, 403)
             try:
                 data = json.loads(raw)
-                lang, lesson = lessons[data["id"]]
-                code = data["code"]
-                if not isinstance(code, str) or not code.strip():
-                    raise ValueError
+                if self.path == "/api/doctor":
+                    lang = tracks[data["lang"]]
+                    full = data.get("full", False)
+                    if not isinstance(full, bool):
+                        raise ValueError
+                else:
+                    lang, lesson = lessons[data["id"]]
+                    code = data["code"]
+                    if not isinstance(code, str) or not code.strip():
+                        raise ValueError
             except (ValueError, KeyError, TypeError):
-                return self.send({"error": "练习编号无效或代码为空。"}, 400)
+                return self.send({"error": "语言、练习编号或请求内容无效。"}, 400)
             if not busy.acquire(blocking=False):
-                return self.send({"error": "另一道练习正在运行，请稍后再试。"}, 409)
+                return self.send({"error": "正在运行练习或检查环境，请稍后再试。"}, 409)
             try:
+                if self.path == "/api/doctor":
+                    return self.send(diagnose(lang, full=full))
                 staged = stage_answer(lang, lesson, root / ".rehab", code)
                 result = runner.check(staged, lesson)
                 record_result(progress, lesson, result, date.today())

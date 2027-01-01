@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>读取标准输入 · Bash · lang-rehab</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <a href="../index.html#home/bash"><strong>LangRehab · Bash</strong></a>
+  <a href="../bash.html">← 返回特性目录</a>
+</div></nav>
+<article class="wrap detail">
+  <p class="badge-line"><span class="badge std-Bash4">Bash4</span></p>
+  <h1>读取标准输入</h1>
+  <aside class="practice"><p>从标准输入逐行读取，每行前加冒号输出。保留首尾空白、反斜杠与没有换行符的最后一行。</p><a href="../index.html#practice/bash/10-engineering-lines">进入练习 →</a></aside>
+  <h2>思路</h2>
+<p>清空 IFS 可以保留首尾空白。read 的 -r 选项让反斜杠保持原义。</p>
+<h2>边界与练习</h2>
+<p>末行没有换行时 read 可能已读到数据却返回失败。把剩余内容也纳入循环条件。</p>
+<h2>延伸阅读</h2>
+<p><a href="https://www.gnu.org/software/bash/manual/bash.html">Bash 使用手册</a></p>
+</article>
+</body>
+</html>

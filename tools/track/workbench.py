@@ -43,7 +43,8 @@ def catalog(languages: list[Language]) -> list[dict]:
         if not set(diagnostic) <= valid or len(diagnostic) != len(set(diagnostic)):
             raise ValueError(f"{lang.key} 的摸底题缺失或重复")
         if lessons:
-            result.append(dict(key=lang.key, name=lang.name, lessons=lessons, diagnostic=diagnostic))
+            result.append(dict(key=lang.key, name=lang.name, lessons=lessons, diagnostic=diagnostic,
+                               setup=lang.config.get("setup", "")))
     if not result:
         raise ValueError("没有可用课程。")
     return result

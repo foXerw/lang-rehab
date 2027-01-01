@@ -1,0 +1,9 @@
+id = "go/basics/runes"
+title = "遍历 Unicode 码点"
+track = "basics"
+order = 3
+prerequisites = ["go/basics/pair"]
+introduced = "Go1.22"
+tags = ["rune", "UTF-8", "range"]
+objective = "对字符串 range 得到字节偏移和解码后的 rune。"
+task = "统计合法 UTF-8 字符串中目标码点的出现次数。"

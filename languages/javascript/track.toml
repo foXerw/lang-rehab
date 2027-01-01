@@ -3,6 +3,8 @@ std_default = "ES2024"
 test_cmd = "node lessons/{lesson_dir}/test.js"
 pass_marker = "PASS"
 requires = ["node"]
+minimum = { node = "18" }
+setup = "安装 Node.js 18 或更新版本，将 node 加入 PATH。"
 diagnostic = [
   "js/basics/control-flow",
   "js/objects/array-methods",

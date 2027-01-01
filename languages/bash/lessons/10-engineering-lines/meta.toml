@@ -1,0 +1,9 @@
+id = "bash/engineering/lines"
+title = "读取标准输入"
+track = "engineering"
+order = 10
+prerequisites = ["bash/funcs/args"]
+introduced = "Bash4"
+tags = ["read", "IFS", "stdin"]
+objective = "清空 IFS 可以保留首尾空白。"
+task = "从标准输入逐行读取，每行前加冒号输出。保留首尾空白、反斜杠与没有换行符的最后一行。"

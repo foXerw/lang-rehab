@@ -1,0 +1,9 @@
+id = "powershell/collections/table"
+title = "读取哈希表配置"
+track = "collections"
+order = 6
+prerequisites = ["powershell/basics/compare"]
+introduced = "PowerShell7"
+tags = ["Hashtable", "ContainsKey"]
+objective = "用 ContainsKey 判断成员是否存在，然后再按键索引。"
+task = "读取字典中指定键的值。只有键不存在时才返回备用值，显式的 0、假和空串必须保留。"

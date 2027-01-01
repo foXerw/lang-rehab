@@ -1,0 +1,9 @@
+id = "c/advanced/decode"
+title = "按大端序读取整数"
+track = "advanced"
+order = 12
+prerequisites = ["c/basics/flags", "c/memory/array"]
+introduced = "C17"
+tags = ["stdint", "移位", "网络字节序"]
+objective = "用无符号 32 位整数保存结果，每读一字节就把原值左移八位再按位或。"
+task = "从连续四个字节按大端序读取 uint32_t。输入可能没有按 4 字节对齐。"

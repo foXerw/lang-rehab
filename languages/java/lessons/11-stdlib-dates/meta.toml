@@ -1,0 +1,9 @@
+id = "java/stdlib/dates"
+title = "计算跨月天数"
+track = "stdlib"
+order = 11
+prerequisites = ["java/basics/units"]
+introduced = "Java17"
+tags = ["LocalDate", "ChronoUnit"]
+objective = "LocalDate 表示日历上的日期。"
+task = "计算从 start 到 end 的天数，不含结束日。逆序日期返回负数。"

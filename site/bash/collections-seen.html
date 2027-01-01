@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>关联数组去重 · Bash · lang-rehab</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <a href="../index.html#home/bash"><strong>LangRehab · Bash</strong></a>
+  <a href="../bash.html">← 返回特性目录</a>
+</div></nav>
+<article class="wrap detail">
+  <p class="badge-line"><span class="badge std-Bash4">Bash4</span></p>
+  <h1>关联数组去重</h1>
+  <aside class="practice"><p>输入为非空字母数字单词，按首次出现顺序每行输出一个不同单词。区分大小写。</p><a href="../index.html#practice/bash/12-collections-seen">进入练习 →</a></aside>
+  <h2>思路</h2>
+<p>声明关联数组，以单词为键记录是否已经输出。按参数遍历可避免依赖散列表的迭代顺序。</p>
+<h2>边界与练习</h2>
+<p>在函数内声明数组使每次调用互不干扰。用重复的数字字符串检查键的含义。</p>
+<h2>延伸阅读</h2>
+<p><a href="https://www.gnu.org/software/bash/manual/bash.html">Bash 使用手册</a></p>
+</article>
+</body>
+</html>

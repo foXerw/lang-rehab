@@ -31,13 +31,31 @@ def substitute(template: str, lesson: Lesson) -> str:
             .strip())
 
 
+def executable(name: str) -> str | None:
+    if name == "python":
+        return sys.executable
+    path = shutil.which(name)
+    if name == "bash" and os.name == "nt":
+        # The legacy System32 launcher may open an interactive WSL installer.
+        if path and Path(path).parent.name.lower() != "system32":
+            return path
+        git = shutil.which("git")
+        if git:
+            bash = Path(git).parent.parent / "bin" / "bash.exe"
+            if bash.is_file():
+                return str(bash)
+        return None
+    return path
+
+
 def missing_tools(lang: Language) -> list[str]:
     missing = []
     for name in lang.config.get("requires", []):
-        if name == "pytest":
+        if name in {"pytest", "sqlite3"}:
             if find_spec(name) is None:
-                missing.append("pytest (python -m pip install pytest)")
-        elif name != "python" and not shutil.which(name):
+                missing.append("pytest (python -m pip install pytest)" if name == "pytest"
+                               else "sqlite3 (请使用带 SQLite 支持的 Python)")
+        elif not executable(name):
             missing.append(name)
     return missing
 
@@ -50,7 +68,7 @@ def stage_answer(lang: Language, lesson: Lesson, workspace: Path, code: str | No
     source = next(lesson.path.glob("exercise.*"))
     answer = dest / source.name
     if code is not None:
-        answer.write_text(code, encoding="utf-8")
+        answer.write_text(code.replace("\r\n", "\n"), encoding="utf-8", newline="\n")
     elif not answer.is_file():
         raise FileNotFoundError("没有网页提交记录，请先在训练页运行一次。")
     test = lesson.path / ("test" + source.suffix)
@@ -79,10 +97,10 @@ class Runner:
             return Result(phase, True)
         if lesson:
             argv = [substitute(token, lesson) for token in argv]
-        if argv[0] == "python":
-            argv[0] = sys.executable
-        elif argv[0].startswith("./"):
+        if argv[0].startswith("./"):
             argv[0] = str(cwd / argv[0])
+        else:
+            argv[0] = executable(argv[0]) or argv[0]
         try:
             proc = self._run(
                 argv, cwd=str(cwd), capture_output=True, text=True, encoding="utf-8",

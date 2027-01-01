@@ -1,0 +1,9 @@
+id = "go/concurrency/pipeline"
+title = "启动通道流水线"
+track = "concurrency"
+order = 12
+prerequisites = ["go/resource/defer", "go/concurrency/drain"]
+introduced = "Go1.22"
+tags = ["goroutine", "defer", "管道"]
+objective = "先创建输出通道，再由生产者协程发送和关闭。"
+task = "立即返回输出通道，在独立 goroutine 中按顺序将输入整数翻倍送出。输入耗尽后关闭输出。"

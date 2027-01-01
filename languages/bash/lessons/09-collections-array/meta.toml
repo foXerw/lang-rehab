@@ -1,0 +1,9 @@
+id = "bash/collections/array"
+title = "反向遍历数组"
+track = "collections"
+order = 9
+prerequisites = ["bash/funcs/args", "bash/basics/math"]
+introduced = "Bash4"
+tags = ["数组", "下标", "倒序"]
+objective = "先把参数保存到索引数组。"
+task = "按反序逐行输出参数，每行用方括号包住内容，保留空值。"

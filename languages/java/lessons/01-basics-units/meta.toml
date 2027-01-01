@@ -1,0 +1,9 @@
+id = "java/basics/units"
+title = "拆分分钟数"
+track = "basics"
+order = 1
+prerequisites = []
+introduced = "Java17"
+tags = ["int", "除法", "取余"]
+objective = "商表示完整小时数，余数表示剩余分钟。"
+task = "把非负分钟数转成 h小时m分 格式，小时和分钟不补零，零值也要显示。"

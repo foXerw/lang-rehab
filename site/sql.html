@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SQL · LangRehab</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <strong>LangRehab · SQL</strong>
+  <a href="index.html#book/sql">← 返回训练课程库</a>
+</div></nav>
+<main class="wrap">
+  <h1>SQL</h1>
+  <p class="lead">使用带 sqlite3 模块的 Python 3.11+，SQLite 需为 3.25+。无需安装数据库服务。</p>
+  <h2>特性目录 <span class="totals">12 / 12</span></h2>
+  <section>
+    <h3>全部 12 节</h3>
+    <ul class="features">
+      <li data-feature="sql/basics/filter" data-status="available"><div class="feat-head"><span class="badge std-SQLite">SQLite</span><a class="feat-link" href="sql/basics-filter.html"><h4>筛选商品</h4></a></div><p class="intro">查找价格至少为 20 的商品。只返回 name 和 price，按 id 升序。</p></li>
+      <li data-feature="sql/basics/top" data-status="available"><div class="feat-head"><span class="badge std-SQLite">SQLite</span><a class="feat-link" href="sql/basics-top.html"><h4>有并列的前两名</h4></a></div><p class="intro">返回最贵的两个商品的 id。价格相同优先选择 id 小的，商品不足两个就全部返回。</p></li>
+      <li data-feature="sql/basics/nulls" data-status="available"><div class="feat-head"><span class="badge std-SQLite">SQLite</span><a class="feat-link" href="sql/basics-nulls.html"><h4>缺失值与空字符串</h4></a></div><p class="intro">按 id 升序返回昵称，nickname 缺失时用 login 代替。空字符串保留。</p></li>
+      <li data-feature="sql/aggregate/group" data-status="available"><div class="feat-head"><span class="badge std-SQLite">SQLite</span><a class="feat-link" href="sql/aggregate-group.html"><h4>按店铺汇总</h4></a></div><p class="intro">按 shop 升序输出店名、订单总数、金额合计。金额缺失的订单仍计数，合计缺失时返回 0。</p></li>
+      <li data-feature="sql/aggregate/having" data-status="available"><div class="feat-head"><span class="badge std-SQLite">SQLite</span><a class="feat-link" href="sql/aggregate-having.html"><h4>筛选活跃店铺</h4></a></div><p class="intro">只看金额大于 0 的订单，返回至少有两单的店名和这些正数金额的合计，按店名升序。</p></li>
+      <li data-feature="sql/joins/inner" data-status="available"><div class="feat-head"><span class="badge std-SQLite">SQLite</span><a class="feat-link" href="sql/joins-inner.html"><h4>关联用户和订单</h4></a></div><p class="intro">返回有对应用户且已支付（paid 为 1）的订单 id 与用户名，按订单 id 升序。</p></li>
+      <li data-feature="sql/joins/left" data-status="available"><div class="feat-head"><span class="badge std-SQLite">SQLite</span><a class="feat-link" href="sql/joins-left.html"><h4>保留零订单用户</h4></a></div><p class="intro">按用户 id 升序返回每个用户的 id 和已支付订单数，包含没有已支付订单的用户。</p></li>
+      <li data-feature="sql/joins/exists" data-status="available"><div class="feat-head"><span class="badge std-SQLite">SQLite</span><a class="feat-link" href="sql/joins-exists.html"><h4>查找从未下单的人</h4></a></div><p class="intro">返回从未下过订单的用户 id，按升序排列。未支付也算下过单。订单 uid 可能为 NULL。</p></li>
+      <li data-feature="sql/aggregate/conditional" data-status="available"><div class="feat-head"><span class="badge std-SQLite">SQLite</span><a class="feat-link" href="sql/aggregate-conditional.html"><h4>条件聚合</h4></a></div><p class="intro">按店名升序返回店名、正金额单数、负金额单数。零和 NULL 均不计入两列。</p></li>
+      <li data-feature="sql/advanced/cte" data-status="available"><div class="feat-head"><span class="badge std-SQLite">SQLite</span><a class="feat-link" href="sql/advanced-cte.html"><h4>超过平均营收的店铺</h4></a></div><p class="intro">按店名升序返回总额严格大于各店总额平均值的店名与总额。金额均非空。</p></li>
+      <li data-feature="sql/windows/rank" data-status="available"><div class="feat-head"><span class="badge std-SQLite">SQLite</span><a class="feat-link" href="sql/windows-rank.html"><h4>组内并列排名</h4></a></div><p class="intro">为每家店的订单按金额降序排连续名次，同金额并列，下一名不跳号。按 id 升序返回 id 和名次。金额非空。</p></li>
+      <li data-feature="sql/windows/running" data-status="available"><div class="feat-head"><span class="badge std-SQLite">SQLite</span><a class="feat-link" href="sql/windows-running.html"><h4>逐单累计金额</h4></a></div><p class="intro">按 id 升序返回 id 和该店截至当前订单的金额累计值。id 唯一，金额非空，退款为负。</p></li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>

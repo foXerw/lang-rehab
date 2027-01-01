@@ -1,0 +1,9 @@
+id = "powershell/funcs/pipeline"
+title = "接受管道输入"
+track = "funcs"
+order = 11
+prerequisites = ["powershell/collections/transform"]
+introduced = "PowerShell7"
+tags = ["ValueFromPipeline", "process"]
+objective = "ValueFromPipeline 声明参数可接收管道输入。"
+task = "逐个接收管道传入的字符串，加上指定前缀后逐个输出。保留空字符串。"

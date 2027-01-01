@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>捕获异步失败 · TypeScript · lang-rehab</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <a href="../index.html#home/typescript"><strong>LangRehab · TypeScript</strong></a>
+  <a href="../typescript.html">← 返回特性目录</a>
+</div></nav>
+<article class="wrap detail">
+  <p class="badge-line"><span class="badge std-TS5">TS5</span></p>
+  <h1>捕获异步失败</h1>
+  <aside class="practice"><p>调用 load 一次，返回其成功值。同步抛错或 Promise 拒绝时返回 fallback。</p><a href="../index.html#practice/typescript/12-async-fallback">进入练习 →</a></aside>
+  <h2>思路</h2>
+<p>在 try 内等待 Promise，让拒绝进入当前 catch。直接返回 Promise 会让拒绝发生在离开 try 之后。</p>
+<h2>边界与练习</h2>
+<p>成功值可能是零。试着使用 Promise.reject 比较 return 和 return await 的行为。</p>
+<h2>延伸阅读</h2>
+<p><a href="https://www.typescriptlang.org/docs/handbook/intro.html">TypeScript 手册</a></p>
+</article>
+</body>
+</html>

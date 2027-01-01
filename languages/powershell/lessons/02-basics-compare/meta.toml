@@ -1,0 +1,9 @@
+id = "powershell/basics/compare"
+title = "区分大小写的判断"
+track = "basics"
+order = 2
+prerequisites = ["powershell/basics/format"]
+introduced = "PowerShell7"
+tags = ["-ceq", "-eq", "bool"]
+objective = "字符串比较默认忽略大小写。"
+task = "仅当输入严格为 Ready 时返回布尔真值，其他情况返回假。"

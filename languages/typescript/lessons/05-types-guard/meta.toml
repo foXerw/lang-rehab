@@ -1,0 +1,9 @@
+id = "typescript/types/guard"
+title = "检查未知输入"
+track = "types"
+order = 5
+prerequisites = ["typescript/types/narrow", "typescript/objects/options"]
+introduced = "TS5"
+tags = ["unknown", "类型谓词", "in"]
+objective = "unknown 强制调用方先检查再使用。"
+task = "实现类型守卫，仅当输入为非空对象且 id 为字符串时返回 true。"

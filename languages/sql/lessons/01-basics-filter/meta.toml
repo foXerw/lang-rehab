@@ -1,0 +1,9 @@
+id = "sql/basics/filter"
+title = "筛选商品"
+track = "basics"
+order = 1
+prerequisites = []
+introduced = "SQLite"
+tags = ["SELECT", "WHERE", "ORDER"]
+objective = "先用 WHERE 选行，再用 SELECT 指定返回列。"
+task = "查找价格至少为 20 的商品。只返回 name 和 price，按 id 升序。"

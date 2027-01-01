@@ -1,0 +1,9 @@
+id = "sql/basics/nulls"
+title = "缺失值与空字符串"
+track = "basics"
+order = 3
+prerequisites = ["sql/basics/top"]
+introduced = "SQLite"
+tags = ["NULL", "COALESCE"]
+objective = "COALESCE 取第一个非 NULL 的表达式。"
+task = "按 id 升序返回昵称，nickname 缺失时用 login 代替。空字符串保留。"

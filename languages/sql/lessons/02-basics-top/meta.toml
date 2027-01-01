@@ -1,0 +1,9 @@
+id = "sql/basics/top"
+title = "有并列的前两名"
+track = "basics"
+order = 2
+prerequisites = ["sql/basics/filter"]
+introduced = "SQLite"
+tags = ["LIMIT", "DESC", "排序"]
+objective = "排序时先比较主键以外的业务指标，然后为并列值指定稳定的次序。"
+task = "返回最贵的两个商品的 id。价格相同优先选择 id 小的，商品不足两个就全部返回。"

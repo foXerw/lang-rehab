@@ -1,0 +1,9 @@
+id = "c/datastruct/list"
+title = "遍历单向链表"
+track = "datastruct"
+order = 11
+prerequisites = ["c/struct/point"]
+introduced = "C17"
+tags = ["链表", "const", "NULL"]
+objective = "从头指针开始，先确认节点存在，再比较字段并沿 next 前进。"
+task = "在无环链表中找到第一个值为 key 的节点并返回它的地址。找不到返回 NULL。"

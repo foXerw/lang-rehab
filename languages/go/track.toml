@@ -1,0 +1,15 @@
+name = "Go"
+std_default = "Go1.22"
+setup = "安装 Go 1.22+，将 go 加入 PATH。仅用标准库，首次编译需要建立缓存。"
+requires = ["go"]
+minimum = { go = "1.22" }
+build_cmd = "go build -o build/{lesson_dir}{exe} lessons/{lesson_dir}/exercise.go lessons/{lesson_dir}/test.go"
+test_cmd = "./build/{lesson_dir}{exe}"
+pass_marker = "PASS"
+diagnostic = [
+  "go/collections/slice",
+  "go/collections/maps",
+  "go/oop/interface",
+  "go/generics/index",
+  "go/concurrency/pipeline",
+]

@@ -1,0 +1,9 @@
+id = "powershell/errors/parse"
+title = "用引用接收解析结果"
+track = "errors"
+order = 10
+prerequisites = ["powershell/basics/compare"]
+introduced = "PowerShell7"
+tags = ["TryParse", "ref"]
+objective = "TryParse 同时返回成功标记并写入引用参数。"
+task = "用 Int32 的十进制规则解析输入，成功返回整数，失败返回 -1。"

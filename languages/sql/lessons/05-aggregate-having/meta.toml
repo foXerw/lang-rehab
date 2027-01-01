@@ -1,0 +1,9 @@
+id = "sql/aggregate/having"
+title = "筛选活跃店铺"
+track = "aggregate"
+order = 5
+prerequisites = ["sql/aggregate/group"]
+introduced = "SQLite"
+tags = ["HAVING", "WHERE", "聚合"]
+objective = "WHERE 发生在分组前，HAVING 根据组内统计量决定是否保留该组。"
+task = "只看金额大于 0 的订单，返回至少有两单的店名和这些正数金额的合计，按店名升序。"

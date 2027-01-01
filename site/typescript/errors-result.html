@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>转换成功分支 · TypeScript · lang-rehab</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <a href="../index.html#home/typescript"><strong>LangRehab · TypeScript</strong></a>
+  <a href="../typescript.html">← 返回特性目录</a>
+</div></nav>
+<article class="wrap detail">
+  <p class="badge-line"><span class="badge std-TS5">TS5</span></p>
+  <h1>转换成功分支</h1>
+  <aside class="practice"><p>成功时对 value 应用 fn 并返回新的成功结果，失败时保留原错误且不能调用 fn。</p><a href="../index.html#practice/typescript/11-errors-result">进入练习 →</a></aside>
+  <h2>思路</h2>
+<p>两个泛型参数分别表示转换前后的成功值。错误分支不依赖这两个参数，收窄后可以直接返回。</p>
+<h2>边界与练习</h2>
+<p>用抛出异常的回调测试失败分支。成功值也可能是 0。</p>
+<h2>延伸阅读</h2>
+<p><a href="https://www.typescriptlang.org/docs/handbook/intro.html">TypeScript 手册</a></p>
+</article>
+</body>
+</html>

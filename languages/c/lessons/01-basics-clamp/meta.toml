@@ -1,0 +1,9 @@
+id = "c/basics/clamp"
+title = "限制传感器读数"
+track = "basics"
+order = 1
+prerequisites = []
+introduced = "C17"
+tags = ["int", "if", "比较"]
+objective = "先分别处理上下界，再返回区间内的原值。"
+task = "将 x 限制在闭区间 [lo, hi] 内，已知 lo 不大于 hi。"

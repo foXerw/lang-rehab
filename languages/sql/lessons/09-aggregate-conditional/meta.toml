@@ -1,0 +1,9 @@
+id = "sql/aggregate/conditional"
+title = "条件聚合"
+track = "aggregate"
+order = 9
+prerequisites = ["sql/aggregate/group"]
+introduced = "SQLite"
+tags = ["CASE", "WHEN", "SUM"]
+objective = "让每一行先根据条件映射到 0 或 1，再对同一组内的标记求和。"
+task = "按店名升序返回店名、正金额单数、负金额单数。零和 NULL 均不计入两列。"

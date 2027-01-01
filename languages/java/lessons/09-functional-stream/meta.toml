@@ -1,0 +1,9 @@
+id = "java/functional/stream"
+title = "流式筛选与变换"
+track = "functional"
+order = 9
+prerequisites = ["java/collections/unique"]
+introduced = "Java17"
+tags = ["Stream", "filter", "map"]
+objective = "流的中间操作依次表达筛选和转换。"
+task = "按原顺序返回正偶数减半后的列表，保留重复项。"

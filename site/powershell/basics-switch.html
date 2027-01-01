@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>将状态码分类 · PowerShell · lang-rehab</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <a href="../index.html#home/powershell"><strong>LangRehab · PowerShell</strong></a>
+  <a href="../powershell.html">← 返回特性目录</a>
+</div></nav>
+<article class="wrap detail">
+  <p class="badge-line"><span class="badge std-PowerShell7">PowerShell7</span></p>
+  <h1>将状态码分类</h1>
+  <aside class="practice"><p>对整数状态码返回类别。200 到 299 为 ok，400 到 499 为 client，其余为 other。</p><a href="../index.html#practice/powershell/03-basics-switch">进入练习 →</a></aside>
+  <h2>思路</h2>
+<p>switch 可以用脚本块表示范围条件，当前值由自动变量表示。匹配后用 break 结束。</p>
+<h2>边界与练习</h2>
+<p>范围的上界容易多包含一个数。还要检查 300 和 500。</p>
+<h2>延伸阅读</h2>
+<p><a href="https://learn.microsoft.com/zh-cn/powershell/module/microsoft.powershell.core/about/">PowerShell 语言参考</a></p>
+</article>
+</body>
+</html>

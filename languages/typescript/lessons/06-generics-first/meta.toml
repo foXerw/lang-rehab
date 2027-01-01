@@ -1,0 +1,9 @@
+id = "typescript/generics/first"
+title = "泛型与只读数组"
+track = "generics"
+order = 6
+prerequisites = ["typescript/basics/format"]
+introduced = "TS5"
+tags = ["readonly", "泛型", "undefined"]
+objective = "用同一类型参数表示输入元素和返回值。"
+task = "返回只读数组首项，空数组返回 undefined。保留元素的原始类型。"

@@ -1,0 +1,9 @@
+id = "go/generics/index"
+title = "可比较类型约束"
+track = "generics"
+order = 9
+prerequisites = ["go/collections/slice"]
+introduced = "Go1.22"
+tags = ["comparable", "泛型"]
+objective = "使用 comparable 约束后可以安全地用等号比较两个类型参数值。"
+task = "为任意可比较类型的切片查找目标首次出现的下标，找不到返回 -1。"

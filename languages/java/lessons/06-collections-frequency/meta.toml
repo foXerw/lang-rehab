@@ -1,0 +1,9 @@
+id = "java/collections/frequency"
+title = "统计词频"
+track = "collections"
+order = 6
+prerequisites = ["java/collections/unique"]
+introduced = "Java17"
+tags = ["HashMap", "merge"]
+objective = "merge 在键不存在时填入初值，存在时用合并函数计算新值。"
+task = "按原拼写统计每个字符串的出现次数，返回单词到次数的映射。"

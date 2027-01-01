@@ -1,0 +1,9 @@
+id = "powershell/objects/sort"
+title = "按对象属性排序"
+track = "objects"
+order = 8
+prerequisites = ["powershell/collections/filter", "powershell/objects/custom"]
+introduced = "PowerShell7"
+tags = ["Sort-Object", "Select-Object"]
+objective = "每个排序字段可以独立设置方向。"
+task = "按 Size 降序输出各对象的 Name，同大小按 Name 升序。"

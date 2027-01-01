@@ -1,0 +1,9 @@
+id = "sql/aggregate/group"
+title = "按店铺汇总"
+track = "aggregate"
+order = 4
+prerequisites = ["sql/basics/nulls"]
+introduced = "SQLite"
+tags = ["GROUP", "SUM", "COUNT"]
+objective = "COUNT(*) 会计算组内所有行。"
+task = "按 shop 升序输出店名、订单总数、金额合计。金额缺失的订单仍计数，合计缺失时返回 0。"

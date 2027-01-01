@@ -1,0 +1,9 @@
+id = "bash/basics/default"
+title = "空值与缺省参数"
+track = "basics"
+order = 2
+prerequisites = ["bash/basics/quote"]
+introduced = "Bash4"
+tags = ["参数展开", "默认值"]
+objective = "参数展开中的减号可为未设置的变量提供默认值。"
+task = "没有首参时输出 guest。显式传入空串时保留空串，其他值原样输出。"

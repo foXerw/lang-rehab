@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>保序去重 · Java · lang-rehab</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <a href="../index.html#home/java"><strong>LangRehab · Java</strong></a>
+  <a href="../java.html">← 返回特性目录</a>
+</div></nav>
+<article class="wrap detail">
+  <p class="badge-line"><span class="badge std-Java17">Java17</span></p>
+  <h1>保序去重</h1>
+  <aside class="practice"><p>返回按首次出现顺序去重后的名字列表，不修改原列表。元素非空，区分大小写。</p><a href="../index.html#practice/java/05-collections-unique">进入练习 →</a></aside>
+  <h2>思路</h2>
+<p>LinkedHashSet 在去重的同时保留插入顺序。将结果复制为列表，隔开集合类型。</p>
+<h2>边界与练习</h2>
+<p>HashSet 不保证迭代顺序。试试字典序与输入顺序相反的名字。</p>
+<h2>延伸阅读</h2>
+<p><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html">Java 17 标准库</a></p>
+</article>
+</body>
+</html>

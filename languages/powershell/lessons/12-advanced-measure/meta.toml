@@ -1,0 +1,9 @@
+id = "powershell/advanced/measure"
+title = "分阶段汇总管道数据"
+track = "advanced"
+order = 12
+prerequisites = ["powershell/funcs/pipeline"]
+introduced = "PowerShell7"
+tags = ["begin", "process", "end"]
+objective = "begin 负责初始化，process 处理每个对象，end 只输出一次累计值。"
+task = "输出整条管道的整数总和，空管道输出 0。每次调用应独立计算。"
